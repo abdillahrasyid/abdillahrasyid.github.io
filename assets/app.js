@@ -105,8 +105,7 @@
 
   // ---------- side image on section pages: 35% panel, same liquid effect ----------
   var side = $("#side"), sFluid = null, setSideImage = function () {};
-  var sortedGallery = (window.GALLERY || []).slice().sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
-  var sideUrl = (page === "beyond" && sortedGallery.length) ? sortedGallery[0].src : (window.PAGE_IMG || {})[page];
+  var sideUrl = (window.PAGE_IMG || {})[page];
   if (side && sideUrl) {
     var dataSrc = function (u) { return (window.IMG_DATA && window.IMG_DATA[u]) || u; };
     side.innerHTML = "<div class='stage'><div class='slide on'><img src='" + esc(sideUrl) + "' alt='' draggable='false'></div></div>";
@@ -144,7 +143,7 @@
     }
   }
 
-  // ---------- Beyond Work: hovered photo widens, side image follows (like the Home thumbnails) ----------
+  // ---------- Beyond Work: hovered photo widens; the side cover image stays fixed ----------
   var gal = $("#gallery");
   if (gal) {
     var photos = window.GALLERY.slice().sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
@@ -152,7 +151,6 @@
     var activate2 = function (i) {
       active = i;
       gal.querySelectorAll("figure").forEach(function (f) { f.classList.toggle("on", +f.dataset.i === i); });
-      setSideImage(photos[i].src);
     };
     var build = function () {
       var w = gal.clientWidth, cols = w >= 900 ? 4 : w >= 600 ? 3 : 2;
