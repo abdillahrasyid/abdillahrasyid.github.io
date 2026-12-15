@@ -409,7 +409,7 @@ window.GALLERY = [
     "year": 2025
   },
   {
-    "src": "assets/img/gallery/g5.jpg",
+    "src": "assets/img/gallery/gambar1-mxpauljr.jpg",
     "caption": "Hiking trail",
     "year": 2025
   },
