@@ -223,15 +223,6 @@ window.PUBLICATIONS = [
 /* Home page: right-hand thumbnails */
 window.SELECTED = [
   {
-    "name": "Website Usability",
-    "year": 2025,
-    "venue": "Sistemasi",
-    "url": "https://scholar.google.com/scholar?q=Indonesian+Political+Party+Website+Portal+Evaluation+Rank",
-    "image": "assets/img/exec-4605295f-fa92-4d9b-9b20-04e5a583efc-mxp8mkv2.jpg",
-    "a": "#5d7f66",
-    "b": "#1d3b2c"
-  },
-  {
     "name": "TimeLab Photobooth AI",
     "year": 2026,
     "venue": "",
@@ -239,6 +230,15 @@ window.SELECTED = [
     "image": "assets/img/exec-649e5d4c-a614-42fe-ade7-061afa0de88-mxp9k25v.jpg",
     "a": "#16254d",
     "b": "#05070f"
+  },
+  {
+    "name": "Website Usability",
+    "year": 2025,
+    "venue": "Sistemasi",
+    "url": "https://scholar.google.com/scholar?q=Indonesian+Political+Party+Website+Portal+Evaluation+Rank",
+    "image": "assets/img/exec-4605295f-fa92-4d9b-9b20-04e5a583efc-mxp8mkv2.jpg",
+    "a": "#5d7f66",
+    "b": "#1d3b2c"
   },
   {
     "name": "PWA Carbon",
