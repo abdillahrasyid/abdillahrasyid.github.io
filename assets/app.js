@@ -205,7 +205,7 @@
     $("#stage").innerHTML = items.map(function (it, i) { return "<div class='slide" + (i ? "" : " on") + "'>" + art(it, false) + "</div>"; }).join("");
     $("#thumbs").innerHTML = items.map(function (it, i) {
       var n = ("0" + (i + 1)).slice(-2);
-      return "<a class='thumb" + (i ? "" : " on") + "' href='" + esc(it.url) + "' target='_blank' rel='noopener'><div class='tile'>" + art(it, true) + "</div><div class='cap'><b>" + n + "</b><b>—</b><b>" + esc(it.name) + "</b></div></a>";
+      return "<a class='thumb" + (i ? "" : " on") + "' style='--k:" + i + "' href='" + esc(it.url) + "' target='_blank' rel='noopener'><div class='tile'>" + art(it, true) + "</div><div class='cap'><b>" + n + "</b><b>—</b><b>" + esc(it.name) + "</b></div></a>";
     }).join("");
     var slides = document.querySelectorAll(".slide"), thumbs = document.querySelectorAll(".thumb"), stage = $("#stage");
     stage.href = items[0].url;
