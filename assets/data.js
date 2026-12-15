@@ -232,11 +232,11 @@ window.SELECTED = [
     "b": "#1d3b2c"
   },
   {
-    "name": "Engagement",
-    "year": 2020,
-    "venue": "Jurnal Online Informatika",
-    "url": "https://scholar.google.com/scholar?q=Modelling+the+Measurement+of+Engagement+Index+of+the+Regional+Governments%27+Social+Media+in+Indonesia",
-    "image": "assets/img/p2.webp",
+    "name": "TimeLab Photobooth AI",
+    "year": 2026,
+    "venue": "",
+    "url": "#",
+    "image": "assets/img/exec-649e5d4c-a614-42fe-ade7-061afa0de88-mxp9k25v.jpg",
     "a": "#16254d",
     "b": "#05070f"
   },
