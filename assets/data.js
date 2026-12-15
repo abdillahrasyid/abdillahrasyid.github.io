@@ -410,8 +410,8 @@ window.GALLERY = [
   },
   {
     "src": "assets/img/gallery/gambar1-mxpauljr.jpg",
-    "caption": "Hiking trail",
-    "year": 2025
+    "caption": "Segara Anak",
+    "year": 2015
   },
   {
     "src": "assets/img/gallery/g6.jpg",
