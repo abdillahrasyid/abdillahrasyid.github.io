@@ -10,10 +10,29 @@
   if (menu) {
     var here = (location.pathname.split("/").pop() || "index.html");
     menu.innerHTML = window.NAV.map(function (n) {
-      var cur = n[1] === here ? " aria-current='page'" : "";
-      return "<li><a href='" + n[1] + "'" + cur + "><span class='roll' style='--h:12px;--o:22px'><span data-t='" + esc(n[0]) + "'>" + esc(n[0]) + "</span></span></a></li>";
+      var cur = n.href === here ? " aria-current='page'" : "";
+      return "<li><a href='" + esc(n.href) + "'" + cur + "><span class='roll' style='--h:12px;--o:22px'><span data-t='" + esc(n.label) + "'>" + esc(n.label) + "</span></span></a></li>";
     }).join("");
   }
+
+
+  // ---------- editable texts (from window.TEXT / window.SITE) ----------
+  var TX = window.TEXT || {}, pk = document.body.dataset.page;
+  if (TX.pages && TX.pages[pk]) document.querySelectorAll("[data-t]").forEach(function (el) {
+    if (el.closest("#menu") || el.closest(".roll")) return;
+    var v = TX.pages[pk][el.getAttribute("data-t")]; if (v != null) el.textContent = v;
+  });
+  if (TX.home && $("#hHeading")) {
+    [["hHeading", "heading"], ["hIntro", "intro"], ["hLead", "lead"], ["hBody", "body"]].forEach(function (p) { if (TX.home[p[1]] != null) $("#" + p[0]).textContent = TX.home[p[1]]; });
+    if (TX.home.tail != null) {
+      var tl = esc(TX.home.tail), L0 = S.links || {};
+      tl = tl.replace("publications", "<a href='publications.html'>publications</a>");
+      if (L0.scholar) tl = tl.replace("Google Scholar", "<a href='" + esc(L0.scholar) + "' target='_blank' rel='noopener'>Google Scholar</a>");
+      if (L0.linkedin) tl = tl.replace("LinkedIn", "<a href='" + esc(L0.linkedin) + "' target='_blank' rel='noopener'>LinkedIn</a>");
+      $("#hTail").innerHTML = tl;
+    }
+  }
+  var ph = document.querySelector(".photo img"); if (ph && S.photo) ph.src = S.photo;
 
   // ---------- section pages ----------
   var page = document.body.dataset.page, box = $("#content");

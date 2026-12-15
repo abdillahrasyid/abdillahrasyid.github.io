@@ -9,6 +9,7 @@ window.SITE = {
   role: "Lecturer",
   affiliation: "Telkom University Surabaya",
   location: "Surabaya, Indonesia",
+  photo: "assets/img/profile.jpg",
   email: "", // TODO: isi email kampus, mis. nama@telkomuniversity.ac.id
   interests: ["User Experience", "User Interface", "Gamification", "Social Media Analytics"],
   links: {
@@ -90,15 +91,15 @@ window.SELECTED = [
 
 /* ---- Pages: add entries here. Empty lists show "Coming soon." ---- */
 window.NAV = [
-  ["Home", "index.html"],
-  ["Updates", "updates.html"],
-  ["Research", "research.html"],
-  ["Publication", "publications.html"],
-  ["Project", "freelance.html"],
-  ["IP Rights", "ip-rights.html"],
-  ["Lecturers", "lecturers.html"],
-  ["Students", "students.html"],
-  ["Beyond Work", "beyond-work.html"]
+  { "label": "Home", "href": "index.html" },
+  { "label": "Updates", "href": "updates.html" },
+  { "label": "Research", "href": "research.html" },
+  { "label": "Publication", "href": "publications.html" },
+  { "label": "Project", "href": "freelance.html" },
+  { "label": "IP Rights", "href": "ip-rights.html" },
+  { "label": "Lecturers", "href": "lecturers.html" },
+  { "label": "Students", "href": "students.html" },
+  { "label": "Beyond Work", "href": "beyond-work.html" }
 ];
 // { year, title, client, kind, url }
 window.FREELANCE = [
@@ -157,3 +158,24 @@ window.UPDATES = [
   { date: "2026-10-14", photo: "assets/img/updates/u5.jpg", category: "Research", status: "Done", title: "Journal article submitted", text: "Submitted a manuscript on the performance and carbon footprint of progressive web apps." },
   { date: "2026-09-02", photo: "assets/img/updates/u6.jpg", category: "Students", status: "Ongoing", title: "Supervising final-year projects", text: "Four projects this term, covering usability testing, gamification and social media analytics." }
 ];
+
+/* ---- Editable texts (also editable from admin.html) ---- */
+window.TEXT = {
+  home: {
+    heading: "User experience, interface design, and gamification. Usable digital systems, studied and built.",
+    intro: "I study how people use websites, apps and social media, then turn the findings into research papers, teaching and community projects.",
+    lead: "Rosyid Abdillah, S.Si., M.Kom. is a lecturer at Telkom University Surabaya, Indonesia.",
+    body: "His work covers usability evaluation, gamification and social media analytics, plus information systems built with schools, villages and small businesses.",
+    tail: "See the full list on publications, or find him on Google Scholar and LinkedIn."
+  },
+  pages: {
+    research: { title: "Research.", note: "User experience, interface design, gamification and social media analytics." },
+    publications: { title: "All publications.", note: "* corresponding author. Titles open a Google Scholar search. For the most current list, use Google Scholar." },
+    freelance: { title: "Projects.", note: "Websites and information systems built for clients and communities." },
+    ip: { title: "IP rights.", note: "Registered copyrights and other intellectual property." },
+    lecturers: { title: "Lecturers.", note: "Teaching position and courses." },
+    students: { title: "Students.", note: "Student supervision and collaboration." },
+    beyond: { title: "Beyond work.", note: "Moments outside the lab and classroom." },
+    updates: { title: "Updates.", note: "What I am working on right now." }
+  }
+};

@@ -1,0 +1,74 @@
+/* Admin page. Reuses fonts and tokens from style.css. */
+html { overflow-y: scroll; }
+.adm { background: #fff; color: #000; font: 400 14px/18.2px var(--sans); letter-spacing: -0.28px; }
+.adm * { box-sizing: border-box; }
+.adm button, .adm input, .adm select, .adm textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+.adm-loading { padding: 20px; color: var(--gray); }
+.mono { font: 400 12px/12px var(--mono); letter-spacing: .36px; text-transform: uppercase; }
+.muted { color: var(--gray); }
+
+/* login */
+.adm-login { max-width: 560px; margin: 0 auto; padding: 56px 20px 80px; display: grid; gap: 22px; }
+.adm-login h1 { margin: 0; font: 500 28px/32px var(--sans); letter-spacing: -0.56px; }
+.adm-login ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.adm-login a { text-decoration: underline; text-underline-offset: 2px; }
+.adm-warn { border: 1px solid #000; padding: 12px 14px; }
+.adm-err { color: #b00020; }
+.adm-row { display: grid; gap: 6px; }
+.adm-row > label, .fld > label { font: 400 10px/10px var(--mono); letter-spacing: -0.2px; text-transform: uppercase; color: var(--gray); }
+.adm input[type=text], .adm input[type=password], .adm input[type=number], .adm input[type=date], .adm select, .adm textarea {
+  width: 100%; border: 0; border-bottom: 1px solid #000; border-radius: 0; background: transparent; padding: 7px 0; outline: none; }
+.adm textarea { border: 1px solid #000; padding: 8px 10px; min-height: 76px; resize: vertical; line-height: 18px; }
+.adm input:focus, .adm select:focus, .adm textarea:focus { background: #f6f6f6; }
+.btn { border: 1px solid #000; background: #fff; padding: 9px 14px; cursor: pointer; font: 400 12px/12px var(--mono); letter-spacing: .36px; text-transform: uppercase; }
+.btn:hover:not(:disabled) { background: #000; color: #fff; }
+.btn:disabled { opacity: .35; cursor: default; }
+.btn.primary { background: #000; color: #fff; }
+.btn.primary:hover:not(:disabled) { background: #333; }
+.btn.small { padding: 6px 9px; font-size: 10px; }
+.btn.danger:hover:not(:disabled) { background: #b00020; border-color: #b00020; }
+
+/* shell */
+.adm-shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.adm-side { border-right: 1px solid #e4e4e4; padding: 20px; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+.adm-side h2 { margin: 0; font: 600 19px/14px var(--sans); letter-spacing: -0.04em; }
+.adm-nav { display: grid; gap: 8px; }
+.adm-nav button { text-align: left; background: none; border: 0; padding: 0; cursor: pointer; font: 400 12px/12px var(--mono); letter-spacing: .36px; text-transform: uppercase; color: var(--gray); }
+.adm-nav button:hover { color: #000; }
+.adm-nav button[aria-current] { color: #000; }
+.adm-nav button[aria-current]::before { content: "▸ "; }
+.adm-nav .sep { font: 400 10px/10px var(--mono); text-transform: uppercase; color: #aaa; margin-top: 8px; }
+.adm-main { padding: 0 28px 120px; min-width: 0; }
+.adm-top { position: sticky; top: 0; background: #fff; z-index: 5; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid #e4e4e4; margin-bottom: 24px; }
+.adm-top .status { margin-right: auto; }
+.adm-top .dirty { color: #b00020; }
+.adm-main h1 { margin: 0 0 6px; font: 500 28px/32px var(--sans); letter-spacing: -0.56px; }
+.adm-main .hint { color: var(--gray); margin: 0 0 22px; max-width: 70ch; }
+
+/* forms */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 22px; }
+.fld { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.fld.wide { grid-column: 1 / -1; }
+.fld .note { font-size: 12px; color: var(--gray); }
+.gh { grid-column: 1 / -1; margin: 14px 0 0; font: 600 14px/18px var(--sans); }
+.card { border: 1px solid #000; margin: 0 0 10px; }
+.card > summary { cursor: pointer; padding: 11px 14px; list-style: none; display: flex; gap: 12px; align-items: baseline; }
+.card > summary::-webkit-details-marker { display: none; }
+.card > summary::before { content: "+"; font: 400 12px/12px var(--mono); }
+.card[open] > summary::before { content: "−"; }
+.card .t { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.card .sub { color: var(--gray); font: 400 10px/10px var(--mono); text-transform: uppercase; margin-left: auto; white-space: nowrap; }
+.card .body { padding: 6px 14px 14px; border-top: 1px solid #e4e4e4; display: grid; gap: 14px; }
+.card .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.imgf { display: flex; gap: 12px; align-items: flex-start; }
+.imgf .pv { flex: none; width: 84px; height: 84px; background: #ededed; object-fit: cover; display: block; }
+.imgf .col { display: grid; gap: 8px; min-width: 0; flex: 1; }
+.imgf input[type=file] { display: none; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #000; color: #fff; padding: 11px 16px; z-index: 50; max-width: min(90vw, 560px); }
+.toast.err { background: #b00020; }
+@media (max-width: 860px) {
+  .adm-shell { grid-template-columns: 1fr; }
+  .adm-side { position: static; height: auto; border-right: 0; border-bottom: 1px solid #e4e4e4; }
+  .adm-nav { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .adm-main { padding: 0 16px 120px; }
+}

@@ -1,0 +1,321 @@
+/* Admin: edits assets/data.js and uploads photos by committing to the GitHub repo through the GitHub API.
+   Needs a fine-grained personal access token (Contents: read and write) that only lives in this browser. */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var LS = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  var cfg = { owner: "abdillahrasyid", repo: "abdillahrasyid.github.io", branch: "main" };
+  try { Object.assign(cfg, JSON.parse(LS.get("adm-cfg") || "{}")); } catch (e) {}
+  var token = LS.get("adm-token") || "";
+  var D = null, base = "", pending = {}, dirty = false, section = "site", openCards = {}, busy = false;
+  var app = $("#app");
+
+  /* ---------------- GitHub API ---------------- */
+  function api(path, opts) {
+    opts = opts || {};
+    return fetch("https://api.github.com" + path, {
+      method: opts.method || "GET",
+      cache: "no-store",
+      headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { var m = t; try { m = JSON.parse(t).message || t; } catch (e) {} var err = new Error(r.status + " " + m); err.status = r.status; throw err; });
+      return r.status === 204 ? null : r.json();
+    });
+  }
+  var rp = function (p) { return "/repos/" + cfg.owner + "/" + cfg.repo + p; };
+  function b64decode(b) {
+    var bin = atob(b.replace(/\n/g, "")), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function b64encodeBytes(buf) {
+    var bytes = new Uint8Array(buf), s = "", CH = 0x8000;
+    for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s);
+  }
+  function b64encodeText(t) { return b64encodeBytes(new TextEncoder().encode(t)); }
+
+  /* ---------------- data.js <-> object ---------------- */
+  var COMMENTS = {
+    SITE: "Profile, links and Scholar metrics", RESEARCH: "Research projects", IP: "Intellectual property",
+    PUBLICATIONS: "Publications. type: journal | conference | service. authors: * marks corresponding author",
+    SELECTED: "Home page: right-hand thumbnails", NAV: "Menu items", FREELANCE: "Projects (page: Project)", COURSES: "Courses (page: Lecturers)",
+    STUDENTS: "Students. status: active | alumni", GALLERY: "Beyond Work gallery", PAGE_IMG: "Cover image of each section page",
+    UPDATES: "Updates. date: YYYY-MM-DD", TEXT: "Editable texts"
+  };
+  function parseData(src) { var w = {}; new Function("window", src)(w); return w; }
+  function serialize(obj) {
+    var out = ["/* Site content. Edited by admin.html (or by hand). Each block is one JSON value. */"];
+    Object.keys(obj).forEach(function (k) { out.push((COMMENTS[k] ? "/* " + COMMENTS[k] + " */\n" : "") + "window." + k + " = " + JSON.stringify(obj[k], null, 2) + ";\n"); });
+    return out.join("\n") + "\n";
+  }
+
+  /* ---------------- schema ---------------- */
+  var f = function (k, l, o) { return Object.assign({ k: k, l: l, t: "text" }, o || {}); };
+  var STATUS = [["", "—"], ["Ongoing", "Ongoing"], ["Done", "Done"]];
+  var PAGES = [["research", "Research"], ["publications", "Publication"], ["freelance", "Project"], ["ip", "IP Rights"], ["lecturers", "Lecturers"], ["students", "Students"], ["beyond", "Beyond Work"], ["updates", "Updates"]];
+  var SECTIONS = [
+    { sep: "Umum" },
+    { id: "site", label: "Profil", type: "obj", title: "Profil", hint: "Nama, afiliasi, tautan, dan angka Google Scholar yang tampil di situs.", fields: [
+      f("SITE.name", "Nama"), f("SITE.degrees", "Gelar"), f("SITE.role", "Jabatan"), f("SITE.affiliation", "Afiliasi"), f("SITE.location", "Lokasi"), f("SITE.email", "Email"),
+      f("SITE.photo", "Foto profil (persegi)", { t: "img", dir: "assets/img", max: 900, crop: "square", wide: 1 }),
+      f("SITE.interests", "Minat riset (satu per baris)", { t: "lines", wide: 1 }),
+      { h: "Tautan" },
+      f("SITE.links.scholar", "Google Scholar"), f("SITE.links.linkedin", "LinkedIn"), f("SITE.links.staff", "Halaman staf"), f("SITE.links.orcid", "ORCID"), f("SITE.links.scopus", "Scopus"), f("SITE.links.sinta", "SINTA"),
+      { h: "Metrik Scholar" },
+      f("SITE.metrics.citations", "Sitasi", { t: "num" }), f("SITE.metrics.hindex", "h-index", { t: "num" }), f("SITE.metrics.i10", "i10-index", { t: "num" }),
+      f("SITE.citationsByYear", "Sitasi per tahun (format: 2025: 6, satu per baris)", { t: "kv", wide: 1 })
+    ] },
+    { id: "home", label: "Teks Home", type: "obj", title: "Teks halaman Home", hint: "Judul besar, perkenalan, dan paragraf About. Kata “publications”, “Google Scholar”, dan “LinkedIn” di paragraf terakhir otomatis menjadi tautan.", fields: [
+      f("TEXT.home.heading", "Judul besar", { t: "area", wide: 1 }), f("TEXT.home.intro", "Perkenalan singkat", { t: "area", wide: 1 }),
+      f("TEXT.home.lead", "About: paragraf tebal (nama)", { t: "area", wide: 1 }), f("TEXT.home.body", "About: paragraf isi", { t: "area", wide: 1 }), f("TEXT.home.tail", "About: paragraf penutup", { t: "area", wide: 1 })
+    ] },
+    { id: "pages", label: "Teks Halaman", type: "obj", title: "Judul dan keterangan tiap halaman", hint: "Judul besar dan kalimat pengantar di bawahnya.", fields: (function () {
+      var a = []; PAGES.forEach(function (p) { a.push({ h: p[1] }); a.push(f("TEXT.pages." + p[0] + ".title", "Judul")); a.push(f("TEXT.pages." + p[0] + ".note", "Keterangan", { t: "area" })); }); return a; })() },
+    { id: "menu", label: "Menu", type: "list", key: "NAV", title: "Menu navigasi", hint: "Urutan di sini adalah urutan di situs. Jangan ubah “Tautan” kecuali Anda tahu nama filenya.", blank: { label: "", href: "" },
+      itemTitle: function (i) { return i.label || "(kosong)"; }, itemSub: function (i) { return i.href; }, fields: [f("label", "Nama menu"), f("href", "Tautan (file)")] },
+    { sep: "Gambar" },
+    { id: "selected", label: "Foto Home", type: "list", key: "SELECTED", title: "Foto di panel kanan halaman Home", hint: "Empat foto bernomor di bawah. Tiap foto membuka tautan saat diklik.", blank: { name: "", year: new Date().getFullYear(), venue: "", url: "", image: "", a: "#5d7f66", b: "#1d3b2c" },
+      itemTitle: function (i) { return i.name || "(tanpa nama)"; }, itemSub: function (i) { return i.year; }, fields: [
+        f("name", "Judul pendek"), f("year", "Tahun", { t: "num" }), f("venue", "Jurnal / acara"), f("url", "Tautan saat diklik"),
+        f("image", "Foto", { t: "img", dir: "assets/img", max: 1600, wide: 1 }), f("a", "Warna cadangan 1"), f("b", "Warna cadangan 2")] },
+    { id: "pageimg", label: "Sampul Halaman", type: "obj", title: "Foto sampul tiap halaman", hint: "Foto di panel kanan halaman Research, Publication, dan seterusnya.", fields: PAGES.map(function (p) { return f("PAGE_IMG." + p[0], p[1], { t: "img", dir: "assets/img", max: 1600, wide: 1 }); }) },
+    { sep: "Konten" },
+    { id: "updates", label: "Updates", type: "list", key: "UPDATES", title: "Updates", hint: "Kegiatan yang sedang atau baru dikerjakan. Daftar tampil dari yang terbaru.", blank: { date: new Date().toISOString().slice(0, 10), category: "Research", status: "Ongoing", photo: "", title: "", text: "", link: "" },
+      itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.date; }, fields: [
+        f("date", "Tanggal", { t: "date" }), f("category", "Kategori"), f("status", "Status", { t: "sel", opts: STATUS }), f("link", "Tautan (opsional)", { opt: 1 }),
+        f("title", "Judul", { wide: 1 }), f("text", "Ringkasan", { t: "area", wide: 1 }), f("photo", "Foto (4:3)", { t: "img", dir: "assets/img/updates", max: 1200, wide: 1 })] },
+    { id: "research", label: "Research", type: "list", key: "RESEARCH", title: "Proyek riset", blank: { year: new Date().getFullYear(), title: "" },
+      itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [f("year", "Tahun", { t: "num" }), f("title", "Judul", { t: "area", wide: 1 })] },
+    { id: "publications", label: "Publication", type: "list", key: "PUBLICATIONS", title: "Publikasi", hint: "Tandai corresponding author dengan * di belakang namanya.", blank: { type: "journal", year: new Date().getFullYear(), authors: ["R Abdillah*"], title: "", venue: "" },
+      itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year + " · " + i.type; }, fields: [
+        f("type", "Jenis", { t: "sel", opts: [["journal", "Journal article"], ["conference", "Conference paper"], ["service", "Community service"]] }), f("year", "Tahun", { t: "num" }),
+        f("title", "Judul", { t: "area", wide: 1 }), f("authors", "Penulis (satu per baris)", { t: "lines", wide: 1 }), f("venue", "Jurnal / konferensi, volume, halaman", { wide: 1 }), f("cites", "Jumlah sitasi (opsional)", { t: "num", opt: 1 })] },
+    { id: "freelance", label: "Project", type: "list", key: "FREELANCE", title: "Project", blank: { year: new Date().getFullYear(), title: "", client: "", kind: "Website", url: "" },
+      itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [
+        f("year", "Tahun", { t: "num" }), f("kind", "Jenis"), f("title", "Judul", { wide: 1 }), f("client", "Klien / mitra"), f("url", "Tautan (opsional)", { opt: 1 })] },
+    { id: "ip", label: "IP Rights", type: "list", key: "IP", title: "Hak kekayaan intelektual", blank: { year: new Date().getFullYear(), title: "", kind: "" },
+      itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [
+        f("year", "Tahun", { t: "num" }), f("kind", "Jenis (mis. Hak Cipta Nasional)"), f("title", "Judul", { wide: 1 })] },
+    { id: "courses", label: "Lecturers", type: "list", key: "COURSES", title: "Mata kuliah", blank: { code: "", title: "", level: "", term: "" },
+      itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.code; }, fields: [
+        f("code", "Kode"), f("level", "Jenjang"), f("term", "Semester / tahun"), f("title", "Nama mata kuliah", { wide: 1 })] },
+    { id: "students", label: "Students", type: "list", key: "STUDENTS", title: "Mahasiswa dan alumni", blank: { status: "active", name: "", photo: "", batch: new Date().getFullYear(), topic: "", email: "" },
+      itemTitle: function (i) { return i.name || "(tanpa nama)"; }, itemSub: function (i) { return i.status + " · " + i.batch; }, fields: [
+        f("status", "Status", { t: "sel", opts: [["active", "Active Student"], ["alumni", "Alumni"]] }), f("batch", "Angkatan", { t: "num" }), f("name", "Nama"), f("email", "Email"),
+        f("topic", "Topik TA", { t: "area", wide: 1 }), f("photo", "Foto (persegi)", { t: "img", dir: "assets/img/students", max: 600, crop: "square", wide: 1 })] },
+    { id: "gallery", label: "Beyond Work", type: "list", key: "GALLERY", title: "Galeri Beyond Work", hint: "Foto 4:5 (potret) paling pas. Ukuran foto dikecilkan otomatis saat diunggah.", blank: { src: "", caption: "", year: new Date().getFullYear() },
+      itemTitle: function (i) { return i.caption || "(tanpa caption)"; }, itemSub: function (i) { return i.year; }, fields: [
+        f("caption", "Caption singkat"), f("year", "Tahun", { t: "num" }), f("src", "Foto", { t: "img", dir: "assets/img/gallery", max: 1600, wide: 1 })] }
+  ];
+  var byId = function (id) { return SECTIONS.filter(function (s) { return s.id === id; })[0]; };
+
+  /* ---------------- path helpers ---------------- */
+  function getPath(p) { var o = D, a = p.split("."); for (var i = 0; i < a.length; i++) { if (o == null) return undefined; o = o[a[i]]; } return o; }
+  function setPath(p, v) {
+    var a = p.split("."), o = D;
+    for (var i = 0; i < a.length - 1; i++) { if (o[a[i]] == null) o[a[i]] = /^\d+$/.test(a[i + 1]) ? [] : {}; o = o[a[i]]; }
+    if (v === undefined) delete o[a[a.length - 1]]; else o[a[a.length - 1]] = v;
+  }
+  function kvToText(o) { return Object.keys(o || {}).map(function (k) { return k + ": " + o[k]; }).join("\n"); }
+  function textToKv(t) { var o = {}; t.split("\n").forEach(function (l) { var m = l.match(/^\s*([^:]+?)\s*:\s*(-?\d+(?:\.\d+)?)\s*$/); if (m) o[m[1]] = Number(m[2]); }); return o; }
+
+  /* ---------------- field rendering ---------------- */
+  function fieldHTML(fd, path) {
+    if (fd.h) return "<h3 class='gh'>" + esc(fd.h) + "</h3>";
+    var v = getPath(path), w = fd.wide ? " wide" : "", ph = "data-path='" + esc(path) + "' data-ft='" + fd.t + "'" + (fd.opt ? " data-opt='1'" : "");
+    var lab = "<label>" + esc(fd.l) + "</label>", c;
+    if (fd.t === "area") c = "<textarea " + ph + ">" + esc(v) + "</textarea>";
+    else if (fd.t === "lines") c = "<textarea " + ph + ">" + esc((v || []).join("\n")) + "</textarea>";
+    else if (fd.t === "kv") c = "<textarea " + ph + ">" + esc(kvToText(v)) + "</textarea>";
+    else if (fd.t === "num") c = "<input type='number' step='any' " + ph + " value='" + esc(v) + "'>";
+    else if (fd.t === "date") c = "<input type='date' " + ph + " value='" + esc(v) + "'>";
+    else if (fd.t === "sel") c = "<select " + ph + ">" + fd.opts.map(function (o) { return "<option value='" + esc(o[0]) + "'" + (String(v == null ? "" : v) === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>";
+    else if (fd.t === "img") {
+      var src = v ? (pending[v] ? pending[v].preview : v) : "";
+      c = "<div class='imgf'>" + (src ? "<img class='pv' src='" + esc(src) + "' alt=''>" : "<span class='pv'></span>") + "<div class='col'><input type='text' " + ph.replace("data-ft='img'", "data-ft='text'") + " value='" + esc(v) + "' placeholder='assets/img/…'>" +
+        "<span><label class='btn small' style='cursor:pointer'>Unggah foto<input type='file' accept='image/*' data-up='" + esc(path) + "' data-dir='" + esc(fd.dir) + "' data-max='" + (fd.max || 1600) + "' data-crop='" + (fd.crop || "") + "'></label></span><span class='note' data-note></span></div></div>";
+    } else c = "<input type='text' " + ph + " value='" + esc(v) + "'>";
+    return "<div class='fld" + w + "'>" + lab + c + "</div>";
+  }
+  function setFromEl(el) {
+    var t = el.dataset.ft, raw = el.value, v;
+    if (t === "num") v = raw === "" ? undefined : Number(raw);
+    else if (t === "lines") v = raw.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+    else if (t === "kv") v = textToKv(raw);
+    else v = (raw === "" && el.dataset.opt) ? undefined : raw;
+    setPath(el.dataset.path, v);
+    markDirty();
+  }
+
+  /* ---------------- views ---------------- */
+  function renderLogin(err) {
+    app.innerHTML = "<div class='adm-login'><h1>Admin situs</h1>" +
+      "<p class='muted'>Halaman ini mengubah isi situs dengan menyimpan perubahan langsung ke repo GitHub Anda. Tanpa token yang punya izin tulis, tidak ada yang bisa mengubah apa pun.</p>" +
+      "<div class='adm-warn'><b>Buat token sekali saja (±5 menit)</b><ol>" +
+      "<li>Buka <a href='https://github.com/settings/personal-access-tokens/new' target='_blank' rel='noopener'>github.com/settings/personal-access-tokens/new</a>.</li>" +
+      "<li>Token name: <i>admin situs</i>. Expiration: <i>90 days</i>.</li>" +
+      "<li>Repository access: <i>Only select repositories</i>, pilih <b>" + esc(cfg.repo) + "</b>.</li>" +
+      "<li>Permissions &rarr; Repository permissions: <b>Contents = Read and write</b> (opsional: Pages = Read-only).</li>" +
+      "<li>Klik <i>Generate token</i>, salin (awalan <code>github_pat_</code>), tempel di bawah.</li></ol>" +
+      "<p class='muted' style='margin:8px 0 0'>Token hanya disimpan di browser ini. Jangan dibagikan. Jika hilang atau bocor, hapus di halaman token GitHub.</p></div>" +
+      "<div class='adm-row'><label>Token</label><input id='tok' type='password' autocomplete='off' placeholder='github_pat_…' value='" + esc(token) + "'></div>" +
+      "<div class='grid2'><div class='adm-row'><label>Pemilik repo</label><input id='own' type='text' value='" + esc(cfg.owner) + "'></div><div class='adm-row'><label>Nama repo</label><input id='rep' type='text' value='" + esc(cfg.repo) + "'></div><div class='adm-row'><label>Branch</label><input id='brn' type='text' value='" + esc(cfg.branch) + "'></div></div>" +
+      "<p class='adm-err' id='lerr'>" + esc(err || "") + "</p><div><button class='btn primary' id='go'>Sambungkan</button></div></div>";
+    $("#go").onclick = connect;
+    $("#tok").addEventListener("keydown", function (e) { if (e.key === "Enter") connect(); });
+  }
+  function connect() {
+    token = $("#tok").value.trim(); cfg.owner = $("#own").value.trim(); cfg.repo = $("#rep").value.trim(); cfg.branch = $("#brn").value.trim() || "main";
+    if (!token) { $("#lerr").textContent = "Isi token dulu."; return; }
+    $("#go").disabled = true; $("#go").textContent = "Menyambung…";
+    api(rp("")).then(function (r) {
+      if (!r.permissions || !r.permissions.push) throw new Error("Token ini tidak punya izin tulis ke " + cfg.owner + "/" + cfg.repo + ". Pastikan Contents = Read and write.");
+      LS.set("adm-token", token); LS.set("adm-cfg", JSON.stringify(cfg));
+      return loadData();
+    }).then(renderShell).catch(function (e) {
+      var msg = e.status === 401 ? "Token ditolak (salah atau kedaluwarsa)." : e.status === 404 ? "Repo atau branch tidak ditemukan, atau token tidak punya akses ke repo ini." : e.message;
+      renderLogin(msg);
+    });
+  }
+  function loadData() {
+    return api(rp("/contents/assets/data.js?ref=" + encodeURIComponent(cfg.branch))).then(function (r) {
+      D = parseData(b64decode(r.content)); base = JSON.stringify(D); pending = {}; dirty = false;
+    });
+  }
+  function renderShell() {
+    var nav = SECTIONS.map(function (s) { return s.sep ? "<div class='sep'>" + esc(s.sep) + "</div>" : "<button data-sec='" + s.id + "'" + (s.id === section ? " aria-current='page'" : "") + ">" + esc(s.label) + "</button>"; }).join("");
+    app.innerHTML = "<div class='adm-shell'><aside class='adm-side'><h2>R—A<sup style='font-size:9px'>®</sup></h2><nav class='adm-nav'>" + nav + "</nav></aside>" +
+      "<main class='adm-main'><div class='adm-top'><span class='status mono' id='status'></span>" +
+      "<a class='btn' href='index.html' target='_blank' rel='noopener'>Lihat situs</a><button class='btn' id='discard'>Buang perubahan</button><button class='btn primary' id='pub'>Simpan &amp; publikasikan</button><button class='btn' id='out'>Keluar</button></div><div id='view'></div></main></div>";
+    app.querySelector(".adm-nav").onclick = function (e) { var b = e.target.closest("button[data-sec]"); if (b) { section = b.dataset.sec; renderShell(); } };
+    $("#pub").onclick = publish; $("#discard").onclick = discard; $("#out").onclick = function () { if (dirty && !confirmOnce($("#out"), "Ada perubahan, keluar?")) return; LS.del("adm-token"); token = ""; D = null; renderLogin(); };
+    renderSection(); updateStatus();
+    var v = $("#view");
+    v.addEventListener("input", onEdit); v.addEventListener("change", onEdit);
+    v.addEventListener("click", onClick);
+  }
+  function renderSection() {
+    var s = byId(section), v = $("#view"), h = "<h1>" + esc(s.title) + "</h1>" + (s.hint ? "<p class='hint'>" + esc(s.hint) + "</p>" : "");
+    if (s.type === "obj") h += "<div class='grid2'>" + s.fields.map(function (fd) { return fieldHTML(fd, fd.k); }).join("") + "</div>";
+    else {
+      var arr = getPath(s.key) || [];
+      h += arr.map(function (it, i) {
+        return "<details class='card' data-i='" + i + "'" + (openCards[s.id + i] ? " open" : "") + "><summary><span class='t'>" + esc(s.itemTitle(it)) + "</span><span class='sub'>" + esc(s.itemSub ? s.itemSub(it) : "") + "</span></summary><div class='body'><div class='grid2'>" +
+          s.fields.map(function (fd) { return fieldHTML(fd, s.key + "." + i + "." + fd.k); }).join("") +
+          "</div><div class='acts'><button class='btn small' data-act='up'>↑ Naik</button><button class='btn small' data-act='down'>↓ Turun</button><button class='btn small' data-act='dup'>Gandakan</button><button class='btn small danger' data-act='del'>Hapus</button></div></div></details>";
+      }).join("") + "<p><button class='btn' data-act='add'>+ Tambah</button> <span class='muted mono'>" + arr.length + " item</span></p>";
+    }
+    v.innerHTML = h;
+  }
+  function onEdit(e) {
+    var el = e.target;
+    if (el.type === "file") { if (el.files && el.files[0]) doUpload(el); return; }
+    if (!el.dataset.path) return;
+    if (e.type === "input" && el.tagName === "SELECT") return;
+    setFromEl(el);
+    var card = el.closest(".card");
+    if (card) { var s = byId(section), it = getPath(s.key)[+card.dataset.i]; card.querySelector(".t").textContent = s.itemTitle(it); card.querySelector(".sub").textContent = s.itemSub ? s.itemSub(it) : ""; }
+    if (el.dataset.path && el.closest(".imgf")) { var pv = el.closest(".imgf").querySelector(".pv"); if (pv && pv.tagName === "IMG") pv.src = el.value; }
+  }
+  var confirmTimers = new WeakMap();
+  function confirmOnce(btn, txt) {
+    if (confirmTimers.has(btn)) { clearTimeout(confirmTimers.get(btn)); confirmTimers.delete(btn); return true; }
+    var old = btn.textContent; btn.textContent = txt || "Yakin?";
+    confirmTimers.set(btn, setTimeout(function () { btn.textContent = old; confirmTimers.delete(btn); }, 3000));
+    return false;
+  }
+  function onClick(e) {
+    var b = e.target.closest("button[data-act]"); if (!b) return;
+    var s = byId(section), arr = getPath(s.key), act = b.dataset.act, card = b.closest(".card"), i = card ? +card.dataset.i : -1;
+    // remember open cards
+    document.querySelectorAll(".card").forEach(function (c) { openCards[s.id + c.dataset.i] = c.open; });
+    if (act === "add") { arr.push(JSON.parse(JSON.stringify(s.blank))); openCards = {}; openCards[s.id + (arr.length - 1)] = true; }
+    else if (act === "del") { if (!confirmOnce(b)) return; arr.splice(i, 1); openCards = {}; }
+    else if (act === "dup") { arr.splice(i + 1, 0, JSON.parse(JSON.stringify(arr[i]))); openCards = {}; openCards[s.id + (i + 1)] = true; }
+    else if (act === "up" && i > 0) { var t = arr[i]; arr[i] = arr[i - 1]; arr[i - 1] = t; openCards = {}; openCards[s.id + (i - 1)] = true; }
+    else if (act === "down" && i < arr.length - 1) { var t2 = arr[i]; arr[i] = arr[i + 1]; arr[i + 1] = t2; openCards = {}; openCards[s.id + (i + 1)] = true; }
+    else return;
+    markDirty(); renderSection();
+  }
+
+  /* ---------------- image upload ---------------- */
+  var slug = function (s) { return (s || "foto").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "foto"; };
+  function doUpload(input) {
+    var file = input.files[0], dir = input.dataset.dir, max = +input.dataset.max, crop = input.dataset.crop, path = input.dataset.up;
+    var note = input.closest(".col").querySelector("[data-note]"); note.textContent = "Memproses…";
+    var work = file.type === "image/svg+xml" ? Promise.resolve({ blob: file, ext: "svg" }) : createImageBitmap(file).then(function (bmp) {
+      var sw = bmp.width, sh = bmp.height, sx = 0, sy = 0;
+      if (crop === "square") { var q = Math.min(sw, sh); sx = (sw - q) / 2; sy = (sh - q) / 3; sw = sh = q; }
+      var sc = Math.min(1, max / Math.max(sw, sh)), w = Math.round(sw * sc), h = Math.round(sh * sc);
+      var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+      var cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, w, h); cx.drawImage(bmp, sx, sy, sw, sh, 0, 0, w, h);
+      return new Promise(function (res) { cv.toBlob(function (bl) { res({ blob: bl, ext: "jpg" }); }, "image/jpeg", 0.86); });
+    });
+    work.then(function (r) {
+      return r.blob.arrayBuffer().then(function (buf) {
+        var np = dir + "/" + slug(file.name.replace(/\.[^.]+$/, "")) + "-" + Date.now().toString(36) + "." + r.ext;
+        pending[np] = { b64: b64encodeBytes(buf), preview: URL.createObjectURL(r.blob) };
+        setPath(path, np); markDirty();
+        var box = input.closest(".imgf"); box.querySelector("input[type=text]").value = np;
+        var pv = box.querySelector(".pv"); if (pv.tagName === "IMG") pv.src = pending[np].preview; else { var im = document.createElement("img"); im.className = "pv"; im.alt = ""; im.src = pending[np].preview; pv.replaceWith(im); }
+        note.textContent = "Siap diunggah (" + Math.round(buf.byteLength / 1024) + " KB). Tekan “Simpan & publikasikan”.";
+      });
+    }).catch(function (err) { note.textContent = "Gagal: " + err.message; });
+  }
+
+  /* ---------------- dirty / status / publish ---------------- */
+  function markDirty() { dirty = JSON.stringify(D) !== base || Object.keys(pending).length > 0; updateStatus(); }
+  function updateStatus(msg, cls) {
+    var st = $("#status"); if (!st) return;
+    st.innerHTML = msg ? esc(msg) : dirty ? "<span class='dirty'>● Ada perubahan yang belum dipublikasikan</span>" : "<span class='muted'>Tersambung ke " + esc(cfg.owner + "/" + cfg.repo + " (" + cfg.branch + ")") + "</span>";
+    var p = $("#pub"), d = $("#discard"); if (p) p.disabled = !dirty || busy; if (d) d.disabled = !dirty || busy;
+  }
+  function toast(msg, err) { var t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, err ? 7000 : 3500); }
+  function discard() {
+    if (!confirmOnce($("#discard"), "Yakin buang?")) return;
+    D = JSON.parse(base); pending = {}; openCards = {}; dirty = false; renderSection(); updateStatus(); toast("Perubahan dibuang.");
+  }
+  function publish() {
+    if (!dirty || busy) return;
+    busy = true; updateStatus("Mempublikasikan…");
+    var files = [{ path: "assets/data.js", content: b64encodeText(serialize(D)) }];
+    // only upload images that are still referenced
+    var used = JSON.stringify(D);
+    Object.keys(pending).forEach(function (p) { if (used.indexOf(p) > -1) files.push({ path: p, content: pending[p].b64 }); });
+    var headSha, baseTree;
+    api(rp("/git/ref/heads/" + cfg.branch)).then(function (r) { headSha = r.object.sha; return api(rp("/git/commits/" + headSha)); })
+      .then(function (c) { baseTree = c.tree.sha; return Promise.all(files.map(function (fl) { return api(rp("/git/blobs"), { method: "POST", body: { content: fl.content, encoding: "base64" } }).then(function (b) { return { path: fl.path, mode: "100644", type: "blob", sha: b.sha }; }); })); })
+      .then(function (tree) { return api(rp("/git/trees"), { method: "POST", body: { base_tree: baseTree, tree: tree } }); })
+      .then(function (t) { return api(rp("/git/commits"), { method: "POST", body: { message: "Update content via admin (" + files.length + " file" + (files.length > 1 ? "s" : "") + ")", tree: t.sha, parents: [headSha] } }); })
+      .then(function (c) { return api(rp("/git/refs/heads/" + cfg.branch), { method: "PATCH", body: { sha: c.sha } }); })
+      .then(function () {
+        base = JSON.stringify(D); pending = {}; dirty = false; busy = false; updateStatus("Tersimpan. Menunggu situs diperbarui…"); toast("Tersimpan di GitHub."); watchBuild();
+      })
+      .catch(function (e) { busy = false; updateStatus(); toast("Gagal menyimpan: " + e.message, true); });
+  }
+  function watchBuild() {
+    var n = 0;
+    (function poll() {
+      api(rp("/pages/builds/latest")).then(function (b) {
+        if (b.status === "built") { updateStatus("Situs sudah diperbarui ✓"); setTimeout(function () { if (!dirty) updateStatus(); }, 6000); }
+        else if (b.status === "errored") updateStatus("Build GitHub Pages gagal. Cek tab Actions di GitHub.");
+        else if (++n < 36) setTimeout(poll, 5000); else updateStatus("Perubahan akan tampil dalam beberapa menit.");
+      }).catch(function () { updateStatus("Tersimpan. Perubahan tampil di situs dalam 1–2 menit."); });
+    })();
+  }
+  window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  /* ---------------- start ---------------- */
+  if (token) {
+    app.innerHTML = "<p class='adm-loading'>Menyambung ke GitHub…</p>";
+    api(rp("")).then(function (r) { if (!r.permissions || !r.permissions.push) throw new Error("no push"); return loadData(); }).then(renderShell)
+      .catch(function (e) { renderLogin(e.status === 401 ? "Token tersimpan sudah tidak berlaku. Masukkan token baru." : ""); });
+  } else renderLogin();
+})();
