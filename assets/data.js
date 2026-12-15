@@ -1,0 +1,159 @@
+/* ============================================================
+   DATA — edit this file only. Source: Google Scholar (user -s8BtB0AAAAJ)
+   and Telkom University Surabaya staff page. Verify before publishing.
+   type: "journal" | "conference" | "service"
+   ============================================================ */
+window.SITE = {
+  name: "Rosyid Abdillah",
+  degrees: "S.Si., M.Kom.",
+  role: "Lecturer",
+  affiliation: "Telkom University Surabaya",
+  location: "Surabaya, Indonesia",
+  email: "", // TODO: isi email kampus, mis. nama@telkomuniversity.ac.id
+  interests: ["User Experience", "User Interface", "Gamification", "Social Media Analytics"],
+  links: {
+    scholar: "https://scholar.google.com/citations?user=-s8BtB0AAAAJ&hl=en",
+    linkedin: "https://www.linkedin.com/in/abdillahrasyid/",
+    staff: "https://bis-sby.telkomuniversity.ac.id/staf-pengajar/rosyid-abdillah/",
+    orcid: "",  // TODO
+    scopus: "", // TODO
+    sinta: ""   // TODO
+  },
+  // Scholar snapshot (Dec 2026)
+  metrics: { citations: 35, hindex: 4, i10: 1 },
+  citationsByYear: { 2020: 2, 2021: 4, 2022: 2, 2023: 5, 2024: 6, 2025: 6, 2026: 10 }
+};
+
+window.RESEARCH = [
+  { year: 2024, title: "UI/UX Design for a Smart Academic System" },
+  { year: 2024, title: "VR-based First-Person Shooter Application for Military Shooting Simulation" },
+  { year: 2023, title: "Accessibility and Usability Evaluation of Political Party Websites as a Foundation for e-Democracy in Indonesia" },
+  { year: 2025, title: "Extreme Programming Implementation for the Gamification App “Unbound Space”" }
+];
+
+window.IP = [
+  { year: 2023, title: "Website Al-Barra Studio Kota Malang", kind: "National copyright (Hak Cipta)" }
+];
+
+window.PUBLICATIONS = [
+  /* ---------- Journal articles ---------- */
+  { type: "journal", year: 2026, authors: ["R Abdillah*", "M Dzulfiqar", "AR Putra"],
+    title: "Performance and Carbon Footprint Evaluation of a PWA-Based Waste Bank Information System",
+    venue: "Journal of Information Systems and Informatics 8(4), 5206–5240" },
+  { type: "journal", year: 2025, authors: ["BA Prasetya", "M Nasrullah", "R Abdillah"],
+    title: "Rancang Bangun Sistem Informasi Pengelolaan Usaha Mikro, Kecil, dan Menengah (Dinas Koperasi Kota Surabaya)",
+    venue: "JUKOMIKA 8(1), 9–17", cites: 7 },
+  { type: "journal", year: 2025, authors: ["R Abdillah*", "R Riski", "U Asfari"],
+    title: "Indonesian Political Party Website Portal Evaluation Rank based on Manual and Automated Usability Score",
+    venue: "Sistemasi: Jurnal Sistem Informasi 14(1), 54–65", cites: 1 },
+  { type: "journal", year: 2020, authors: ["R Abdillah*", "NA Rakhmawati"],
+    title: "Modelling the Measurement of Engagement Index of the Regional Governments' Social Media in Indonesia",
+    venue: "Jurnal Online Informatika 5(1), 27–34", cites: 4 },
+  { type: "journal", year: 2018, authors: ["NA Rakhmawati", "AA Firmansyah", "PM Effendi", "R Abdillah", "TA Cahyono"],
+    title: "Auto Halal detection products based on euclidian distance and cosine similarity",
+    venue: "International Journal on Advanced Science, Engineering and Information Technology", cites: 16 },
+  { type: "journal", year: 2015, authors: ["DE Kusrini", "Suhartono", "R Abdillah", "Mukhtasor"],
+    title: "Modeling Flood and Other Factors Effects on Demand Currency (Outflow) in Jakarta Using Autoregressive Distributed Lag (ARDL)",
+    venue: "International Journal of Applied Mathematics & Statistics 53(5), 153–162" },
+
+  /* ---------- Conference papers ---------- */
+  { type: "conference", year: 2025, authors: ["R Riski", "AD Hafsari", "R Abdillah"],
+    title: "Human-AI Collaboration in User Interface & User Experience Evaluation Using Design Thinking",
+    venue: "Prosiding Seminar Nasional Teknologi dan Sistem Informasi (SNTSI) 5(1), 266–277" },
+  { type: "conference", year: 2025, authors: ["MNP Ma'ady", "A Sulistya", "R Abdillah", "A Dzulkarnain", "M Kamal", "PA Rastiti"],
+    title: "Visualisasi Kisah Nyata untuk Edukasi Digital melalui Komik AI di Era Penipuan Siber",
+    venue: "SENASIF 9, 5549–5555" },
+  { type: "conference", year: 2023, authors: ["MNP Ma'ady", "AN Zahra", "MZ Darmawan", "R Abdillah", "P Anaking"],
+    title: "Analisis Modus Penipuan Digital Teknik Phising melalui Aplikasi WhatsApp Menggunakan Metode BPMN",
+    venue: "Seminar Nasional Sistem Informasi 7(1), 3800–3806", cites: 6 },
+
+  /* ---------- Community service ---------- */
+  { type: "service", year: 2026, authors: ["R Abdillah*", "A Kusumawati", "A Dzulkarnain", "MNP Ma'ady", "P Anaking"],
+    title: "Implementasi Digital Signage Berbasis Web-Automation sebagai Pusat Informasi Prestasi Siswa di MA Unggul Sabira IIBS Mojokerto",
+    venue: "Jurnal Pengabdian Polinema Kepada Masyarakat 13(2), 108–112" },
+  { type: "service", year: 2024, authors: ["AR Putra", "R Abdillah", "RAS Prayoga", "MI Khoirudin", "M Taufikurrahaman"],
+    title: "Developing a profile website for mosque Qori and Imam as a medium for Da'wah",
+    venue: "Abdimas: Jurnal Pengabdian Masyarakat Univ. Merdeka Malang 9(1), 65–76", cites: 1 },
+  { type: "service", year: 2024, authors: ["A Kusumawati", "R Abdillah", "Y Sudianto"],
+    title: "Pelatihan Pengelolaan Website Profile Berbasis Potensi Lokal Desa",
+    venue: "JMM (Jurnal Masyarakat Mandiri) 8(6), 6238–6246" }
+];
+
+/* Right-hand "Selected Work" panel. `image` is optional: put a file in assets/img/
+   (e.g. "assets/img/photo.jpg") and it replaces the generated tile. */
+window.SELECTED = [
+  { name: "Website Usability", year: 2025, venue: "Sistemasi", url: "https://scholar.google.com/scholar?q=Indonesian+Political+Party+Website+Portal+Evaluation+Rank", image: "assets/img/p1.webp", a: "#5d7f66", b: "#1d3b2c" },
+  { name: "Engagement", year: 2020, venue: "Jurnal Online Informatika", url: "https://scholar.google.com/scholar?q=Modelling+the+Measurement+of+Engagement+Index+of+the+Regional+Governments%27+Social+Media+in+Indonesia", image: "assets/img/p2.webp", a: "#16254d", b: "#05070f" },
+  { name: "PWA Carbon", year: 2026, venue: "JISI", url: "https://scholar.google.com/scholar?q=Performance+and+Carbon+Footprint+Evaluation+of+a+PWA-Based+Waste+Bank+Information+System", image: "assets/img/p3.webp", a: "#d8c48f", b: "#8a6d2b" },
+  { name: "Halal Detection", year: 2018, venue: "IJASEIT", url: "https://scholar.google.com/scholar?q=Auto+Halal+detection+products+based+on+euclidian+distance+and+cosine+similarity", image: "assets/img/p4.webp", a: "#b9ab9b", b: "#4a423a" }
+];
+
+/* ---- Pages: add entries here. Empty lists show "Coming soon." ---- */
+window.NAV = [
+  ["Home", "index.html"],
+  ["Updates", "updates.html"],
+  ["Research", "research.html"],
+  ["Publication", "publications.html"],
+  ["Project", "freelance.html"],
+  ["IP Rights", "ip-rights.html"],
+  ["Lecturers", "lecturers.html"],
+  ["Students", "students.html"],
+  ["Beyond Work", "beyond-work.html"]
+];
+// { year, title, client, kind, url }
+window.FREELANCE = [
+  { year: 2023, title: "Website Al-Barra Studio Kota Malang", client: "Al-Barra Studio", kind: "Website", url: "" }
+];
+// { code, title, level, term }  e.g. { code: "IS101", title: "User Experience Design", level: "Undergraduate", term: "2026" }
+window.COURSES = [];
+
+/* Image shown in the side panel of each section page (20% width, liquid hover effect). */
+window.PAGE_IMG = {
+  research: "assets/img/p1.webp",
+  publications: "assets/img/p2.webp",
+  freelance: "assets/img/p3.webp",
+  ip: "assets/img/p4.webp",
+  lecturers: "assets/img/p1.webp",
+  students: "assets/img/p3.webp",
+  beyond: "assets/img/p2.webp",
+  updates: "assets/img/p4.webp"
+};
+
+
+/* ---- STUDENTS (DUMMY DATA: replace with real entries) ----
+   status: "active" | "alumni"; photo: square image (avatar placeholder used here)
+   batch = Angkatan, topic = Topik TA. */
+window.STUDENTS = [
+  { status: "active", name: "Nama Mahasiswa 1", photo: "assets/img/students/s1.svg", batch: 2022, topic: "Evaluasi usability aplikasi layanan kampus dengan SUS dan eye tracking", email: "mahasiswa1@example.com" },
+  { status: "active", name: "Nama Mahasiswa 2", photo: "assets/img/students/s2.svg", batch: 2022, topic: "Perancangan UI/UX aplikasi bank sampah berbasis PWA", email: "mahasiswa2@example.com" },
+  { status: "active", name: "Nama Mahasiswa 3", photo: "assets/img/students/s3.svg", batch: 2023, topic: "Gamifikasi untuk meningkatkan keterlibatan belajar mahasiswa baru", email: "mahasiswa3@example.com" },
+  { status: "active", name: "Nama Mahasiswa 4", photo: "assets/img/students/s4.svg", batch: 2023, topic: "Analisis sentimen media sosial pemerintah daerah", email: "mahasiswa4@example.com" },
+  { status: "alumni", name: "Nama Alumni 1", photo: "assets/img/students/s5.svg", batch: 2019, topic: "Sistem informasi pengelolaan UMKM untuk dinas koperasi", email: "alumni1@example.com" },
+  { status: "alumni", name: "Nama Alumni 2", photo: "assets/img/students/s6.svg", batch: 2019, topic: "Analisis modus penipuan digital dengan pemodelan BPMN", email: "alumni2@example.com" },
+  { status: "alumni", name: "Nama Alumni 3", photo: "assets/img/students/s7.svg", batch: 2020, topic: "Website profil desa berbasis potensi lokal", email: "alumni3@example.com" }
+];
+
+/* ---- BEYOND WORK GALLERY (DUMMY DATA: replace with real photos) ----
+   Put photos in assets/img/gallery/. Portrait 4:5 looks best. */
+window.GALLERY = [
+  { src: "assets/img/gallery/g1.jpg", caption: "Sunrise run", year: 2026 },
+  { src: "assets/img/gallery/g2.jpg", caption: "Night ride", year: 2026 },
+  { src: "assets/img/gallery/g3.jpg", caption: "Coffee break", year: 2026 },
+  { src: "assets/img/gallery/g4.jpg", caption: "Street walk", year: 2025 },
+  { src: "assets/img/gallery/g5.jpg", caption: "Hiking trail", year: 2025 },
+  { src: "assets/img/gallery/g6.jpg", caption: "Sunday market", year: 2025 },
+  { src: "assets/img/gallery/g7.jpg", caption: "Garden", year: 2024 },
+  { src: "assets/img/gallery/g8.jpg", caption: "Late reading", year: 2024 }
+];
+
+/* ---- UPDATES (DUMMY DATA: replace with what you are working on) ----
+   date: "YYYY-MM-DD"; category: any label (filter buttons are built from these);
+   status: "Ongoing" | "Done" (optional); photo: image in assets/img/updates/ (4:3 looks best, optional); text: one or two sentences; link: optional URL. */
+window.UPDATES = [
+  { date: "2026-12-08", photo: "assets/img/updates/u1.jpg", category: "Research", status: "Ongoing", title: "Drafting a paper on usability evaluation of campus service apps", text: "Survey responses and eye-tracking sessions are collected. Analysis starts next week." },
+  { date: "2026-12-01", photo: "assets/img/updates/u2.jpg", category: "Teaching", status: "Ongoing", title: "Preparing next semester's user experience course", text: "Updating the syllabus and a new studio assignment on interface critique." },
+  { date: "2026-11-20", photo: "assets/img/updates/u3.jpg", category: "Community Service", status: "Done", title: "Digital signage handed over to a partner school", text: "The student achievement display is running and the school staff were trained to manage it." },
+  { date: "2026-11-05", photo: "assets/img/updates/u4.jpg", category: "Event", status: "Done", title: "Presented at a national information systems seminar", text: "A short talk on human-AI collaboration in interface evaluation." },
+  { date: "2026-10-14", photo: "assets/img/updates/u5.jpg", category: "Research", status: "Done", title: "Journal article submitted", text: "Submitted a manuscript on the performance and carbon footprint of progressive web apps." },
+  { date: "2026-09-02", photo: "assets/img/updates/u6.jpg", category: "Students", status: "Ongoing", title: "Supervising final-year projects", text: "Four projects this term, covering usability testing, gamification and social media analytics." }
+];

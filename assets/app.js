@@ -1,0 +1,271 @@
+(function () {
+  var S = window.SITE, $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var scholarQ = function (t) { return "https://scholar.google.com/scholar?q=" + encodeURIComponent(t); };
+  var yr = $("#year"); if (yr) yr.textContent = new Date().getFullYear();
+
+
+  // ---------- menu (top right, every page) ----------
+  var menu = $("#menu");
+  if (menu) {
+    var here = (location.pathname.split("/").pop() || "index.html");
+    menu.innerHTML = window.NAV.map(function (n) {
+      var cur = n[1] === here ? " aria-current='page'" : "";
+      return "<li><a href='" + n[1] + "'" + cur + "><span class='roll' style='--h:12px;--o:22px'><span data-t='" + esc(n[0]) + "'>" + esc(n[0]) + "</span></span></a></li>";
+    }).join("");
+  }
+
+  // ---------- section pages ----------
+  var page = document.body.dataset.page, box = $("#content");
+  if (box && page && page !== "publications") {
+    var sec = function (label, inner) { return "<section class='group'><h2>" + label + "</h2><div>" + inner + "</div></section>"; };
+    var soon = "<p class='empty'>Coming soon.</p>";
+    var rows = function (items, fn) { return items.length ? "<ol class='pubs'>" + items.map(fn).join("") + "</ol>" : soon; };
+    var byYear = function (items, fn) {
+      var ys = []; items.slice().sort(function (a, b) { return b.year - a.year; }).forEach(function (x) { if (ys.indexOf(x.year) < 0) ys.push(x.year); });
+      return ys.map(function (y) { return "<div class='yr'><h3>" + y + "</h3>" + rows(items.filter(function (x) { return x.year === y; }), fn) + "</div>"; }).join("") || soon;
+    };
+    var html = "";
+    if (page === "research") {
+      var c = S.citationsByYear, mx = Math.max.apply(null, Object.keys(c).map(function (k) { return c[k]; }));
+      html += sec("(Interests)", "<ul class='tags'>" + S.interests.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>");
+      html += sec("(Projects)", byYear(window.RESEARCH, function (r) { return "<li><span class='t' style='cursor:default'>" + esc(r.title) + "</span></li>"; }));
+      html += sec("(Scholar metrics)", "<p class='mono10' style='margin-bottom:14px'>" + S.metrics.citations + " citations / h-index " + S.metrics.hindex + " / i10-index " + S.metrics.i10 + "</p><div class='bars'>" +
+        Object.keys(c).map(function (y) { return "<div><span>" + y + "</span><i style='width:" + Math.round(c[y] / mx * 100) + "%'></i><b>" + c[y] + "</b></div>"; }).join("") + "</div>");
+    } else if (page === "freelance") {
+      html += sec("(Projects)", byYear(window.FREELANCE, function (f) {
+        var t = f.url ? "<a class='t' href='" + esc(f.url) + "' target='_blank' rel='noopener'>" + esc(f.title) + "</a>" : "<span class='t' style='cursor:default'>" + esc(f.title) + "</span>";
+        return "<li><span class='a'>" + esc(f.kind || "") + (f.client ? " — " + esc(f.client) : "") + "</span>" + t + "</li>";
+      }));
+    } else if (page === "ip") {
+      html += sec("(Intellectual property)", byYear(window.IP, function (r) { return "<li><span class='a'>" + esc(r.kind) + "</span><span class='t' style='cursor:default'>" + esc(r.title) + "</span></li>"; }));
+    } else if (page === "lecturers") {
+      html += sec("(Position)", "<p class='t' style='font-weight:500;font-size:16px'>" + esc(S.role) + "</p><p class='a' style='color:var(--gray)'>" + esc(S.affiliation) + ", " + esc(S.location) + "</p>");
+      html += sec("(Courses)", rows(window.COURSES, function (k) { return "<li><span class='a'>" + esc((k.code || "") + (k.level ? " · " + k.level : "") + (k.term ? " · " + k.term : "")) + "</span><span class='t' style='cursor:default'>" + esc(k.title) + "</span></li>"; }));
+    } else if (page === "updates") {
+      html += "<div class='pubtools' id='ufilter'></div><div id='ulist'></div>";
+    } else if (page === "beyond") {
+      html += window.GALLERY.length ? "<div class='gallery' id='gallery'></div>" : soon;
+    } else if (page === "students") {
+      var person = function (s) {
+        return "<li class='person'><img src='" + esc(s.photo) + "' alt='" + esc(s.name) + "' draggable='false'><div><p class='nm'>" + esc(s.name) + "</p>" +
+          "<p class='mono10 bt'>[ Angkatan " + esc(s.batch) + " ]</p><p class='tp'>" + esc(s.topic) + "</p>" +
+          (s.email ? "<a class='em' href='mailto:" + esc(s.email) + "'>" + esc(s.email) + "</a>" : "") + "</div></li>";
+      };
+      var grp = function (st) { var l = window.STUDENTS.filter(function (s) { return s.status === st; }); return l.length ? "<ul class='people'>" + l.map(person).join("") + "</ul>" : soon; };
+      html += sec("(Active Student)", grp("active"));
+      html += sec("(Alumni)", grp("alumni"));
+    }
+    box.innerHTML = html;
+    if (page === "updates") initUpdates();
+  }
+
+  function initUpdates() {
+    var all = (window.UPDATES || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var cats = []; all.forEach(function (u) { if (cats.indexOf(u.category) < 0) cats.push(u.category); });
+    var cur = "All", fil = $("#ufilter"), list = $("#ulist");
+    var fmt = function (d, o) { return new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", Object.assign({ timeZone: "UTC" }, o)); };
+    var entry = function (u) {
+      var st = u.status ? "<span class='st " + (u.status === "Ongoing" ? "on" : "") + "'>" + (u.status === "Ongoing" ? "<i></i>" : "") + esc(u.status) + "</span>" : "";
+      var title = u.link ? "<a class='ut' href='" + esc(u.link) + "' target='_blank' rel='noopener'>" + esc(u.title) + "</a>" : "<span class='ut'>" + esc(u.title) + "</span>";
+      var photo = u.photo ? "<img class='up' src='" + esc(u.photo) + "' alt='" + esc(u.title) + "' draggable='false'>" : "";
+      return "<li class='upd'>" + photo + "<div class='ub'><span class='meta'><span>[ " + fmt(u.date, { day: "2-digit", month: "short", year: "numeric" }) + " ]</span><span>" + esc(u.category) + "</span>" + st + "</span>" + title + (u.text ? "<span class='ux'>" + esc(u.text) + "</span>" : "") + "</div></li>";
+    };
+    var draw = function () {
+      var items = all.filter(function (u) { return cur === "All" || u.category === cur; });
+      var months = []; items.forEach(function (u) { var m = u.date.slice(0, 7); if (months.indexOf(m) < 0) months.push(m); });
+      list.innerHTML = months.length ? months.map(function (m) {
+        return "<section class='group'><h2>(" + fmt(m + "-01", { month: "long", year: "numeric" }) + ")</h2><ol class='updates'>" + items.filter(function (u) { return u.date.slice(0, 7) === m; }).map(entry).join("") + "</ol></section>";
+      }).join("") : "<p class='empty'>Coming soon.</p>";
+      fil.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.c === cur); });
+    };
+    fil.innerHTML = ["All"].concat(cats).map(function (c) { return "<button type='button' data-c='" + esc(c) + "'>" + esc(c) + "</button>"; }).join("");
+    fil.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { cur = b.dataset.c; draw(); } });
+    draw();
+  }
+
+  // ---------- side image on section pages: 35% panel, same liquid effect ----------
+  var side = $("#side"), sFluid = null, setSideImage = function () {};
+  var sortedGallery = (window.GALLERY || []).slice().sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
+  var sideUrl = (page === "beyond" && sortedGallery.length) ? sortedGallery[0].src : (window.PAGE_IMG || {})[page];
+  if (side && sideUrl) {
+    var dataSrc = function (u) { return (window.IMG_DATA && window.IMG_DATA[u]) || u; };
+    side.innerHTML = "<div class='stage'><div class='slide on'><img src='" + esc(sideUrl) + "' alt='' draggable='false'></div></div>";
+    var sStage = side.firstChild, sImg = sStage.querySelector("img"), pendingUrl = null;
+    // The static image behind the canvas only changes when the canvas swaps too, so both always show the same picture.
+    var commit = function () { if (pendingUrl) { sImg.src = pendingUrl; pendingUrl = null; } };
+    setSideImage = function (u) {
+      if (!sFluid) { sImg.src = u; return; }
+      pendingUrl = u; sFluid.setImage(dataSrc(u));
+    };
+    if (window.mountFluid && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      try {
+        var sCv = document.createElement("canvas");
+        sCv.style.cssText = "position:absolute;top:-10%;left:-10%;width:120%;height:120%;overflow:hidden;visibility:hidden";
+        sStage.appendChild(sCv);
+        sFluid = window.mountFluid(sCv, sStage, {
+          src: dataSrc(sideUrl),
+          onReady: function () { sCv.style.visibility = "visible"; commit(); },
+          onError: function () { sCv.style.visibility = "hidden"; commit(); }
+        }, 4, 0.5, 1, 0.8);
+        if (!sFluid) sCv.remove();
+      } catch (err) { sFluid = null; }
+    }
+    var sCur = $("#cursor");
+    if (sCur && matchMedia("(hover: hover) and (min-width: 810px)").matches) {
+      var sx = 0, sy = 0, cx2 = 0, cy2 = 0, sraf = 0;
+      var sLoop = function () {
+        cx2 += (sx - cx2) * 0.35; cy2 += (sy - cy2) * 0.35;
+        sCur.style.left = cx2 + "px"; sCur.style.top = cy2 + "px";
+        sraf = (Math.abs(sx - cx2) + Math.abs(sy - cy2) > 0.3) ? requestAnimationFrame(sLoop) : 0;
+      };
+      side.addEventListener("mouseenter", function (e) { sx = cx2 = e.clientX; sy = cy2 = e.clientY; sCur.style.left = sx + "px"; sCur.style.top = sy + "px"; sCur.classList.add("on"); });
+      side.addEventListener("mousemove", function (e) { sx = e.clientX; sy = e.clientY; if (!sraf) sraf = requestAnimationFrame(sLoop); });
+      side.addEventListener("mouseleave", function () { sCur.classList.remove("on"); });
+    }
+  }
+
+  // ---------- Beyond Work: hovered photo widens, side image follows (like the Home thumbnails) ----------
+  var gal = $("#gallery");
+  if (gal) {
+    var photos = window.GALLERY.slice().sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
+    var active = 0, GAP = 12, canHover = matchMedia("(hover: hover)").matches;
+    var activate2 = function (i) {
+      active = i;
+      gal.querySelectorAll("figure").forEach(function (f) { f.classList.toggle("on", +f.dataset.i === i); });
+      setSideImage(photos[i].src);
+    };
+    var build = function () {
+      var w = gal.clientWidth, cols = w >= 900 ? 4 : w >= 600 ? 3 : 2;
+      var base = (w - GAP * (cols - 1)) / cols;
+      gal.style.setProperty("--th", Math.round(base * 1.25) + "px");
+      var out = "";
+      for (var r = 0; r < photos.length; r += cols) {
+        out += "<div class='grow'>" + photos.slice(r, r + cols).map(function (p, k) {
+          var i = r + k;
+          return "<figure data-i='" + i + "'" + (i === active ? " class='on'" : "") + "><div class='tile'><img src='" + esc(p.src) + "' alt='" + esc(p.caption || "") + "' loading='lazy' draggable='false'></div><figcaption><b>" + esc(p.caption || "") + "</b>" + (p.year ? "<span>" + p.year + "</span>" : "") + "</figcaption></figure>";
+        }).join("") + "</div>";
+      }
+      gal.innerHTML = out;
+      if (canHover) gal.querySelectorAll("figure").forEach(function (f) {
+        f.addEventListener("mouseenter", function () { activate2(+f.dataset.i); });
+      });
+    };
+    build();
+    var rt, lastW = gal.clientWidth;
+    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { if (gal.clientWidth !== lastW) { lastW = gal.clientWidth; build(); } }, 150); });
+  }
+
+  // ---------- home ----------
+  if ($("#stage")) {
+    var P = window.PUBLICATIONS;
+
+
+    var L = S.links, soc = [["LinkedIn", L.linkedin], ["Google Scholar", L.scholar], ["Staff page", L.staff], ["ORCID", L.orcid], ["Scopus", L.scopus], ["SINTA", L.sinta]]
+      .filter(function (s) { return s[1]; }).slice(0, 4);
+    $("#social").innerHTML = soc.map(function (s) {
+      return "<li><a href='" + s[1] + "' target='_blank' rel='noopener'><span class='roll'><span data-t='" + esc(s[0]) + "'>" + esc(s[0]) + "</span></span></a></li>";
+    }).join("");
+
+    // live clock, Western Indonesia Time
+    var clock = $("#clock");
+    function tick() {
+      var d = new Date(), o = { timeZone: "Asia/Jakarta" };
+      var wd = d.toLocaleDateString("en-US", Object.assign({ weekday: "short" }, o)).toUpperCase();
+      var tm = d.toLocaleTimeString("en-US", Object.assign({ hour: "numeric", minute: "2-digit", second: "2-digit" }, o));
+      clock.textContent = wd + " " + tm;
+    }
+    tick(); setInterval(tick, 1000);
+
+    // selected work: stage + thumbnails
+    var items = window.SELECTED;
+    function art(it, sm) {
+      if (it.image) return "<img src='" + esc(it.image) + "' alt='' draggable='false'>";
+      return "<div class='art' style='--a:" + it.a + ";--b:" + it.b + "'></div>";
+    }
+    $("#stage").innerHTML = items.map(function (it, i) { return "<div class='slide" + (i ? "" : " on") + "'>" + art(it, false) + "</div>"; }).join("");
+    $("#thumbs").innerHTML = items.map(function (it, i) {
+      var n = ("0" + (i + 1)).slice(-2);
+      return "<a class='thumb" + (i ? "" : " on") + "' href='" + esc(it.url) + "' target='_blank' rel='noopener'><div class='tile'>" + art(it, true) + "</div><div class='cap'><b>" + n + "</b><b>—</b><b>" + esc(it.name) + "</b></div></a>";
+    }).join("");
+    var slides = document.querySelectorAll(".slide"), thumbs = document.querySelectorAll(".thumb"), stage = $("#stage");
+    stage.href = items[0].url;
+    // liquid hover effect (WebGL). Falls back to plain slides if unavailable.
+    var imgSrc = function (u) { return (window.IMG_DATA && window.IMG_DATA[u]) || u; };
+    var fluid = null;
+    if (window.mountFluid && items[0].image && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      try {
+        var cv = document.createElement("canvas");
+        cv.style.cssText = "position:absolute;top:-10%;left:-10%;width:120%;height:120%;overflow:hidden;visibility:hidden";
+        stage.appendChild(cv);
+        fluid = window.mountFluid(cv, stage, {
+          src: imgSrc(items[0].image),
+          onReady: function () { cv.style.visibility = "visible"; stage.classList.add("fx"); },
+          onError: function () { fluid = null; cv.remove(); stage.classList.remove("fx"); }
+        }, 4, 0.5, 1, 0.8);
+        if (!fluid) cv.remove();
+      } catch (err) { fluid = null; }
+    }
+    function activate(i) {
+      if (fluid) fluid.setImage(imgSrc(items[i].image));
+      slides.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+      thumbs.forEach(function (t, k) { t.classList.toggle("on", k === i); });
+      stage.href = items[i].url;
+    }
+    thumbs.forEach(function (t, i) {
+      t.addEventListener("mouseenter", function () { activate(i); });
+      t.addEventListener("focus", function () { activate(i); });
+    });
+
+    // "View Paper" cursor: follows the pointer over the whole right panel
+    var cur = $("#cursor"), panel = document.querySelector(".right");
+    if (matchMedia("(hover: hover) and (min-width: 810px)").matches) {
+      var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+      function loop() {
+        cx += (tx - cx) * 0.35; cy += (ty - cy) * 0.35;
+        cur.style.left = cx + "px"; cur.style.top = cy + "px";
+        raf = (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3) ? requestAnimationFrame(loop) : 0;
+      }
+      panel.addEventListener("mouseenter", function (e) { tx = cx = e.clientX; ty = cy = e.clientY; cur.style.left = cx + "px"; cur.style.top = cy + "px"; cur.classList.add("on"); });
+      panel.addEventListener("mousemove", function (e) { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+      panel.addEventListener("mouseleave", function () { cur.classList.remove("on"); });
+    }
+  }
+
+  // ---------- publications ----------
+  var list = $("#pubs");
+  if (list) {
+    var state = { type: "all", q: "" };
+    var names = { journal: "(Journal articles)", conference: "(Conference papers)", service: "(Community service)" };
+    var authors = function (a) { return a.map(function (n) { return /^R Abdil/.test(n) ? "<b>" + esc(n) + "</b>" : esc(n); }).join(", "); };
+    function entry(p) {
+      return "<li><span class='a'>" + authors(p.authors) + "</span><a class='t' href='" + scholarQ(p.title) + "' target='_blank' rel='noopener'>" + esc(p.title) + "</a><span class='v'>" + esc(p.venue) + (p.cites ? " <span class='cite'>[ cited " + p.cites + " ]</span>" : "") + "</span></li>";
+    }
+    function render() {
+      var q = state.q.toLowerCase();
+      var items = window.PUBLICATIONS.filter(function (p) {
+        return (state.type === "all" || p.type === state.type) && (!q || (p.title + p.venue + p.authors.join(" ") + p.year).toLowerCase().indexOf(q) > -1);
+      }).sort(function (a, b) { return b.year - a.year; });
+      var html = "";
+      ["journal", "conference", "service"].forEach(function (t) {
+        var g = items.filter(function (p) { return p.type === t; });
+        if (!g.length) return;
+        var years = []; g.forEach(function (p) { if (years.indexOf(p.year) < 0) years.push(p.year); });
+        html += "<section class='group'><h2>" + names[t] + " " + g.length + "</h2><div>" + years.map(function (y) {
+          return "<div class='yr'><h3>" + y + "</h3><ol class='pubs'>" + g.filter(function (p) { return p.year === y; }).map(entry).join("") + "</ol></div>";
+        }).join("") + "</div></section>";
+      });
+      list.innerHTML = html || "<p class='empty'>No matching publications.</p>";
+      $("#count").textContent = "[ " + items.length + " / " + window.PUBLICATIONS.length + " ]";
+    }
+    $("#q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
+    document.querySelectorAll(".pubtools button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.type = b.dataset.type;
+        document.querySelectorAll(".pubtools button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        render();
+      });
+    });
+    render();
+  }
+})();
