@@ -37,8 +37,8 @@ Menu "Beyond Work" -> `beyond-work.html`. Put photos in `assets/img/gallery/` an
 `updates.html` lists what you are working on. Edit `window.UPDATES` in `assets/data.js` (date, category, status, title, text, optional link). Filter buttons are built from the categories.
 
 ## Admin (edit content without touching code)
-Open `https://abdillahrasyid.github.io/admin.html`. It edits `assets/data.js` and uploads photos by committing to this repo through the GitHub API.
+Open the admin page (its file name is not linked anywhere on the site). It edits `assets/data.js` and uploads photos by committing to this repo through the GitHub API.
 1. Create a fine-grained token at github.com/settings/personal-access-tokens/new: only this repository, permission **Contents = Read and write** (Pages = Read-only is optional), expiry 90 days.
 2. Paste it into the admin page. It is kept only in that browser (localStorage). Delete it on GitHub if it is lost or leaked.
 3. Edit, then press **Simpan & publikasikan**. GitHub Pages republishes in about 1-2 minutes. Every save is a commit, so any change can be reverted from the repo history.
-The page has `noindex` and is not linked from the menu. Without a token with write access nobody can change anything.
+The page has `noindex` and is not linked from the menu. The repository is public, so the file name is findable; real protection is the token, not the URL. Without a token with write access nobody can change anything.
