@@ -227,7 +227,7 @@ window.SELECTED = [
     "year": 2025,
     "venue": "Sistemasi",
     "url": "https://scholar.google.com/scholar?q=Indonesian+Political+Party+Website+Portal+Evaluation+Rank",
-    "image": "assets/img/gambar-mxottlbo.jpg",
+    "image": "assets/img/exec-edcc3678-686d-4eea-ad35-d5969447c32-mxou3ytv.jpg",
     "a": "#5d7f66",
     "b": "#1d3b2c"
   },
