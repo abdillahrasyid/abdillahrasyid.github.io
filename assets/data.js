@@ -399,6 +399,11 @@ window.GALLERY = [
     "year": 2026
   },
   {
+    "src": "assets/img/gallery/gambar1-mxpauljr.jpg",
+    "caption": "Segara Anak",
+    "year": 2015
+  },
+  {
     "src": "assets/img/gallery/g3.jpg",
     "caption": "Coffee break",
     "year": 2026
@@ -407,11 +412,6 @@ window.GALLERY = [
     "src": "assets/img/gallery/g4.jpg",
     "caption": "Street walk",
     "year": 2025
-  },
-  {
-    "src": "assets/img/gallery/gambar1-mxpauljr.jpg",
-    "caption": "Segara Anak",
-    "year": 2015
   },
   {
     "src": "assets/img/gallery/g6.jpg",
