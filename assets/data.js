@@ -533,5 +533,6 @@ window.TEXT = {
 
 /* Page layout: default | alt */
 window.THEME = {
-  "layout": "default"
+  "layout": "alt"
 };
+
