@@ -91,8 +91,8 @@
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.date; }, fields: [
         f("date", "Tanggal", { t: "date" }), f("category", "Kategori"), f("status", "Status", { t: "sel", opts: STATUS }), f("link", "Tautan (opsional)", { opt: 1 }),
         f("title", "Judul", { wide: 1 }), f("text", "Ringkasan", { t: "area", wide: 1 }), f("photo", "Foto (4:3)", { t: "img", dir: "assets/img/updates", max: 1200, wide: 1 })] },
-    { id: "research", label: "Research", type: "list", key: "RESEARCH", title: "Proyek riset", blank: { year: new Date().getFullYear(), title: "" },
-      itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [f("year", "Tahun", { t: "num" }), f("title", "Judul", { t: "area", wide: 1 })] },
+    { id: "research", label: "Research", type: "list", key: "RESEARCH", title: "Proyek riset", blank: { year: new Date().getFullYear(), title: "", funding: "" },
+      itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [f("year", "Tahun", { t: "num" }), f("title", "Judul", { t: "area", wide: 1 }), f("funding", "Sumber pendanaan / hibah", { opt: 1, wide: 1 })] },
     { id: "publications", label: "Publication", type: "list", key: "PUBLICATIONS", title: "Publikasi", hint: "Tandai corresponding author dengan * di belakang namanya.", blank: { type: "journal", year: new Date().getFullYear(), authors: ["R Abdillah*"], title: "", venue: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year + " · " + i.type; }, fields: [
         f("type", "Jenis", { t: "sel", opts: [["journal", "Journal article"], ["conference", "Conference paper"], ["service", "Community service"]] }), f("year", "Tahun", { t: "num" }),

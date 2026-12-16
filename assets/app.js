@@ -48,7 +48,7 @@
     if (page === "research") {
       var c = S.citationsByYear, mx = Math.max.apply(null, Object.keys(c).map(function (k) { return c[k]; }));
       html += sec("(Interests)", "<ul class='tags'>" + S.interests.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>");
-      html += sec("(Projects)", byYear(window.RESEARCH, function (r) { return "<li><span class='t' style='cursor:default'>" + esc(r.title) + "</span></li>"; }));
+      html += sec("(Projects)", byYear(window.RESEARCH, function (r) { return "<li><span class='t' style='cursor:default'>" + esc(r.title) + "</span>" + (r.funding ? "<span class='v'>" + esc(r.funding) + "</span>" : "") + "</li>"; }));
       html += sec("(Scholar metrics)", "<p class='mono10' style='margin-bottom:14px'>" + S.metrics.citations + " citations / h-index " + S.metrics.hindex + " / i10-index " + S.metrics.i10 + "</p><div class='bars'>" +
         Object.keys(c).map(function (y) { return "<div><span>" + y + "</span><i style='width:" + Math.round(c[y] / mx * 100) + "%'></i><b>" + c[y] + "</b></div>"; }).join("") + "</div>");
     } else if (page === "freelance") {
