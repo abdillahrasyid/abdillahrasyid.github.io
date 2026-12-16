@@ -207,6 +207,7 @@
     }).join("");
     var slides = document.querySelectorAll(".slide"), thumbs = document.querySelectorAll(".thumb"), stage = $("#stage");
     stage.href = items[0].url;
+    var cc = $("#coverCap"); if (cc) cc.textContent = "01 — " + items[0].name;
     // liquid hover effect (WebGL). Falls back to plain slides if unavailable.
     var imgSrc = function (u) { return (window.IMG_DATA && window.IMG_DATA[u]) || u; };
     var fluid = null;

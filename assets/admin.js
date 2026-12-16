@@ -47,7 +47,7 @@
     PUBLICATIONS: "Publications. type: journal | conference | service. authors: * marks corresponding author",
     SELECTED: "Home page: right-hand thumbnails", NAV: "Menu items", FREELANCE: "Projects (page: Project)", COURSES: "Courses (page: Lecturers)",
     STUDENTS: "Students. status: active | alumni", GALLERY: "Beyond Work gallery", PAGE_IMG: "Cover image of each section page",
-    UPDATES: "Updates. date: YYYY-MM-DD", TEXT: "Editable texts"
+    UPDATES: "Updates. date: YYYY-MM-DD", TEXT: "Editable texts", THEME: "Page layout: default | alt"
   };
   function parseData(src) { var w = {}; new Function("window", src)(w); return w; }
   function serialize(obj) {
@@ -62,6 +62,9 @@
   var PAGES = [["research", "Research"], ["publications", "Publication"], ["freelance", "Project"], ["ip", "IP Rights"], ["lecturers", "Lecturers"], ["students", "Students"], ["beyond", "Beyond Work"], ["updates", "Updates"]];
   var SECTIONS = [
     { sep: "Umum" },
+    { id: "theme", label: "Tampilan", type: "obj", title: "Gaya tampilan situs", hint: "Default: foto di kanan. Alternatif: foto di kiri sebagai kartu, menu dan teks di kanan. Berlaku untuk Home dan semua halaman. Untuk mencoba tanpa mengubah situs, tambahkan ?layout=alt di akhir alamat halaman.", fields: [
+      f("THEME.layout", "Gaya tampilan", { t: "sel", opts: [["default", "Default"], ["alt", "Alternatif"]], wide: 1 })
+    ] },
     { id: "site", label: "Profil", type: "obj", title: "Profil", hint: "Nama, afiliasi, tautan, dan angka Google Scholar yang tampil di situs.", fields: [
       f("SITE.name", "Nama"), f("SITE.degrees", "Gelar"), f("SITE.role", "Jabatan"), f("SITE.affiliation", "Afiliasi"), f("SITE.location", "Lokasi"), f("SITE.email", "Email"),
       f("SITE.photo", "Foto profil (persegi)", { t: "img", dir: "assets/img", max: 900, crop: "square", wide: 1 }),

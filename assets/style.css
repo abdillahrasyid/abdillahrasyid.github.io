@@ -294,3 +294,29 @@ html { overflow-y: scroll; }
 .upd .up { flex: none; width: 190px; aspect-ratio: 4 / 3; object-fit: cover; background: #ededed; display: block; }
 .upd .ub { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 @media (max-width: 809.98px) { .upd { flex-direction: column; gap: 10px; } .upd .up { width: 100%; } }
+
+/* ---------- alternative layout (Admin > Tampilan > Alternatif; preview any page with ?layout=alt) ----------
+   Same two-column structure as the default, mirrored: the image panel moves to the left as an inset card,
+   text and menu sit in the right column. Applies to Home and to every section page. */
+@media (min-width: 1200px) {
+  .alt .top, .alt .mid, .alt .bottom { grid-column: 2; }
+  .alt .top { padding-top: 28px; }
+  /* Home: headline at the top, profile block at the bottom */
+  .alt .home .mid { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding-top: 72px; }
+  .alt .home .about { justify-content: flex-start; padding-bottom: 24px; }
+  .alt .home .about .photo { margin: 0; }
+  .alt .right { left: 20px; right: auto; top: 20px; width: calc(50% - 30px); height: calc(100vh - 40px); }
+  /* section pages */
+  .alt .plain .page { grid-template-columns: 1fr 1fr; }
+  .alt .plain .mid { padding-top: 72px; }
+  .alt .side { grid-column: 1; left: 20px; right: auto; top: 20px; width: calc(50% - 30px); height: calc(100vh - 40px); }
+}
+/* the alternative Home shows a single cover image (no thumbnails) with a small caption */
+.alt .thumbs { display: none; }
+.cover-cap { display: none; }
+.alt .cover-cap { display: block; position: absolute; left: 20px; bottom: 20px; z-index: 3; margin: 0; color: #fff; pointer-events: none; }
+.alt .shade { display: block; height: 140px; background: linear-gradient(transparent, rgba(0,0,0,.4)); }
+@media (max-width: 809.98px) {
+  .alt .right { padding: 0; background: none; margin-top: 24px; }
+  .alt .right .stage { display: block; position: relative; inset: auto; height: 80vw; background: #000; overflow: hidden; }
+}
