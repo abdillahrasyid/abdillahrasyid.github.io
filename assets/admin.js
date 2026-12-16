@@ -110,7 +110,7 @@
       itemTitle: function (i) { return i.name || "(tanpa nama)"; }, itemSub: function (i) { return i.status + " · " + i.batch; }, fields: [
         f("status", "Status", { t: "sel", opts: [["active", "Active Student"], ["alumni", "Alumni"]] }), f("batch", "Angkatan", { t: "num" }), f("name", "Nama"), f("email", "Email"),
         f("topic", "Topik TA", { t: "area", wide: 1 }), f("photo", "Foto (persegi)", { t: "img", dir: "assets/img/students", max: 600, crop: "square", wide: 1 })] },
-    { id: "gallery", label: "Beyond Work", type: "list", key: "GALLERY", title: "Galeri Beyond Work", hint: "Foto 4:5 (potret) paling pas. Ukuran foto dikecilkan otomatis saat diunggah.", blank: { src: "", caption: "", year: new Date().getFullYear() },
+    { id: "gallery", label: "Beyond Work", type: "list", key: "GALLERY", title: "Galeri Beyond Work", hint: "Urutan di sini adalah urutan di halaman. Foto 4:5 (potret) paling pas. Ukuran foto dikecilkan otomatis saat diunggah.", blank: { src: "", caption: "", year: new Date().getFullYear() },
       itemTitle: function (i) { return i.caption || "(tanpa caption)"; }, itemSub: function (i) { return i.year; }, fields: [
         f("caption", "Caption singkat"), f("year", "Tahun", { t: "num" }), f("src", "Foto", { t: "img", dir: "assets/img/gallery", max: 1600, wide: 1 })] }
   ];

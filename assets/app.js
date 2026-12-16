@@ -146,7 +146,7 @@
   // ---------- Beyond Work: hovered photo widens; the side cover image stays fixed ----------
   var gal = $("#gallery");
   if (gal) {
-    var photos = window.GALLERY.slice().sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
+    var photos = window.GALLERY.slice();
     var active = 0, GAP = 12, canHover = matchMedia("(hover: hover)").matches;
     var activate2 = function (i) {
       active = i;
