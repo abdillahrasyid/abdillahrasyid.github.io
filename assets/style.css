@@ -306,7 +306,7 @@ html { overflow-y: scroll; }
   .alt .home .mid { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding-top: 0; }
   .alt .home .about { justify-content: flex-start; padding-block: 16px; margin-top: 0; }
   .alt .home .top { gap: 16px; }
-  .alt .home .about .photo { margin: 0; }
+  .alt .home .about .photo { margin: 0; width: 128px; height: 128px; }
   .alt .right { left: 20px; right: auto; top: 20px; width: calc(50% - 30px); height: calc(100vh - 40px); }
   /* section pages */
   .alt .plain .page { grid-template-columns: calc(40% + 6px) 1fr; }
