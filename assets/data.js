@@ -42,19 +42,23 @@ window.SITE = {
 window.RESEARCH = [
   {
     "year": 2024,
-    "title": "UI/UX Design for a Smart Academic System"
+    "title": "UI/UX Design for a Smart Academic System",
+    "funding": "Dummy: Hibah Penelitian Internal Telkom University, 2024"
   },
   {
     "year": 2024,
-    "title": "VR-based First-Person Shooter Application for Military Shooting Simulation"
+    "title": "VR-based First-Person Shooter Application for Military Shooting Simulation",
+    "funding": "Dummy: Hibah Penelitian Kerja Sama Industri, 2024"
   },
   {
     "year": 2023,
-    "title": "Accessibility and Usability Evaluation of Political Party Websites as a Foundation for e-Democracy in Indonesia"
+    "title": "Accessibility and Usability Evaluation of Political Party Websites as a Foundation for e-Democracy in Indonesia",
+    "funding": "Dummy: Hibah Penelitian Dasar Kemdikbudristek, 2023"
   },
   {
     "year": 2025,
-    "title": "Extreme Programming Implementation for the Gamification App “Unbound Space”"
+    "title": "Extreme Programming Implementation for the Gamification App “Unbound Space”",
+    "funding": "Dummy: Hibah Penelitian Internal Telkom University, 2025"
   }
 ];
 
