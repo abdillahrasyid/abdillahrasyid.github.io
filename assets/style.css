@@ -325,10 +325,10 @@ html { overflow-y: scroll; }
 
 /* ---------- dark mode (user toggle in the NAV block; "auto" follows the system) ---------- */
 :root[data-mode="dark"] { --bg: #0e0e0e; --fg: #f2f2f2; --gray: #8c8c8c; --gray-2: #a0a0a0; --ghost: #171717; --tile: #262626; color-scheme: dark; }
-.modebtn { position: absolute; left: calc(var(--pad) + 76px); top: calc(var(--pad) - 3px); width: 20px; height: 20px; padding: 0; border: 0; background: none; color: var(--fg); cursor: pointer; display: grid; place-items: center; opacity: .6; transition: opacity .2s; }
+.awards { position: relative; }
+.modebtn { position: absolute; right: 38px; top: -3px; width: 20px; height: 20px; padding: 0; border: 0; background: none; color: var(--fg); cursor: pointer; display: grid; place-items: center; opacity: .6; transition: opacity .2s; }
 .modebtn:hover { opacity: 1; }
 .modebtn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-@media (min-width: 1200px) { .alt .modebtn { top: 25px; } }
 /* theme switch: old and new snapshots are stacked; the new one is revealed by the circle animated in theme.js */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-old(root) { z-index: 1; }
