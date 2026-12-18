@@ -493,7 +493,7 @@ window.TEXT = {
     "intro": "I study how people use website, apps and social media, then turn the findings into research papers, teaching and community projects.",
     "lead": "Rosyid Abdillah, S.Si., M.Kom. is  an associate professor in the Department of Information Systems at Telkom University, Indonesia.",
     "body": "He holds a Bachelor's degree in Statistics and a Master's degree in Information Systems, both from Institut Teknologi Sepuluh Nopember (ITS), Surabaya. He has over 10 years of professional experience as a UI/UX and Design practitioner. Currently, his work focuses on research in User Experience Intelligence (UX Intelligence) and professional practice as a Design Engineer.",
-    "tail": "See the full list on publications, or find him on Google Scholar and LinkedIn."
+    "tail": ""
   },
   "pages": {
     "research": {
