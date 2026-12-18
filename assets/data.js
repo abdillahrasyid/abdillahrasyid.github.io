@@ -445,28 +445,13 @@ window.UPDATES = [
     "text": "Memberikan materi kepada mahasiswa baru Sistem Informasi angkatan 2026 terkait inovasi 5.0 dari awal ada homo sapiens sampai menjadi homo deus "
   },
   {
-    "date": "2026-12-01",
-    "photo": "assets/img/updates/u2.jpg",
-    "category": "Teaching",
-    "status": "Ongoing",
-    "title": "Preparing next semester's user experience course",
-    "text": "Updating the syllabus and a new studio assignment on interface critique."
-  },
-  {
     "date": "2026-11-20",
-    "photo": "assets/img/updates/u3.jpg",
-    "category": "Community Service",
+    "category": "Research",
     "status": "Done",
-    "title": "Digital signage handed over to a partner school",
-    "text": "The student achievement display is running and the school staff were trained to manage it."
-  },
-  {
-    "date": "2026-11-05",
-    "photo": "assets/img/updates/u4.jpg",
-    "category": "Event",
-    "status": "Done",
-    "title": "Presented at a national information systems seminar",
-    "text": "A short talk on human-AI collaboration in interface evaluation."
+    "photo": "assets/img/updates/slide-4-3-2-mxsppk92.jpg",
+    "title": "Anggota tim dorongan teknologi Hibah Kemendiktisaintek pengembangan SaaS DeepRuminansia untuk manajemen kelola peternakan domba",
+    "text": "Selama satu tahun melakukan pengerjaan pengembangan platform DeepRuminansia dengan mitra Ternak Park",
+    "link": ""
   }
 ];
 
