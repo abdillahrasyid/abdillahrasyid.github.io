@@ -42,11 +42,6 @@ window.SITE = {
 window.RESEARCH = [
   {
     "year": 2024,
-    "title": "UI/UX Design for a Smart Academic System",
-    "funding": "Dummy: Hibah Penelitian Internal Telkom University, 2024"
-  },
-  {
-    "year": 2024,
     "title": "VR-based First-Person Shooter Application for Military Shooting Simulation",
     "funding": "Dummy: Hibah Penelitian Kerja Sama Industri, 2024"
   },
