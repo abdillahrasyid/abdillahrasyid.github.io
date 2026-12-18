@@ -326,7 +326,7 @@ window.PAGE_IMG = {
   "ip": "assets/img/p4.webp",
   "lecturers": "assets/img/p1.webp",
   "students": "assets/img/p3.webp",
-  "beyond": "assets/img/p2.webp",
+  "beyond": "assets/img/nanang-adi-fbisrgbw8iq-unsplash-mxsnadyv.jpg",
   "updates": "assets/img/dscn3067-mxsmnv12.jpg"
 };
 
