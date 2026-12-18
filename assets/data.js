@@ -322,7 +322,7 @@ window.COURSES = [];
 window.PAGE_IMG = {
   "research": "assets/img/download-mxsnw96m.jpg",
   "publications": "assets/img/dc473785e362e5967ab66746276a0f7b-mxso896k.jpg",
-  "freelance": "assets/img/p3.webp",
+  "freelance": "assets/img/6b4231054fa9b21d4f0ba818e4858761-mxsob174.jpg",
   "ip": "assets/img/p4.webp",
   "lecturers": "assets/img/group-1-mxso6gd3.jpg",
   "students": "assets/img/p3.webp",
