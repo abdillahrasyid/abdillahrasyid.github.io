@@ -437,6 +437,15 @@ window.GALLERY = [
 /* Updates. date: YYYY-MM-DD */
 window.UPDATES = [
   {
+    "date": "2026-12-09",
+    "category": "Research",
+    "status": "Ongoing",
+    "photo": "assets/img/updates/slide-4-3-3-mxss0kti.jpg",
+    "title": "Kunjungan ke Fisioterapi Surabaya untuk melakukan uji kelayakan oleh tim Fisioterapis terhadap PICOBOT",
+    "text": "Sebagai salah satu anggota tim dorongan teknologi Hibah Kemendiktisaintek produk PICOBOT untuk membantu pasien Stroke latihan menggerakkan kaki dan berjalan",
+    "link": ""
+  },
+  {
     "date": "2026-12-11",
     "category": "Research",
     "status": "Done",
