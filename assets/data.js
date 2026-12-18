@@ -327,7 +327,7 @@ window.PAGE_IMG = {
   "lecturers": "assets/img/p1.webp",
   "students": "assets/img/p3.webp",
   "beyond": "assets/img/p2.webp",
-  "updates": "assets/img/p4.webp"
+  "updates": "assets/img/dscn3067-mxsmnv12.jpg"
 };
 
 /* Students. status: active | alumni */
