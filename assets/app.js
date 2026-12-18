@@ -154,15 +154,16 @@
     };
     var build = function () {
       var w = gal.clientWidth, cols = Math.max(2, Math.floor((w + GAP) / (150 + GAP)));
-      var base = (w - GAP * (cols - 1)) / cols;
-      base = Math.floor(base * 100) / 100;
-      gal.style.setProperty("--th", base + "px"); gal.style.setProperty("--base", base + "px");
-      var out = "";
-      for (var r = 0; r < photos.length; r += cols) {
-        out += "<div class='grow'>" + photos.slice(r, r + cols).map(function (p, k) {
+      // spread the photos evenly over the rows so every row fills the full width with square tiles
+      var rows = Math.max(1, Math.ceil(photos.length / cols)), out = "", r = 0;
+      for (var n = 0; n < rows; n++) {
+        var m = Math.floor(photos.length / rows) + (n < photos.length % rows ? 1 : 0);
+        var base = Math.floor((w - GAP * (m - 1)) / m * 100) / 100;
+        out += "<div class='grow' style='--base:" + base + "px;--th:" + base + "px'>" + photos.slice(r, r + m).map(function (p, k) {
           var i = r + k;
           return "<figure data-i='" + i + "'" + (i === active ? " class='on'" : "") + "><div class='tile'><img src='" + esc(p.src) + "' alt='" + esc(p.caption || "") + "' loading='lazy' draggable='false'></div><figcaption><b>" + esc(p.caption || "") + "</b>" + (p.year ? "<span>" + p.year + "</span>" : "") + "</figcaption></figure>";
         }).join("") + "</div>";
+        r += m;
       }
       gal.innerHTML = out;
       if (canHover) gal.querySelectorAll("figure").forEach(function (f) {
