@@ -320,13 +320,13 @@ window.COURSES = [];
 
 /* Cover image of each section page */
 window.PAGE_IMG = {
-  "research": "assets/img/download-mxsnw96m.jpg",
+  "research": "assets/img/frame-1-1-mxsotgdn.jpg",
   "publications": "assets/img/dc473785e362e5967ab66746276a0f7b-mxso896k.jpg",
-  "freelance": "assets/img/6b4231054fa9b21d4f0ba818e4858761-mxsob174.jpg",
+  "freelance": "assets/img/4f0acacd709795a384cf33419ef44346-mxsok3v7.jpg",
   "ip": "assets/img/112b90914b3b87db69a02ef0e031191a-mxsoc0ck.jpg",
-  "lecturers": "assets/img/group-1-mxso6gd3.jpg",
+  "lecturers": "assets/img/download-mxsotplp.jpg",
   "students": "assets/img/diverse-pedestrians-in-motion-mxsoh468.jpg",
-  "beyond": "assets/img/puji-nugroho-4e9mnja6vmi-unsplash-mxsndqxu.jpg",
+  "beyond": "assets/img/group-1-mxsotki4.jpg",
   "updates": "assets/img/dscn3067-mxsmnv12.jpg"
 };
 
