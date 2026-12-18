@@ -7,7 +7,7 @@ window.SITE = {
   "affiliation": "Telkom University Surabaya",
   "location": "Surabaya, Indonesia",
   "photo": "assets/img/profile.jpg",
-  "email": "",
+  "email": "rosyidabdillah@telkomuniversity.ac.id",
   "interests": [
     "User Experience",
     "User Interface",
