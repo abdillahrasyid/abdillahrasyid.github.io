@@ -337,4 +337,6 @@ html { overflow-y: scroll; }
 /* Beyond Work: no cover image, the gallery gets the whole page */
 @media (min-width: 1200px) {
   [data-page="beyond"] .page, .alt [data-page="beyond"] .page { grid-template-columns: 1fr; }
+  .alt [data-page="beyond"] .top, .alt [data-page="beyond"] .mid, .alt [data-page="beyond"] .bottom { grid-column: 1; }
 }
+[data-page="beyond"] .mid { max-width: none; }
