@@ -307,8 +307,8 @@ window.NAV = [
 /* Projects (page: Project) */
 window.FREELANCE = [
   {
-    "year": 2023,
-    "title": "Website Al-Barra Studio Kota Malang",
+    "year": 2026,
+    "title": "MOTIS DJKA ",
     "client": "Al-Barra Studio",
     "kind": "Website",
     "url": ""
@@ -437,12 +437,12 @@ window.GALLERY = [
 /* Updates. date: YYYY-MM-DD */
 window.UPDATES = [
   {
-    "date": "2026-12-08",
-    "photo": "assets/img/updates/u1.jpg",
-    "category": "Research",
-    "status": "Ongoing",
-    "title": "Drafting a paper on usability evaluation of campus service apps",
-    "text": "Survey responses and eye-tracking sessions are collected. Analysis starts next week."
+    "date": "2026-10-11",
+    "photo": "assets/img/updates/slide-4-3-1-mxspgzr9.jpg",
+    "category": "Narasumber",
+    "status": "Done",
+    "title": "Pemateri pada P2SI Angkatan Amerta Festival 2026 Himpunan Mahasiswa Sistem Informasi",
+    "text": "Memberikan materi kepada mahasiswa baru Sistem Informasi angkatan 2026 terkait inovasi 5.0 dari awal ada homo sapiens sampai menjadi homo deus "
   },
   {
     "date": "2026-12-01",
@@ -467,22 +467,6 @@ window.UPDATES = [
     "status": "Done",
     "title": "Presented at a national information systems seminar",
     "text": "A short talk on human-AI collaboration in interface evaluation."
-  },
-  {
-    "date": "2026-10-14",
-    "photo": "assets/img/updates/u5.jpg",
-    "category": "Research",
-    "status": "Done",
-    "title": "Journal article submitted",
-    "text": "Submitted a manuscript on the performance and carbon footprint of progressive web apps."
-  },
-  {
-    "date": "2026-09-02",
-    "photo": "assets/img/updates/u6.jpg",
-    "category": "Students",
-    "status": "Ongoing",
-    "title": "Supervising final-year projects",
-    "text": "Four projects this term, covering usability testing, gamification and social media analytics."
   }
 ];
 
