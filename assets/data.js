@@ -43,22 +43,22 @@ window.RESEARCH = [
   {
     "year": 2026,
     "title": "Development of an Intelligent Thematic Photo Booth System Using LLM-Based Multimodal Prompting Optimization for Real-Time Visual Personalization",
-    "funding": "Hibah Internal Telkom University"
+    "funding": "Internal Funding by Telkom University 2026"
   },
   {
     "year": 2024,
     "title": "VR-based First-Person Shooter Application for Military Shooting Simulation",
-    "funding": "Dummy: Hibah Penelitian Kerja Sama Industri, 2024"
+    "funding": "Internal Funding by Telkom University 2024"
   },
   {
     "year": 2023,
     "title": "Accessibility and Usability Evaluation of Political Party Websites as a Foundation for e-Democracy in Indonesia",
-    "funding": "Dummy: Hibah Penelitian Dasar Kemdikbudristek, 2023"
+    "funding": "Internal Funding by Institut Teknologi Telkom Surabaya 2023"
   },
   {
     "year": 2026,
     "title": "SurabayaSambat v2: Further Development of a Location-Based and Priority-Driven Public Complaint Analysis System for Surabaya",
-    "funding": "BIMA Kemendiktisaintek 2026"
+    "funding": "External Funding BIMA Kemendiktisaintek 2026"
   }
 ];
 
