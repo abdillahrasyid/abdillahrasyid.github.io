@@ -326,7 +326,6 @@ window.PAGE_IMG = {
   "ip": "assets/img/112b90914b3b87db69a02ef0e031191a-mxsoc0ck.jpg",
   "lecturers": "assets/img/download-mxsotplp.jpg",
   "students": "assets/img/diverse-pedestrians-in-motion-mxsoh468.jpg",
-  "beyond": "assets/img/pixel-river-through-misty-hills-mxsp1i28.jpg",
   "updates": "assets/img/dscn3067-mxsmnv12.jpg"
 };
 
