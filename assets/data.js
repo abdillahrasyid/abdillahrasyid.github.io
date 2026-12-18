@@ -308,10 +308,10 @@ window.NAV = [
 window.FREELANCE = [
   {
     "year": 2026,
-    "title": "MOTIS DJKA ",
-    "client": "Al-Barra Studio",
+    "title": "MOTIS DJKA Pelayanan Mudik Motor Gratis ",
+    "client": "Direktorat Jenderal Perkeretaapian via IMP",
     "kind": "Website",
-    "url": ""
+    "url": "https://peronhub.kemenhub.go.id/motis"
   },
   {
     "year": 2026,
