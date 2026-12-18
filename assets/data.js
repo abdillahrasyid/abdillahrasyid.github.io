@@ -321,7 +321,7 @@ window.COURSES = [];
 /* Cover image of each section page */
 window.PAGE_IMG = {
   "research": "assets/img/download-mxsnw96m.jpg",
-  "publications": "assets/img/p2.webp",
+  "publications": "assets/img/dc473785e362e5967ab66746276a0f7b-mxso896k.jpg",
   "freelance": "assets/img/p3.webp",
   "ip": "assets/img/p4.webp",
   "lecturers": "assets/img/group-1-mxso6gd3.jpg",
