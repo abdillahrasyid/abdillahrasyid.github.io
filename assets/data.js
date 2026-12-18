@@ -323,7 +323,26 @@ window.FREELANCE = [
 ];
 
 /* Courses (page: Lecturers) */
-window.COURSES = [];
+window.COURSES = [
+  {
+    "code": "BBK2EAB3 ",
+    "title": "Interaction Design",
+    "level": "Sem. 3",
+    "term": "Ganjil / 2026"
+  },
+  {
+    "code": "BBK2GAB3",
+    "title": "Industrial Statistics",
+    "level": "Sem. 3",
+    "term": "Ganjil / 2026"
+  },
+  {
+    "code": "BBK4AAB2",
+    "title": "Research Methodology",
+    "level": "Sem. 7",
+    "term": "Ganjil / 2026"
+  }
+];
 
 /* Cover image of each section page */
 window.PAGE_IMG = {
