@@ -11,7 +11,7 @@ window.SITE = {
   "interests": [
     "User Experience",
     "User Interface",
-    "Gamification",
+    "Interaction Design",
     "Social Media Analytics"
   ],
   "links": {
