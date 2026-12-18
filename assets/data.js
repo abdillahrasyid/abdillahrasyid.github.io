@@ -325,7 +325,7 @@ window.PAGE_IMG = {
   "freelance": "assets/img/6b4231054fa9b21d4f0ba818e4858761-mxsob174.jpg",
   "ip": "assets/img/112b90914b3b87db69a02ef0e031191a-mxsoc0ck.jpg",
   "lecturers": "assets/img/group-1-mxso6gd3.jpg",
-  "students": "assets/img/p3.webp",
+  "students": "assets/img/diverse-pedestrians-in-motion-mxsoh468.jpg",
   "beyond": "assets/img/puji-nugroho-4e9mnja6vmi-unsplash-mxsndqxu.jpg",
   "updates": "assets/img/dscn3067-mxsmnv12.jpg"
 };
