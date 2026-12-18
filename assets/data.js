@@ -324,7 +324,7 @@ window.PAGE_IMG = {
   "publications": "assets/img/p2.webp",
   "freelance": "assets/img/p3.webp",
   "ip": "assets/img/p4.webp",
-  "lecturers": "assets/img/p1.webp",
+  "lecturers": "assets/img/1cd67039582b68c4cd8ef99d0a03bdec-mxsnhyto.jpg",
   "students": "assets/img/p3.webp",
   "beyond": "assets/img/puji-nugroho-4e9mnja6vmi-unsplash-mxsndqxu.jpg",
   "updates": "assets/img/dscn3067-mxsmnv12.jpg"
