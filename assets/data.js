@@ -54,11 +54,6 @@ window.RESEARCH = [
     "year": 2023,
     "title": "Accessibility and Usability Evaluation of Political Party Websites as a Foundation for e-Democracy in Indonesia",
     "funding": "Dummy: Hibah Penelitian Dasar Kemdikbudristek, 2023"
-  },
-  {
-    "year": 2025,
-    "title": "Extreme Programming Implementation for the Gamification App “Unbound Space”",
-    "funding": "Dummy: Hibah Penelitian Internal Telkom University, 2025"
   }
 ];
 
