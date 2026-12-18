@@ -437,6 +437,15 @@ window.GALLERY = [
 /* Updates. date: YYYY-MM-DD */
 window.UPDATES = [
   {
+    "date": "2026-12-11",
+    "category": "Research",
+    "status": "Done",
+    "photo": "assets/img/updates/slide-4-3-2-1-mxsrl7s4.jpg",
+    "title": "Anggota Tim Penelitian Dosen Pemula Hibah Kemendiktisaintek Tahun 2026 ",
+    "text": "Dokumentasi saat pemaparan hasil platform Surabaya Sambat ke Ketua dan Sekjen Relawan TIK Surabay",
+    "link": ""
+  },
+  {
     "date": "2026-10-11",
     "photo": "assets/img/updates/slide-4-3-1-mxspgzr9.jpg",
     "category": "Narasumber",
