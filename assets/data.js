@@ -41,6 +41,11 @@ window.SITE = {
 /* Research projects */
 window.RESEARCH = [
   {
+    "year": 2026,
+    "title": "Development of an Intelligent Thematic Photo Booth System Using LLM-Based Multimodal Prompting Optimization for Real-Time Visual Personalization",
+    "funding": "Hibah Internal Telkom University"
+  },
+  {
     "year": 2024,
     "title": "VR-based First-Person Shooter Application for Military Shooting Simulation",
     "funding": "Dummy: Hibah Penelitian Kerja Sama Industri, 2024"
