@@ -194,7 +194,7 @@ window.PUBLICATIONS = [
       "MNP Ma'ady",
       "P Anaking"
     ],
-    "title": "Implementasi Digital Signage Berbasis Web-Automation sebagai Pusat Informasi Prestasi Siswa di MA Unggul Sabira IIBS Mojokerto",
+    "title": "Implementasi Digital Signage Berbasis Web-Automation sebagai Pusat Informasi Prestasi Siswa",
     "venue": "Jurnal Pengabdian Polinema Kepada Masyarakat 13(2), 108–112"
   },
   {
