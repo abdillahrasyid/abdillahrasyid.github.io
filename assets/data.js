@@ -54,6 +54,11 @@ window.RESEARCH = [
     "year": 2023,
     "title": "Accessibility and Usability Evaluation of Political Party Websites as a Foundation for e-Democracy in Indonesia",
     "funding": "Dummy: Hibah Penelitian Dasar Kemdikbudristek, 2023"
+  },
+  {
+    "year": 2026,
+    "title": "SurabayaSambat v2: Further Development of a Location-Based and Priority-Driven Public Complaint Analysis System for Surabaya",
+    "funding": "BIMA Kemendiktisaintek 2026"
   }
 ];
 
