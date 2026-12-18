@@ -153,7 +153,7 @@
       gal.querySelectorAll("figure").forEach(function (f) { f.classList.toggle("on", +f.dataset.i === i); });
     };
     var build = function () {
-      var w = gal.clientWidth, cols = w >= 900 ? 4 : w >= 600 ? 3 : 2;
+      var w = gal.clientWidth, cols = Math.max(2, Math.floor((w + GAP) / (150 + GAP)));
       var base = (w - GAP * (cols - 1)) / cols;
       base = Math.floor(base * 100) / 100;
       gal.style.setProperty("--th", base + "px"); gal.style.setProperty("--base", base + "px");

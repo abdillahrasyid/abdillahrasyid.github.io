@@ -262,7 +262,7 @@ ol.pubs .v { display: block; }
 /* Beyond Work gallery: rows of photos; the hovered one widens like the Home thumbnails */
 [data-page="beyond"] .gallery { display: block; margin-top: 32px; }
 .gallery:hover figure { opacity: 1; }
-.grow { display: flex; gap: 12px; margin-bottom: 28px; }
+.grow { display: flex; gap: 12px; margin-bottom: 20px; }
 .grow figure { flex: 0 1 var(--base, 200px); min-width: 0; margin: 0; transition: flex-basis .5s cubic-bezier(.32,.72,0,1); }
 /* square tiles; the hovered one becomes 4:3 (width = 4/3 of its height) while its row neighbours give way */
 @media (hover: hover) { .grow figure.on { flex: 0 0 calc(var(--base, 200px) * 4 / 3); } }
