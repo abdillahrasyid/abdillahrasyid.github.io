@@ -72,3 +72,4 @@ html { overflow-y: scroll; }
   .adm-nav { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
   .adm-main { padding: 0 16px 120px; }
 }
+.pager { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 0 0 14px; }

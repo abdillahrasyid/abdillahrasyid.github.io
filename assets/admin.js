@@ -12,7 +12,7 @@
   var cfg = { owner: "abdillahrasyid", repo: "abdillahrasyid.github.io", branch: "main" };
   try { Object.assign(cfg, JSON.parse(LS.get("adm-cfg") || "{}")); } catch (e) {}
   var token = LS.get("adm-token") || "";
-  var D = null, base = "", pending = {}, dirty = false, section = "site", openCards = {}, busy = false;
+  var D = null, base = "", pending = {}, dirty = false, section = "site", openCards = {}, busy = false, pageNo = {}, PER = 10;
   var app = $("#app");
 
   /* ---------------- GitHub API ---------------- */
@@ -88,25 +88,25 @@
       itemTitle: function (i) { return i.name || "(tanpa nama)"; }, itemSub: function (i) { return i.year; }, fields: [
         f("name", "Judul pendek"), f("year", "Tahun", { t: "num" }), f("venue", "Jurnal / acara"), f("url", "Tautan saat diklik"),
         f("image", "Foto", { t: "img", dir: "assets/img", max: 1600, wide: 1 }), f("a", "Warna cadangan 1"), f("b", "Warna cadangan 2")] },
-    { id: "pageimg", label: "Sampul Halaman", type: "obj", title: "Foto sampul tiap halaman", hint: "Foto di panel kanan halaman Research, Publication, dan seterusnya.", fields: PAGES.map(function (p) { return f("PAGE_IMG." + p[0], p[1], { t: "img", dir: "assets/img", max: 1600, wide: 1 }); }) },
+    { id: "pageimg", label: "Sampul Halaman", type: "obj", title: "Foto sampul tiap halaman", hint: "Foto di panel kanan halaman Research, Publication, dan seterusnya.", fields: PAGES.filter(function (p) { return p[0] !== "beyond"; }).map(function (p) { return f("PAGE_IMG." + p[0], p[1], { t: "img", dir: "assets/img", max: 1600, wide: 1 }); }) },
     { sep: "Konten" },
-    { id: "updates", label: "Updates", type: "list", key: "UPDATES", title: "Updates", hint: "Kegiatan yang sedang atau baru dikerjakan. Daftar tampil dari yang terbaru.", blank: { date: new Date().toISOString().slice(0, 10), category: "Research", status: "Ongoing", photo: "", title: "", text: "", link: "" },
+    { id: "updates", label: "Updates", type: "list", key: "UPDATES", sort: "date", title: "Updates", hint: "Kegiatan yang sedang atau baru dikerjakan. Daftar tampil dari yang terbaru.", blank: { date: new Date().toISOString().slice(0, 10), category: "Research", status: "Ongoing", photo: "", title: "", text: "", link: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.date; }, fields: [
         f("date", "Tanggal", { t: "date" }), f("category", "Kategori"), f("status", "Status", { t: "sel", opts: STATUS }), f("link", "Tautan (opsional)", { opt: 1 }),
         f("title", "Judul", { wide: 1 }), f("text", "Ringkasan", { t: "area", wide: 1 }), f("photo", "Foto (4:3)", { t: "img", dir: "assets/img/updates", max: 1200, wide: 1 })] },
     { id: "research", label: "Research", type: "list", key: "RESEARCH", title: "Proyek riset", blank: { year: new Date().getFullYear(), title: "", funding: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [f("year", "Tahun", { t: "num" }), f("title", "Judul", { t: "area", wide: 1 }), f("funding", "Sumber pendanaan / hibah", { opt: 1, wide: 1 })] },
-    { id: "publications", label: "Publication", type: "list", key: "PUBLICATIONS", title: "Publikasi", hint: "Tandai corresponding author dengan * di belakang namanya.", blank: { type: "journal", year: new Date().getFullYear(), authors: ["R Abdillah*"], title: "", venue: "" },
+    { id: "publications", label: "Publication", type: "list", key: "PUBLICATIONS", sort: "year", title: "Publikasi", hint: "Tandai corresponding author dengan * di belakang namanya.", blank: { type: "journal", year: new Date().getFullYear(), authors: ["R Abdillah*"], title: "", venue: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year + " · " + i.type; }, fields: [
         f("type", "Jenis", { t: "sel", opts: [["journal", "Journal article"], ["conference", "Conference paper"], ["service", "Community service"]] }), f("year", "Tahun", { t: "num" }),
         f("title", "Judul", { t: "area", wide: 1 }), f("authors", "Penulis (satu per baris)", { t: "lines", wide: 1 }), f("venue", "Jurnal / konferensi, volume, halaman", { wide: 1 }), f("cites", "Jumlah sitasi (opsional)", { t: "num", opt: 1 })] },
-    { id: "freelance", label: "Project", type: "list", key: "FREELANCE", title: "Project", blank: { year: new Date().getFullYear(), title: "", client: "", kind: "Website", url: "" },
+    { id: "freelance", label: "Project", type: "list", key: "FREELANCE", sort: "year", title: "Project", blank: { year: new Date().getFullYear(), title: "", client: "", kind: "Website", url: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [
         f("year", "Tahun", { t: "num" }), f("kind", "Jenis"), f("title", "Judul", { wide: 1 }), f("client", "Klien / mitra"), f("url", "Tautan (opsional)", { opt: 1 })] },
-    { id: "ip", label: "IP Rights", type: "list", key: "IP", title: "Hak kekayaan intelektual", blank: { year: new Date().getFullYear(), title: "", kind: "" },
+    { id: "ip", label: "IP Rights", type: "list", key: "IP", sort: "year", title: "Hak kekayaan intelektual", blank: { year: new Date().getFullYear(), title: "", kind: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [
         f("year", "Tahun", { t: "num" }), f("kind", "Jenis (mis. Hak Cipta Nasional)"), f("title", "Judul", { wide: 1 })] },
-    { id: "courses", label: "Lecturers", type: "list", key: "COURSES", title: "Mata kuliah", blank: { code: "", title: "", level: "", term: "" },
+    { id: "courses", label: "Lecturers", type: "list", key: "COURSES", sort: "new", title: "Mata kuliah", blank: { code: "", title: "", level: "", term: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.code; }, fields: [
         f("code", "Kode"), f("level", "Jenjang"), f("term", "Semester / tahun"), f("title", "Nama mata kuliah", { wide: 1 })] },
     { id: "students", label: "Students", type: "list", key: "STUDENTS", title: "Mahasiswa dan alumni", blank: { status: "active", name: "", photo: "", batch: new Date().getFullYear(), topic: "", email: "" },
@@ -204,16 +204,29 @@
     v.addEventListener("input", onEdit); v.addEventListener("change", onEdit);
     v.addEventListener("click", onClick);
   }
+  // display order for sorted sections: newest first (by date / year, ties: added later = higher); real array index is kept in data-i
+  function order(s, arr) {
+    var idx = arr.map(function (_, i) { return i; });
+    if (!s.sort) return idx;
+    return idx.sort(function (a, b) {
+      if (s.sort !== "new") { var x = arr[a][s.sort], y = arr[b][s.sort]; if (x !== y) return (x < y) ? 1 : -1; }
+      return b - a;
+    });
+  }
   function renderSection() {
     var s = byId(section), v = $("#view"), h = "<h1>" + esc(s.title) + "</h1>" + (s.hint ? "<p class='hint'>" + esc(s.hint) + "</p>" : "");
     if (s.type === "obj") h += "<div class='grid2'>" + s.fields.map(function (fd) { return fieldHTML(fd, fd.k); }).join("") + "</div>";
     else {
-      var arr = getPath(s.key) || [];
-      h += arr.map(function (it, i) {
+      var arr = getPath(s.key) || [], ord = order(s, arr), pages = Math.max(1, Math.ceil(ord.length / PER)), pg = Math.min(Math.max(pageNo[s.id] || 0, 0), pages - 1);
+      pageNo[s.id] = pg;
+      var pager = pages > 1 ? "<div class='pager'><button class='btn small' data-pg='" + (pg - 1) + "'" + (pg === 0 ? " disabled" : "") + ">← Baru</button><span class='muted mono'>Halaman " + (pg + 1) + " / " + pages + "</span><button class='btn small' data-pg='" + (pg + 1) + "'" + (pg >= pages - 1 ? " disabled" : "") + ">Lama →</button></div>" : "";
+      h += (s.sort ? "<p class='muted mono' style='margin:0 0 12px'>Terbaru di atas · 10 item per halaman</p>" : "") + pager;
+      h += ord.slice(pg * PER, pg * PER + PER).map(function (i) {
+        var it = arr[i];
         return "<details class='card' data-i='" + i + "'" + (openCards[s.id + i] ? " open" : "") + "><summary><span class='t'>" + esc(s.itemTitle(it)) + "</span><span class='sub'>" + esc(s.itemSub ? s.itemSub(it) : "") + "</span></summary><div class='body'><div class='grid2'>" +
           s.fields.map(function (fd) { return fieldHTML(fd, s.key + "." + i + "." + fd.k); }).join("") +
-          "</div><div class='acts'><button class='btn small' data-act='up'>↑ Naik</button><button class='btn small' data-act='down'>↓ Turun</button><button class='btn small' data-act='dup'>Gandakan</button><button class='btn small danger' data-act='del'>Hapus</button></div></div></details>";
-      }).join("") + "<p><button class='btn' data-act='add'>+ Tambah</button> <span class='muted mono'>" + arr.length + " item</span></p>";
+          "</div><div class='acts'>" + (s.sort ? "" : "<button class='btn small' data-act='up'>↑ Naik</button><button class='btn small' data-act='down'>↓ Turun</button>") + "<button class='btn small' data-act='dup'>Gandakan</button><button class='btn small danger' data-act='del'>Hapus</button></div></div></details>";
+      }).join("") + pager + "<p><button class='btn' data-act='add'>+ Tambah</button> <span class='muted mono'>" + arr.length + " item</span></p>";
     }
     v.innerHTML = h;
   }
@@ -235,6 +248,8 @@
     return false;
   }
   function onClick(e) {
+    var pb = e.target.closest("button[data-pg]");
+    if (pb && !pb.disabled) { pageNo[section] = +pb.dataset.pg; renderSection(); window.scrollTo(0, 0); return; }
     var b = e.target.closest("button[data-act]"); if (!b) return;
     var s = byId(section), arr = getPath(s.key), act = b.dataset.act, card = b.closest(".card"), i = card ? +card.dataset.i : -1;
     // remember open cards
@@ -245,6 +260,7 @@
     else if (act === "up" && i > 0) { var t = arr[i]; arr[i] = arr[i - 1]; arr[i - 1] = t; openCards = {}; openCards[s.id + (i - 1)] = true; }
     else if (act === "down" && i < arr.length - 1) { var t2 = arr[i]; arr[i] = arr[i + 1]; arr[i + 1] = t2; openCards = {}; openCards[s.id + (i + 1)] = true; }
     else return;
+    if (s.sort && (act === "add" || act === "dup")) { var ni = act === "add" ? arr.length - 1 : i + 1; pageNo[s.id] = Math.floor(order(s, arr).indexOf(ni) / PER); }
     markDirty(); renderSection();
   }
 

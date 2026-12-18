@@ -333,3 +333,8 @@ html { overflow-y: scroll; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; -webkit-mask-image: var(--mask, none); mask-image: var(--mask, none); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; image-rendering: pixelated; }
+
+/* Beyond Work: no cover image, the gallery gets the whole page */
+@media (min-width: 1200px) {
+  [data-page="beyond"] .page, .alt [data-page="beyond"] .page { grid-template-columns: 1fr; }
+}
