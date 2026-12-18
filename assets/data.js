@@ -489,10 +489,10 @@ window.UPDATES = [
 /* Editable texts */
 window.TEXT = {
   "home": {
-    "heading": "User experience, interface design, and gamification. Usable digital systems, studied and built.",
-    "intro": "I study how people use websites, apps and social media, then turn the findings into research papers, teaching and community projects.",
-    "lead": "Rosyid Abdillah, S.Si., M.Kom. is a lecturer at Telkom University Surabaya, Indonesia.",
-    "body": "His work covers usability evaluation, gamification and social media analytics, plus information systems built with schools, villages and small businesses.",
+    "heading": "User experience, interface design, Interaction design and gamification. Usable digital systems, studied and built.",
+    "intro": "I study how people use website, apps and social media, then turn the findings into research papers, teaching and community projects.",
+    "lead": "Rosyid Abdillah, S.Si., M.Kom. is  an associate professor in the Department of Information Systems at Telkom University, Indonesia.",
+    "body": "He holds a Bachelor's degree in Statistics (S1 Statistika) and a Master's degree in Information Systems (S2 Sistem Informasi), both from Institut Teknologi Sepuluh Nopember (ITS), Surabaya.",
     "tail": "See the full list on publications, or find him on Google Scholar and LinkedIn."
   },
   "pages": {
