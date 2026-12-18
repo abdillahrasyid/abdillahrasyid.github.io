@@ -155,7 +155,8 @@
     var build = function () {
       var w = gal.clientWidth, cols = w >= 900 ? 4 : w >= 600 ? 3 : 2;
       var base = (w - GAP * (cols - 1)) / cols;
-      gal.style.setProperty("--th", Math.round(base * 1.25) + "px");
+      base = Math.floor(base * 100) / 100;
+      gal.style.setProperty("--th", base + "px"); gal.style.setProperty("--base", base + "px");
       var out = "";
       for (var r = 0; r < photos.length; r += cols) {
         out += "<div class='grow'>" + photos.slice(r, r + cols).map(function (p, k) {

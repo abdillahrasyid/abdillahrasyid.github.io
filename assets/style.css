@@ -263,8 +263,9 @@ ol.pubs .v { display: block; }
 [data-page="beyond"] .gallery { display: block; margin-top: 32px; }
 .gallery:hover figure { opacity: 1; }
 .grow { display: flex; gap: 12px; margin-bottom: 28px; }
-.grow figure { flex: 1 1 0; min-width: 0; margin: 0; transition: flex-grow .5s cubic-bezier(.32,.72,0,1); }
-@media (hover: hover) { .grow figure.on { flex-grow: 1.5; } }
+.grow figure { flex: 0 1 var(--base, 200px); min-width: 0; margin: 0; transition: flex-basis .5s cubic-bezier(.32,.72,0,1); }
+/* square tiles; the hovered one becomes 4:3 (width = 4/3 of its height) while its row neighbours give way */
+@media (hover: hover) { .grow figure.on { flex: 0 0 calc(var(--base, 200px) * 4 / 3); } }
 .grow .tile { height: var(--th, 260px); overflow: hidden; background: var(--tile); }
 .grow .tile img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; display: block; }
 .grow figcaption { margin-top: 6px; }
