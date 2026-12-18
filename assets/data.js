@@ -310,7 +310,7 @@ window.FREELANCE = [
     "year": 2026,
     "title": "MOTIS DJKA Pelayanan Mudik Motor Gratis ",
     "client": "Direktorat Jenderal Perkeretaapian via IMP",
-    "kind": "Website",
+    "kind": "Web Apps",
     "url": "https://peronhub.kemenhub.go.id/motis"
   },
   {
