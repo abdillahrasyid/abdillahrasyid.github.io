@@ -68,6 +68,16 @@ window.IP = [
     "year": 2026,
     "title": "Smartboard Pesantren Center Digital System ",
     "kind": "Program Komputer EC002026081449"
+  },
+  {
+    "year": 2025,
+    "title": "Campus Adventure : Pengembangan Game Imersif Telkom University Campus Surabaya Berbasis ROBLOX",
+    "kind": "Program Komputer - Game"
+  },
+  {
+    "year": 2026,
+    "title": "",
+    "kind": ""
   }
 ];
 
