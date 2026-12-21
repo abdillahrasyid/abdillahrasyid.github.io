@@ -525,6 +525,15 @@ window.UPDATES = [
     "title": "Angela salah satu mahasiswa bimbingan tugas akhir saat memaparkan papernya di  International HCI AND UX Conference in Indonesia (CHIUXID) Tahun 2026 di Yogyakarta ",
     "text": "Judul yang diangkat adalah melakukan evaluasi dan redesign salah satu Kebun Binatang Terkenal di Surabaya, From Evaluation to Redesign: A Human-Centered Approach for Improving Zoo Tourism Website Usability and Accessibility",
     "link": ""
+  },
+  {
+    "date": "2026-12-21",
+    "category": "Research",
+    "status": "Done",
+    "photo": "assets/img/updates/7150b60f-a9c4-4c8e-bc3d-dff32c353e52-mxx9y8kn.jpg",
+    "title": "Rezal salah satu bimbingan Tugas Akhir saat mempresentasikan papernya di International Conference on Data Science and Geoinformatics (ICDSG)",
+    "text": "dengan judul Cross-Runtime Consistency Evaluation of a Transfer-Learned MobileNetV2 Lumpy Skin Disease Classifier Deployed in an Android Application",
+    "link": ""
   }
 ];
 
