@@ -348,19 +348,37 @@ window.COURSES = [
     "code": "BBK2EAB3 ",
     "title": "Interaction Design",
     "level": "Sem. 3",
-    "term": "Ganjil / 2026"
+    "term": "Ganjil "
   },
   {
     "code": "BBK2GAB3",
     "title": "Industrial Statistics",
     "level": "Sem. 3",
-    "term": "Ganjil / 2026"
+    "term": "Ganjil"
   },
   {
     "code": "BBK4AAB2",
     "title": "Research Methodology",
     "level": "Sem. 7",
-    "term": "Ganjil / 2026"
+    "term": "Ganjil "
+  },
+  {
+    "code": "BBK1FAB3",
+    "title": "Design Thinking",
+    "level": "Sem. 2",
+    "term": "Genap"
+  },
+  {
+    "code": "CDK3FAB3",
+    "title": "Rekayasa Sistem Informasi",
+    "level": "Sem. 6",
+    "term": "Genap"
+  },
+  {
+    "code": "ISC32S3",
+    "title": "Studi Kasus Desain UI/UX",
+    "level": "Sem. 6",
+    "term": "Genap"
   }
 ];
 
