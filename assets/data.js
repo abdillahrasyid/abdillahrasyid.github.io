@@ -67,7 +67,7 @@ window.IP = [
   {
     "year": 2026,
     "title": "Smartboard Pesantren Center Digital System ",
-    "kind": "Program Komputer EC002026081449"
+    "kind": "Program Komputer - EC002026081449"
   },
   {
     "year": 2025,
@@ -76,8 +76,13 @@ window.IP = [
   },
   {
     "year": 2026,
-    "title": "",
-    "kind": ""
+    "title": "Timelab : AI-powered Photobooth, Platform Fotografi Interaktif Berbasis Web Dengan Integrasi Generative AI",
+    "kind": "Program Komputer - HCNA0409261318 "
+  },
+  {
+    "year": 2026,
+    "title": "Game Berbasis Roblox: 30 Days As A Farmer",
+    "kind": "Program Komputer - HCNA1008261183"
   }
 ];
 
