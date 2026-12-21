@@ -516,6 +516,15 @@ window.UPDATES = [
     "title": "Anggota tim dorongan teknologi Hibah Kemendiktisaintek pengembangan SaaS DeepRuminansia untuk manajemen kelola peternakan domba",
     "text": "Selama satu tahun melakukan pengerjaan pengembangan platform DeepRuminansia dengan mitra Ternak Park",
     "link": ""
+  },
+  {
+    "date": "2026-12-21",
+    "category": "Research",
+    "status": "Done",
+    "photo": "assets/img/updates/slide-4-3-1-1-mxx9l21s.jpg",
+    "title": "Angela salah satu mahasiswa bimbingan tugas akhir saat memaparkan papernya di  International HCI AND UX Conference in Indonesia (CHIUXID) Tahun 2026 di Yogyakarta ",
+    "text": "Judul yang diangkat adalah melakukan evaluasi dan redesign salah satu Kebun Binatang Terkenal di Surabaya, From Evaluation to Redesign: A Human-Centered Approach for Improving Zoo Tourism Website Usability and Accessibility",
+    "link": ""
   }
 ];
 
