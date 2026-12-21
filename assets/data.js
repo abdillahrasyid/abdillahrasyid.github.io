@@ -83,6 +83,11 @@ window.IP = [
     "year": 2026,
     "title": "Game Berbasis Roblox: 30 Days As A Farmer",
     "kind": "Program Komputer - HCNA1008261183"
+  },
+  {
+    "year": 2026,
+    "title": "Desain Antarmuka Pengguna Grafis Sistem Manajemen Data Peternakan Ruminansia Berbasis Saas Pada Layar Monitor",
+    "kind": "Desain Industri - DISA1310260152"
   }
 ];
 
