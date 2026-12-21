@@ -65,9 +65,9 @@ window.RESEARCH = [
 /* Intellectual property */
 window.IP = [
   {
-    "year": 2023,
-    "title": "Website Al-Barra Studio Kota Malang",
-    "kind": "National copyright (Hak Cipta)"
+    "year": 2026,
+    "title": "Smartboard Pesantren Center Digital System ",
+    "kind": "Program Komputer EC002026081449"
   }
 ];
 
