@@ -406,14 +406,6 @@ window.STUDENTS = [
   },
   {
     "status": "alumni",
-    "name": "Johnson Gerald Anderson Teks",
-    "photo": "assets/img/students/screenshot-2026-12-22-at-09-01-27-mxy26xmz.jpg",
-    "batch": 2022,
-    "topic": "Pengembangan Game-Based Learning 30 Days as a Farmer Berbasis Roblox menggunakan Metode Multimedia Development Life Cycle (Studi Kasus: TernakPark Wonosalam)",
-    "email": "johnsonanderson.teks@gmail.com"
-  },
-  {
-    "status": "alumni",
     "name": "Angela Fransiswa Yulisiswati",
     "photo": "assets/img/students/screenshot-2026-12-22-at-09-21-21-mxy2v5cu.jpg",
     "batch": 2022,
@@ -427,6 +419,14 @@ window.STUDENTS = [
     "batch": 2022,
     "topic": "Audit Usability dan Perbaikan Desain Interaksi Web Apps SIBERTREN menggunakan Heuristic Evaluation dan User-Centered Design untuk Meningkatkan Pengalaman Pengguna",
     "email": ""
+  },
+  {
+    "status": "alumni",
+    "name": "Johnson Gerald Anderson Teks",
+    "photo": "assets/img/students/screenshot-2026-12-22-at-09-01-27-mxy26xmz.jpg",
+    "batch": 2022,
+    "topic": "Pengembangan Game-Based Learning 30 Days as a Farmer Berbasis Roblox menggunakan Metode Multimedia Development Life Cycle (Studi Kasus: TernakPark Wonosalam)",
+    "email": "johnsonanderson.teks@gmail.com"
   },
   {
     "status": "alumni",
