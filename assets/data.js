@@ -398,11 +398,11 @@ window.PAGE_IMG = {
 window.STUDENTS = [
   {
     "status": "active",
-    "name": "Nama Mahasiswa 4",
-    "photo": "assets/img/students/s4.svg",
-    "batch": 2023,
-    "topic": "Analisis sentimen media sosial pemerintah daerah",
-    "email": "mahasiswa4@example.com"
+    "name": "Rezal Ihsanu Mubarok",
+    "photo": "assets/img/students/rezal-mxy9gag4.jpg",
+    "batch": 2026,
+    "topic": "Cross-Runtime Consistency Evaluation of a Transfer-Learned MobileNetV2 Lumpy Skin Disease Classifier Deployed in an Android Application (Conference at  International Conference on Data Science and Geoinformatics (ICDSG) 2026)",
+    "email": ""
   },
   {
     "status": "alumni",
@@ -451,6 +451,14 @@ window.STUDENTS = [
     "topic": "Optimasi Aksesibilitas Messenger bagi Pengguna dengan Keterbatasan Mobilitas menggunakan Observasi dan Semi-Structured Interview Testing (Studi Kasus: WhatsApp)",
     "email": "",
     "batch": 2020
+  },
+  {
+    "status": "active",
+    "name": "M. Fahrul Firman Dany",
+    "photo": "assets/img/students/firman-mxy9cvsp.jpg",
+    "batch": 2023,
+    "topic": "Implementation of Digital Custody Log and Maker-Checker Workflow on Sensitive Asset E-Inventory using the PIECES Framework (Publish Sinta 2 Journal of Soft Computing Exploration)",
+    "email": ""
   }
 ];
 
