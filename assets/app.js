@@ -76,7 +76,7 @@
         [["colActive", "active", "(Students)"], ["colAlumni", "alumni", "(Alumni)"]].forEach(function (c) {
           var el = $("#" + c[0]), list = window.STUDENTS.filter(function (s) { return s.status === c[1]; }), PER = 6, pages = Math.max(1, Math.ceil(list.length / PER)), pg = 0;
           var draw = function () {
-            var inner = list.length ? "<ul class='people'>" + list.slice(pg * PER, pg * PER + PER).map(person).join("") + "</ul>" : soon;
+            var inner = list.length ? "<ul class='people'>" + list.slice(pg * PER, pg * PER + PER).map(function (x, n) { return person(x).replace("<li class='person'", "<li class='person' style='--n:" + n + "'"); }).join("") + "</ul>" : soon;
             if (pages > 1) inner += "<div class='pgr'><button data-d='-1'" + (pg === 0 ? " disabled" : "") + ">← Prev</button><span class='mono10'>" + (pg + 1) + " / " + pages + "</span><button data-d='1'" + (pg >= pages - 1 ? " disabled" : "") + ">Next →</button></div>";
             el.innerHTML = sec(c[2] + " <span class='cnt'>" + list.length + "</span>", inner);
           };
