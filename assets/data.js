@@ -430,19 +430,19 @@ window.STUDENTS = [
   },
   {
     "status": "alumni",
-    "name": "Nama Alumni 1",
-    "photo": "assets/img/students/s5.svg",
-    "batch": 2019,
-    "topic": "Sistem informasi pengelolaan UMKM untuk dinas koperasi",
-    "email": "alumni1@example.com"
+    "name": "Nur Ika Aini Oktavia",
+    "photo": "assets/img/students/ika-mxy1kg2p.jpg",
+    "topic": "Optimasi Aksesibilitas Messenger bagi Pengguna dengan Keterbatasan Mobilitas menggunakan Observasi dan Semi-Structured Interview Testing (Studi Kasus: WhatsApp)",
+    "email": "",
+    "batch": 2020
   },
   {
     "status": "alumni",
-    "name": "Nama Alumni 2",
-    "photo": "assets/img/students/s6.svg",
-    "batch": 2019,
-    "topic": "Analisis modus penipuan digital dengan pemodelan BPMN",
-    "email": "alumni2@example.com"
+    "name": "Javier Jibran Khan Nabil",
+    "photo": "assets/img/students/230-mxy1nuxs.jpg",
+    "topic": "Campus Adventure TUS :  Pengembangan Game Imersif Telkom University Campus Surabaya Berbasis Roblox",
+    "email": "javierjibran3@gmail.com",
+    "batch": 2021
   },
   {
     "status": "alumni",
