@@ -475,6 +475,14 @@ window.STUDENTS = [
     "batch": 2022,
     "topic": "Pengembangan Interaksi Visual Berbasis 3D Avatar Sistem Digital Human Assistant ",
     "email": "dirgaeka336@gmail.com"
+  },
+  {
+    "status": "active",
+    "name": "Neo Zulkarnain Masthur",
+    "photo": "assets/img/students/neo-mxyfwogr.jpg",
+    "batch": 2022,
+    "topic": "Pengembangan Sistem Photo Booth Tematik Berbasis Generative AI melalui Fine-Tuning Model untuk Personalisasi Gaya Gambar",
+    "email": ""
   }
 ];
 
