@@ -71,11 +71,22 @@
           "<p class='mono10 bt'>[ Angkatan " + esc(s.batch) + " ]</p><p class='tp'>" + esc(s.topic) + "</p>" +
           (s.email ? "<a class='em' href='mailto:" + esc(s.email) + "'>" + esc(s.email) + "</a>" : "") + "</div></li>";
       };
-      var grp = function (st) { var l = window.STUDENTS.filter(function (s) { return s.status === st; }); return l.length ? "<ul class='people'>" + l.map(person).join("") + "</ul>" : soon; };
-      html += sec("(Active Student)", grp("active"));
-      html += sec("(Alumni)", grp("alumni"));
+      html += "<div class='cols'><div id='colActive'></div><div id='colAlumni'></div></div>";
+      var pageStudents = function () {
+        [["colActive", "active", "(Students)"], ["colAlumni", "alumni", "(Alumni)"]].forEach(function (c) {
+          var el = $("#" + c[0]), list = window.STUDENTS.filter(function (s) { return s.status === c[1]; }), PER = 6, pages = Math.max(1, Math.ceil(list.length / PER)), pg = 0;
+          var draw = function () {
+            var inner = list.length ? "<ul class='people'>" + list.slice(pg * PER, pg * PER + PER).map(person).join("") + "</ul>" : soon;
+            if (pages > 1) inner += "<div class='pgr'><button data-d='-1'" + (pg === 0 ? " disabled" : "") + ">← Prev</button><span class='mono10'>" + (pg + 1) + " / " + pages + "</span><button data-d='1'" + (pg >= pages - 1 ? " disabled" : "") + ">Next →</button></div>";
+            el.innerHTML = sec(c[2] + " <span class='cnt'>" + list.length + "</span>", inner);
+          };
+          el.addEventListener("click", function (e) { var b = e.target.closest("button[data-d]"); if (b && !b.disabled) { pg += +b.dataset.d; draw(); } });
+          draw();
+        });
+      };
     }
     box.innerHTML = html;
+    if (page === "students") pageStudents();
     if (page === "updates") initUpdates();
   }
 
@@ -105,7 +116,7 @@
 
   // ---------- side image on section pages: 35% panel, same liquid effect ----------
   var side = $("#side"), sFluid = null, setSideImage = function () {};
-  var sideUrl = (window.PAGE_IMG || {})[page];
+  var sideUrl = page === "students" ? null : (window.PAGE_IMG || {})[page];
   if (side && sideUrl) {
     var dataSrc = function (u) { return (window.IMG_DATA && window.IMG_DATA[u]) || u; };
     side.innerHTML = "<div class='stage'><div class='slide on'><img src='" + esc(sideUrl) + "' alt='' draggable='false'></div></div>";

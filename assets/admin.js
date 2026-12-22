@@ -91,7 +91,7 @@
       itemTitle: function (i) { return i.name || "(tanpa nama)"; }, itemSub: function (i) { return i.year; }, fields: [
         f("name", "Judul pendek"), f("year", "Tahun", { t: "num" }), f("venue", "Jurnal / acara"), f("url", "Tautan saat diklik"),
         f("image", "Foto", { t: "img", dir: "assets/img", max: 1600, wide: 1 }), f("a", "Warna cadangan 1"), f("b", "Warna cadangan 2")] },
-    { id: "pageimg", label: "Sampul Halaman", type: "obj", title: "Foto sampul tiap halaman", hint: "Foto di panel kanan halaman Research, Publication, dan seterusnya.", fields: PAGES.filter(function (p) { return p[0] !== "beyond"; }).map(function (p) { return f("PAGE_IMG." + p[0], p[1], { t: "img", dir: "assets/img", max: 1600, wide: 1 }); }) },
+    { id: "pageimg", label: "Sampul Halaman", type: "obj", title: "Foto sampul tiap halaman", hint: "Foto di panel kanan halaman Research, Publication, dan seterusnya.", fields: PAGES.filter(function (p) { return p[0] !== "beyond" && p[0] !== "students"; }).map(function (p) { return f("PAGE_IMG." + p[0], p[1], { t: "img", dir: "assets/img", max: 1600, wide: 1 }); }) },
     { sep: "Konten" },
     { id: "updates", label: "Updates", type: "list", key: "UPDATES", sort: "date", title: "Updates", hint: "Kegiatan yang sedang atau baru dikerjakan. Daftar tampil dari yang terbaru.", blank: { date: new Date().toISOString().slice(0, 10), category: "Research", status: "Ongoing", photo: "", title: "", text: "", link: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.date; }, fields: [

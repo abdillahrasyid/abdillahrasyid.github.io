@@ -341,3 +341,18 @@ html { overflow-y: scroll; }
   .alt [data-page="beyond"] .top, .alt [data-page="beyond"] .mid, .alt [data-page="beyond"] .bottom { grid-column: 1; }
 }
 [data-page="beyond"] .mid { max-width: none; }
+
+/* Students: no cover image; two columns (students | alumni), each paginated */
+[data-page="students"] .side { display: none !important; }
+@media (min-width: 1200px) {
+  [data-page="students"] .page, .alt [data-page="students"] .page { grid-template-columns: 1fr; }
+  .alt [data-page="students"] .top, .alt [data-page="students"] .mid, .alt [data-page="students"] .bottom { grid-column: 1; }
+}
+[data-page="students"] .mid { max-width: none; }
+[data-page="students"] .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; align-items: start; }
+[data-page="students"] .people { grid-template-columns: 1fr; }
+[data-page="students"] .cnt { color: var(--gray); }
+.pgr { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
+.pgr button { background: none; border: 0; padding: 0; font: 400 12px/12px var(--mono); letter-spacing: .36px; text-transform: uppercase; color: var(--fg); cursor: pointer; }
+.pgr button:disabled { color: var(--gray); opacity: .5; cursor: default; }
+@media (max-width: 809.98px) { [data-page="students"] .cols { grid-template-columns: 1fr; } }
