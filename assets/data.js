@@ -473,7 +473,7 @@ window.STUDENTS = [
     "name": "Dirga Eka Prasetya",
     "photo": "assets/img/students/1747668486039-mxy9r6ap.jpg",
     "batch": 2022,
-    "topic": "Pengembangan Interaksi Visual Berbasis 3D Avatar Sistem Digital Human Assistant (Studi Kasus: Program Studi Sistem Informasi)",
+    "topic": "Pengembangan Interaksi Visual Berbasis 3D Avatar Sistem Digital Human Assistant ",
     "email": "dirgaeka336@gmail.com"
   }
 ];
