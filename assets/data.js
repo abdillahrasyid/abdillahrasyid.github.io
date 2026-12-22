@@ -467,6 +467,14 @@ window.STUDENTS = [
     "topic": "Optimasi Aksesibilitas Messenger bagi Pengguna dengan Keterbatasan Mobilitas menggunakan Observasi dan Semi-Structured Interview Testing (Studi Kasus: WhatsApp)",
     "email": "",
     "batch": 2020
+  },
+  {
+    "status": "active",
+    "name": "Dirga Eka Prasetya",
+    "photo": "assets/img/students/1747668486039-mxy9r6ap.jpg",
+    "batch": 2022,
+    "topic": "Pengembangan Interaksi Visual Berbasis 3D Avatar Sistem Digital Human Assistant (Studi Kasus: Program Studi Sistem Informasi)",
+    "email": "dirgaeka336@gmail.com"
   }
 ];
 
