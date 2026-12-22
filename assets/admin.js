@@ -60,6 +60,9 @@
   var f = function (k, l, o) { return Object.assign({ k: k, l: l, t: "text" }, o || {}); };
   var STATUS = [["", "—"], ["Ongoing", "Ongoing"], ["Done", "Done"]];
   var PAGES = [["research", "Research"], ["publications", "Publication"], ["freelance", "Project"], ["ip", "IP Rights"], ["lecturers", "Lecturers"], ["students", "Students"], ["beyond", "Beyond Work"], ["updates", "Updates"]];
+  var STUDENT_FIELDS = [
+    f("status", "Status", { t: "sel", opts: [["active", "Active Student"], ["alumni", "Alumni"]] }), f("batch", "Angkatan", { t: "num" }), f("name", "Nama"), f("email", "Email"),
+    f("topic", "Topik TA", { t: "area", wide: 1 }), f("photo", "Foto (persegi)", { t: "img", dir: "assets/img/students", max: 600, crop: "square", wide: 1 })];
   var SECTIONS = [
     { sep: "Umum" },
     { id: "theme", label: "Tampilan", type: "obj", title: "Gaya tampilan situs", hint: "Default: foto di kanan. Alternatif: foto di kiri sebagai kartu, menu dan teks di kanan. Berlaku untuk Home dan semua halaman. Untuk mencoba tanpa mengubah situs, tambahkan ?layout=alt di akhir alamat halaman.", fields: [
@@ -109,10 +112,10 @@
     { id: "courses", label: "Lecturers", type: "list", key: "COURSES", sort: "new", title: "Mata kuliah", blank: { code: "", title: "", level: "", term: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.code; }, fields: [
         f("code", "Kode"), f("level", "Jenjang"), f("term", "Semester / tahun"), f("title", "Nama mata kuliah", { wide: 1 })] },
-    { id: "students", label: "Students", type: "list", key: "STUDENTS", title: "Mahasiswa dan alumni", blank: { status: "active", name: "", photo: "", batch: new Date().getFullYear(), topic: "", email: "" },
-      itemTitle: function (i) { return i.name || "(tanpa nama)"; }, itemSub: function (i) { return i.status + " · " + i.batch; }, fields: [
-        f("status", "Status", { t: "sel", opts: [["active", "Active Student"], ["alumni", "Alumni"]] }), f("batch", "Angkatan", { t: "num" }), f("name", "Nama"), f("email", "Email"),
-        f("topic", "Topik TA", { t: "area", wide: 1 }), f("photo", "Foto (persegi)", { t: "img", dir: "assets/img/students", max: 600, crop: "square", wide: 1 })] },
+    { id: "students", label: "Students", type: "list", key: "STUDENTS", where: { status: "active" }, title: "Mahasiswa aktif", hint: "Untuk memindahkan ke Alumni, ubah Status menjadi Alumni.", blank: { status: "active", name: "", photo: "", batch: new Date().getFullYear(), topic: "", email: "" },
+      itemTitle: function (i) { return i.name || "(tanpa nama)"; }, itemSub: function (i) { return "Angkatan " + i.batch; }, fields: STUDENT_FIELDS },
+    { id: "alumni", label: "Alumni", type: "list", key: "STUDENTS", where: { status: "alumni" }, title: "Alumni", hint: "Untuk memindahkan ke Students, ubah Status menjadi Active Student.", blank: { status: "alumni", name: "", photo: "", batch: new Date().getFullYear(), topic: "", email: "" },
+      itemTitle: function (i) { return i.name || "(tanpa nama)"; }, itemSub: function (i) { return "Angkatan " + i.batch; }, fields: STUDENT_FIELDS },
     { id: "gallery", label: "Beyond Work", type: "list", key: "GALLERY", title: "Galeri Beyond Work", hint: "Urutan di sini adalah urutan di halaman. Foto 4:5 (potret) paling pas. Ukuran foto dikecilkan otomatis saat diunggah.", blank: { src: "", caption: "", year: new Date().getFullYear() },
       itemTitle: function (i) { return i.caption || "(tanpa caption)"; }, itemSub: function (i) { return i.year; }, fields: [
         f("caption", "Caption singkat"), f("year", "Tahun", { t: "num" }), f("src", "Foto", { t: "img", dir: "assets/img/gallery", max: 1600, wide: 1 })] }
@@ -206,7 +209,7 @@
   }
   // display order for sorted sections: newest first (by date / year, ties: added later = higher); real array index is kept in data-i
   function order(s, arr) {
-    var idx = arr.map(function (_, i) { return i; });
+    var idx = arr.map(function (_, i) { return i; }).filter(function (i) { return !s.where || Object.keys(s.where).every(function (k) { return arr[i][k] === s.where[k]; }); });
     if (!s.sort) return idx;
     return idx.sort(function (a, b) {
       if (s.sort !== "new") { var x = arr[a][s.sort], y = arr[b][s.sort]; if (x !== y) return (x < y) ? 1 : -1; }
@@ -226,7 +229,7 @@
         return "<details class='card' data-i='" + i + "'" + (openCards[s.id + i] ? " open" : "") + "><summary><span class='t'>" + esc(s.itemTitle(it)) + "</span><span class='sub'>" + esc(s.itemSub ? s.itemSub(it) : "") + "</span></summary><div class='body'><div class='grid2'>" +
           s.fields.map(function (fd) { return fieldHTML(fd, s.key + "." + i + "." + fd.k); }).join("") +
           "</div><div class='acts'>" + (s.sort ? "" : "<button class='btn small' data-act='up'>↑ Naik</button><button class='btn small' data-act='down'>↓ Turun</button>") + "<button class='btn small' data-act='dup'>Gandakan</button><button class='btn small danger' data-act='del'>Hapus</button></div></div></details>";
-      }).join("") + pager + "<p><button class='btn' data-act='add'>+ Tambah</button> <span class='muted mono'>" + arr.length + " item</span></p>";
+      }).join("") + pager + "<p><button class='btn' data-act='add'>+ Tambah</button> <span class='muted mono'>" + ord.length + " item</span></p>";
     }
     v.innerHTML = h;
   }
@@ -236,6 +239,8 @@
     if (!el.dataset.path) return;
     if (e.type === "input" && el.tagName === "SELECT") return;
     setFromEl(el);
+    var cs = byId(section);
+    if (cs.where && el.tagName === "SELECT" && /\.status$/.test(el.dataset.path)) { renderSection(); return; }
     var card = el.closest(".card");
     if (card) { var s = byId(section), it = getPath(s.key)[+card.dataset.i]; card.querySelector(".t").textContent = s.itemTitle(it); card.querySelector(".sub").textContent = s.itemSub ? s.itemSub(it) : ""; }
     if (el.dataset.path && el.closest(".imgf")) { var pv = el.closest(".imgf").querySelector(".pv"); if (pv && pv.tagName === "IMG") pv.src = el.value; }
@@ -257,8 +262,11 @@
     if (act === "add") { arr.push(JSON.parse(JSON.stringify(s.blank))); openCards = {}; openCards[s.id + (arr.length - 1)] = true; }
     else if (act === "del") { if (!confirmOnce(b)) return; arr.splice(i, 1); openCards = {}; }
     else if (act === "dup") { arr.splice(i + 1, 0, JSON.parse(JSON.stringify(arr[i]))); openCards = {}; openCards[s.id + (i + 1)] = true; }
-    else if (act === "up" && i > 0) { var t = arr[i]; arr[i] = arr[i - 1]; arr[i - 1] = t; openCards = {}; openCards[s.id + (i - 1)] = true; }
-    else if (act === "down" && i < arr.length - 1) { var t2 = arr[i]; arr[i] = arr[i + 1]; arr[i + 1] = t2; openCards = {}; openCards[s.id + (i + 1)] = true; }
+    else if (act === "up" || act === "down") {
+      var o = order(s, arr), pos = o.indexOf(i), j = o[pos + (act === "up" ? -1 : 1)];
+      if (j === undefined) return;
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t; openCards = {}; openCards[s.id + j] = true;
+    }
     else return;
     if (s.sort && (act === "add" || act === "dup")) { var ni = act === "add" ? arr.length - 1 : i + 1; pageNo[s.id] = Math.floor(order(s, arr).indexOf(ni) / PER); }
     markDirty(); renderSection();
