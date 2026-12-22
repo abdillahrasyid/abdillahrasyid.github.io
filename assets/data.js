@@ -409,7 +409,7 @@ window.STUDENTS = [
     "name": "Angela Fransiswa Yulisiswati",
     "photo": "assets/img/students/screenshot-2026-12-22-at-09-21-21-mxy2v5cu.jpg",
     "batch": 2022,
-    "topic": "Evaluasi Usabilitas, Aksesibilitas, dan Usulan Interface Ticketing Online Website Surabaya Zoo menggunakan Human-Centered Design Berbasis Think Aloud dan UX Honeycomb",
+    "topic": "Evaluasi Usabilitas, Aksesibilitas, dan Usulan Interface Ticketing Online Website Surabaya Zoo menggunakan Human-Centered Design Berbasis Think Aloud dan UX Honeycomb (International Conference at CHIUXID 2026)",
     "email": ""
   },
   {
