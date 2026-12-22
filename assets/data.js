@@ -406,6 +406,22 @@ window.STUDENTS = [
   },
   {
     "status": "alumni",
+    "name": "Johnson Gerald Anderson Teks",
+    "photo": "assets/img/students/screenshot-2026-12-22-at-09-01-27-mxy26xmz.jpg",
+    "batch": 2022,
+    "topic": "Pengembangan Game-Based Learning 30 Days as a Farmer Berbasis Roblox menggunakan Metode Multimedia Development Life Cycle (Studi Kasus: TernakPark Wonosalam)",
+    "email": "johnsonanderson.teks@gmail.com"
+  },
+  {
+    "status": "alumni",
+    "name": "Naomi Benevolence",
+    "photo": "assets/img/students/naomi-mxy1w1iq.jpg",
+    "batch": 2022,
+    "topic": "Perancangan UI/UX Web Reservasi The Bareq Hill Resort menggunakan Double Diamond dan Human-AI Usability Testing",
+    "email": "benevolencenaomi@gmail.com"
+  },
+  {
+    "status": "alumni",
     "name": "Javier Jibran Khan Nabil",
     "photo": "assets/img/students/230-mxy1nuxs.jpg",
     "topic": "Campus Adventure TUS :  Pengembangan Game Imersif Telkom University Campus Surabaya Berbasis Roblox",
@@ -419,14 +435,6 @@ window.STUDENTS = [
     "topic": "Optimasi Aksesibilitas Messenger bagi Pengguna dengan Keterbatasan Mobilitas menggunakan Observasi dan Semi-Structured Interview Testing (Studi Kasus: WhatsApp)",
     "email": "",
     "batch": 2020
-  },
-  {
-    "status": "alumni",
-    "name": "Naomi Benevolence",
-    "photo": "assets/img/students/naomi-mxy1w1iq.jpg",
-    "batch": 2022,
-    "topic": "Perancangan UI/UX Web Reservasi The Bareq Hill Resort menggunakan Double Diamond dan Human-AI Usability Testing",
-    "email": "benevolencenaomi@gmail.com"
   }
 ];
 
