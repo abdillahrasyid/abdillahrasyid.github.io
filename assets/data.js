@@ -406,19 +406,19 @@ window.STUDENTS = [
   },
   {
     "status": "alumni",
-    "name": "Nur Ika Aini Oktavia",
-    "photo": "assets/img/students/ika-mxy1kg2p.jpg",
-    "topic": "Optimasi Aksesibilitas Messenger bagi Pengguna dengan Keterbatasan Mobilitas menggunakan Observasi dan Semi-Structured Interview Testing (Studi Kasus: WhatsApp)",
-    "email": "",
-    "batch": 2020
-  },
-  {
-    "status": "alumni",
     "name": "Javier Jibran Khan Nabil",
     "photo": "assets/img/students/230-mxy1nuxs.jpg",
     "topic": "Campus Adventure TUS :  Pengembangan Game Imersif Telkom University Campus Surabaya Berbasis Roblox",
     "email": "javierjibran3@gmail.com",
     "batch": 2021
+  },
+  {
+    "status": "alumni",
+    "name": "Nur Ika Aini Oktavia",
+    "photo": "assets/img/students/ika-mxy1kg2p.jpg",
+    "topic": "Optimasi Aksesibilitas Messenger bagi Pengguna dengan Keterbatasan Mobilitas menggunakan Observasi dan Semi-Structured Interview Testing (Studi Kasus: WhatsApp)",
+    "email": "",
+    "batch": 2020
   },
   {
     "status": "alumni",
