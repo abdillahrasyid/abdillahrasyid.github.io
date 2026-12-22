@@ -356,3 +356,6 @@ html { overflow-y: scroll; }
 .pgr button { background: none; border: 0; padding: 0; font: 400 12px/12px var(--mono); letter-spacing: .36px; text-transform: uppercase; color: var(--fg); cursor: pointer; }
 .pgr button:disabled { color: var(--gray); opacity: .5; cursor: default; }
 @media (max-width: 809.98px) { [data-page="students"] .cols { grid-template-columns: 1fr; } }
+[data-page="students"] .group { grid-template-columns: 1fr; }
+[data-page="students"] .cols { gap: 0 64px; }
+[data-page="students"] .person img { width: 120px; height: 120px; }
