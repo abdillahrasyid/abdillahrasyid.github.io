@@ -112,9 +112,9 @@
     { id: "courses", label: "Lecturers", type: "list", key: "COURSES", sort: "new", title: "Mata kuliah", blank: { code: "", title: "", level: "", term: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.code; }, fields: [
         f("code", "Kode"), f("level", "Jenjang"), f("term", "Semester / tahun"), f("title", "Nama mata kuliah", { wide: 1 })] },
-    { id: "students", label: "Students", type: "list", key: "STUDENTS", where: { status: "active" }, title: "Mahasiswa aktif", hint: "Untuk memindahkan ke Alumni, ubah Status menjadi Alumni.", blank: { status: "active", name: "", photo: "", batch: new Date().getFullYear(), topic: "", email: "" },
+    { id: "students", label: "Students", type: "list", key: "STUDENTS", where: { status: "active" }, tabs: [["students", "Mahasiswa"], ["alumni", "Alumni"]], title: "Students", hint: "Untuk memindahkan ke Alumni, ubah Status menjadi Alumni.", blank: { status: "active", name: "", photo: "", batch: new Date().getFullYear(), topic: "", email: "" },
       itemTitle: function (i) { return i.name || "(tanpa nama)"; }, itemSub: function (i) { return "Angkatan " + i.batch; }, fields: STUDENT_FIELDS },
-    { id: "alumni", label: "Alumni", type: "list", key: "STUDENTS", where: { status: "alumni" }, title: "Alumni", hint: "Untuk memindahkan ke Students, ubah Status menjadi Active Student.", blank: { status: "alumni", name: "", photo: "", batch: new Date().getFullYear(), topic: "", email: "" },
+    { id: "alumni", label: "Alumni", type: "list", key: "STUDENTS", where: { status: "alumni" }, nav: false, tabs: [["students", "Mahasiswa"], ["alumni", "Alumni"]], title: "Students", hint: "Untuk memindahkan ke Students, ubah Status menjadi Active Student.", blank: { status: "alumni", name: "", photo: "", batch: new Date().getFullYear(), topic: "", email: "" },
       itemTitle: function (i) { return i.name || "(tanpa nama)"; }, itemSub: function (i) { return "Angkatan " + i.batch; }, fields: STUDENT_FIELDS },
     { id: "gallery", label: "Beyond Work", type: "list", key: "GALLERY", title: "Galeri Beyond Work", hint: "Urutan di sini adalah urutan di halaman. Foto 4:5 (potret) paling pas. Ukuran foto dikecilkan otomatis saat diunggah.", blank: { src: "", caption: "", year: new Date().getFullYear() },
       itemTitle: function (i) { return i.caption || "(tanpa caption)"; }, itemSub: function (i) { return i.year; }, fields: [
@@ -196,7 +196,7 @@
     });
   }
   function renderShell() {
-    var nav = SECTIONS.map(function (s) { return s.sep ? "<div class='sep'>" + esc(s.sep) + "</div>" : "<button data-sec='" + s.id + "'" + (s.id === section ? " aria-current='page'" : "") + ">" + esc(s.label) + "</button>"; }).join("");
+    var nav = SECTIONS.map(function (s) { return s.sep ? "<div class='sep'>" + esc(s.sep) + "</div>" : s.nav === false ? "" : "<button data-sec='" + s.id + "'" + (s.id === section || (s.tabs && byId(section).tabs === s.tabs) ? " aria-current='page'" : "") + ">" + esc(s.label) + "</button>"; }).join("");
     app.innerHTML = "<div class='adm-shell'><aside class='adm-side'><h2>R—A<sup style='font-size:9px'>®</sup></h2><nav class='adm-nav'>" + nav + "</nav></aside>" +
       "<main class='adm-main'><div class='adm-top'><span class='status mono' id='status'></span>" +
       "<a class='btn' href='index.html' target='_blank' rel='noopener'>Lihat situs</a><button class='btn' id='discard'>Buang perubahan</button><button class='btn primary' id='pub'>Simpan &amp; publikasikan</button><button class='btn' id='out'>Keluar</button></div><div id='view'></div></main></div>";
@@ -217,7 +217,7 @@
     });
   }
   function renderSection() {
-    var s = byId(section), v = $("#view"), h = "<h1>" + esc(s.title) + "</h1>" + (s.hint ? "<p class='hint'>" + esc(s.hint) + "</p>" : "");
+    var s = byId(section), v = $("#view"), h = "<h1>" + esc(s.title) + "</h1>" + (s.tabs ? "<div class='tabs'>" + s.tabs.map(function (t) { var ts = byId(t[0]), n = order(ts, getPath(ts.key) || []).length; return "<button class='tab' data-tab='" + t[0] + "'" + (t[0] === s.id ? " aria-current='page'" : "") + ">" + esc(t[1]) + " <span class='muted mono'>" + n + "</span></button>"; }).join("") + "</div>" : "") + (s.hint ? "<p class='hint'>" + esc(s.hint) + "</p>" : "");
     if (s.type === "obj") h += "<div class='grid2'>" + s.fields.map(function (fd) { return fieldHTML(fd, fd.k); }).join("") + "</div>";
     else {
       var arr = getPath(s.key) || [], ord = order(s, arr), pages = Math.max(1, Math.ceil(ord.length / PER)), pg = Math.min(Math.max(pageNo[s.id] || 0, 0), pages - 1);
@@ -253,6 +253,8 @@
     return false;
   }
   function onClick(e) {
+    var tb = e.target.closest("button[data-tab]");
+    if (tb) { section = tb.dataset.tab; renderShell(); return; }
     var pb = e.target.closest("button[data-pg]");
     if (pb && !pb.disabled) { pageNo[section] = +pb.dataset.pg; renderSection(); window.scrollTo(0, 0); return; }
     var b = e.target.closest("button[data-act]"); if (!b) return;
