@@ -422,11 +422,11 @@ window.STUDENTS = [
   },
   {
     "status": "alumni",
-    "name": "Nama Alumni 3",
-    "photo": "assets/img/students/s7.svg",
-    "batch": 2020,
-    "topic": "Website profil desa berbasis potensi lokal",
-    "email": "alumni3@example.com"
+    "name": "Naomi Benevolence",
+    "photo": "assets/img/students/naomi-mxy1w1iq.jpg",
+    "batch": 2022,
+    "topic": "Perancangan UI/UX Web Reservasi The Bareq Hill Resort menggunakan Double Diamond dan Human-AI Usability Testing",
+    "email": "benevolencenaomi@gmail.com"
   }
 ];
 
