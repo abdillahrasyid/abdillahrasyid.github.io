@@ -414,6 +414,14 @@ window.STUDENTS = [
   },
   {
     "status": "alumni",
+    "name": "Angela Fransiswa Yulisiswati",
+    "photo": "assets/img/students/screenshot-2026-12-22-at-09-21-21-mxy2v5cu.jpg",
+    "batch": 2022,
+    "topic": "Evaluasi Usabilitas, Aksesibilitas, dan Usulan Interface Ticketing Online Website Surabaya Zoo menggunakan Human-Centered Design Berbasis Think Aloud dan UX Honeycomb",
+    "email": ""
+  },
+  {
+    "status": "alumni",
     "name": "Fathimah",
     "photo": "assets/img/students/b1e2c917-c5ad-4202-9734-574c05c1e7b4-mxy2p663.jpg",
     "batch": 2022,
