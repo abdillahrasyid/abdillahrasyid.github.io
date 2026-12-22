@@ -446,11 +446,11 @@ window.STUDENTS = [
   },
   {
     "status": "alumni",
-    "name": "Nur Ika Aini Oktavia",
-    "photo": "assets/img/students/ika-mxy1kg2p.jpg",
-    "topic": "Optimasi Aksesibilitas Messenger bagi Pengguna dengan Keterbatasan Mobilitas menggunakan Observasi dan Semi-Structured Interview Testing (Studi Kasus: WhatsApp)",
-    "email": "",
-    "batch": 2020
+    "name": "Muhammad Taufikurrahman",
+    "photo": "assets/img/students/taufik-mxy9mrzk.jpg",
+    "batch": 2021,
+    "topic": "Implementasi Metode Extreme Programming dalam Pengembangan Aplikasi Gamifikasi “Unbound Space” untuk Mendukung Layanan Outbound di Anima 4111",
+    "email": ""
   },
   {
     "status": "active",
@@ -459,6 +459,14 @@ window.STUDENTS = [
     "batch": 2023,
     "topic": "Implementation of Digital Custody Log and Maker-Checker Workflow on Sensitive Asset E-Inventory using the PIECES Framework (Publish Sinta 2 Journal of Soft Computing Exploration)",
     "email": ""
+  },
+  {
+    "status": "alumni",
+    "name": "Nur Ika Aini Oktavia",
+    "photo": "assets/img/students/ika-mxy1kg2p.jpg",
+    "topic": "Optimasi Aksesibilitas Messenger bagi Pengguna dengan Keterbatasan Mobilitas menggunakan Observasi dan Semi-Structured Interview Testing (Studi Kasus: WhatsApp)",
+    "email": "",
+    "batch": 2020
   }
 ];
 
