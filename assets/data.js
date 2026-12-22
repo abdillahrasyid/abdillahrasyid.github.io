@@ -398,30 +398,6 @@ window.PAGE_IMG = {
 window.STUDENTS = [
   {
     "status": "active",
-    "name": "Nama Mahasiswa 1",
-    "photo": "assets/img/students/s1.svg",
-    "batch": 2022,
-    "topic": "Evaluasi usability aplikasi layanan kampus dengan SUS dan eye tracking",
-    "email": "mahasiswa1@example.com"
-  },
-  {
-    "status": "active",
-    "name": "Nama Mahasiswa 2",
-    "photo": "assets/img/students/s2.svg",
-    "batch": 2022,
-    "topic": "Perancangan UI/UX aplikasi bank sampah berbasis PWA",
-    "email": "mahasiswa2@example.com"
-  },
-  {
-    "status": "active",
-    "name": "Nama Mahasiswa 3",
-    "photo": "assets/img/students/s3.svg",
-    "batch": 2023,
-    "topic": "Gamifikasi untuk meningkatkan keterlibatan belajar mahasiswa baru",
-    "email": "mahasiswa3@example.com"
-  },
-  {
-    "status": "active",
     "name": "Nama Mahasiswa 4",
     "photo": "assets/img/students/s4.svg",
     "batch": 2023,
