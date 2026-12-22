@@ -414,6 +414,14 @@ window.STUDENTS = [
   },
   {
     "status": "alumni",
+    "name": "Fathimah",
+    "photo": "assets/img/students/b1e2c917-c5ad-4202-9734-574c05c1e7b4-mxy2p663.jpg",
+    "batch": 2022,
+    "topic": "Audit Usability dan Perbaikan Desain Interaksi Web Apps SIBERTREN menggunakan Heuristic Evaluation dan User-Centered Design untuk Meningkatkan Pengalaman Pengguna",
+    "email": ""
+  },
+  {
+    "status": "alumni",
     "name": "Naomi Benevolence",
     "photo": "assets/img/students/naomi-mxy1w1iq.jpg",
     "batch": 2022,
