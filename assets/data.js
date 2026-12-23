@@ -505,44 +505,14 @@ window.STUDENTS = [
 /* Beyond Work gallery */
 window.GALLERY = [
   {
-    "src": "assets/img/gallery/g1.jpg",
-    "caption": "Sunrise run",
+    "src": "assets/img/gallery/75f13eff-e012-4e77-b494-73e31a4184a0-mxzfbrc2.jpg",
+    "caption": "Ramen Brunch",
     "year": 2026
   },
   {
-    "src": "assets/img/gallery/g2.jpg",
-    "caption": "Night ride",
+    "src": "assets/img/gallery/dcfa8bed-8ca6-4c5b-894d-951e7167cebc-mxzfbxqp.jpg",
+    "caption": "Coffe Time",
     "year": 2026
-  },
-  {
-    "src": "assets/img/gallery/gambar1-mxpauljr.jpg",
-    "caption": "Segara Anak",
-    "year": 2015
-  },
-  {
-    "src": "assets/img/gallery/g3.jpg",
-    "caption": "Coffee break",
-    "year": 2026
-  },
-  {
-    "src": "assets/img/gallery/g4.jpg",
-    "caption": "Street walk",
-    "year": 2025
-  },
-  {
-    "src": "assets/img/gallery/g6.jpg",
-    "caption": "Sunday market",
-    "year": 2025
-  },
-  {
-    "src": "assets/img/gallery/g7.jpg",
-    "caption": "Garden",
-    "year": 2024
-  },
-  {
-    "src": "assets/img/gallery/g8.jpg",
-    "caption": "Late reading",
-    "year": 2024
   }
 ];
 
