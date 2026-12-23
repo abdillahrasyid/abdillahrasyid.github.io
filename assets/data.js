@@ -345,6 +345,12 @@ window.FREELANCE = [
 /* Courses (page: Lecturers) */
 window.COURSES = [
   {
+    "code": "BBK1FAB3",
+    "title": "Design Thinking",
+    "level": "Sem. 2",
+    "term": "Genap"
+  },
+  {
     "code": "BBK2EAB3 ",
     "title": "Interaction Design",
     "level": "Sem. 3",
@@ -357,18 +363,6 @@ window.COURSES = [
     "term": "Ganjil"
   },
   {
-    "code": "BBK4AAB2",
-    "title": "Research Methodology",
-    "level": "Sem. 7",
-    "term": "Ganjil "
-  },
-  {
-    "code": "BBK1FAB3",
-    "title": "Design Thinking",
-    "level": "Sem. 2",
-    "term": "Genap"
-  },
-  {
     "code": "CDK3FAB3",
     "title": "Rekayasa Sistem Informasi",
     "level": "Sem. 6",
@@ -379,6 +373,12 @@ window.COURSES = [
     "title": "Studi Kasus Desain UI/UX",
     "level": "Sem. 6",
     "term": "Genap"
+  },
+  {
+    "code": "BBK4AAB2",
+    "title": "Research Methodology",
+    "level": "Sem. 7",
+    "term": "Ganjil "
   }
 ];
 
