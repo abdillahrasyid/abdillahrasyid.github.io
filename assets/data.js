@@ -582,6 +582,15 @@ window.UPDATES = [
     "title": "Rezal salah satu bimbingan Tugas Akhir saat mempresentasikan papernya di International Conference on Data Science and Geoinformatics (ICDSG)",
     "text": "dengan judul Cross-Runtime Consistency Evaluation of a Transfer-Learned MobileNetV2 Lumpy Skin Disease Classifier Deployed in an Android Application",
     "link": ""
+  },
+  {
+    "date": "2025-08-30",
+    "category": "Community Service",
+    "status": "Done",
+    "photo": "assets/img/updates/whatsapp-image-2026-12-23-at-10-26-34-mxzkn0po.jpg",
+    "title": "Pengenalan Teknologi Virtual Reality ke murid-murid SMK Miftahul Huda Modung Bangkalan Madura",
+    "text": "",
+    "link": ""
   }
 ];
 
