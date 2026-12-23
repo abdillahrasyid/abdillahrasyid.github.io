@@ -513,6 +513,16 @@ window.GALLERY = [
     "src": "assets/img/gallery/dcfa8bed-8ca6-4c5b-894d-951e7167cebc-mxzfbxqp.jpg",
     "caption": "Coffe Time",
     "year": 2026
+  },
+  {
+    "src": "assets/img/gallery/56e6d9bf-b92b-4f4e-b27b-2d8fefae8355-mxzffypx.jpg",
+    "caption": "Kalimati - Semeru",
+    "year": 2013
+  },
+  {
+    "src": "",
+    "caption": "",
+    "year": 2026
   }
 ];
 
