@@ -506,7 +506,7 @@ window.STUDENTS = [
 window.GALLERY = [
   {
     "src": "assets/img/gallery/75f13eff-e012-4e77-b494-73e31a4184a0-mxzfbrc2.jpg",
-    "caption": "Ramen Brunch",
+    "caption": "Ramen Brunch With",
     "year": 2026
   },
   {
@@ -515,14 +515,14 @@ window.GALLERY = [
     "year": 2026
   },
   {
-    "src": "assets/img/gallery/56e6d9bf-b92b-4f4e-b27b-2d8fefae8355-mxzffypx.jpg",
-    "caption": "Kalimati - Semeru",
-    "year": 2013
-  },
-  {
     "src": "assets/img/gallery/5cc2bbe1-3da5-4a84-9760-efe60dc898f4-mxzfibke.jpg",
     "caption": "First Trail Event",
     "year": 2026
+  },
+  {
+    "src": "assets/img/gallery/56e6d9bf-b92b-4f4e-b27b-2d8fefae8355-mxzffypx.jpg",
+    "caption": "Kalimati - Semeru",
+    "year": 2013
   }
 ];
 
