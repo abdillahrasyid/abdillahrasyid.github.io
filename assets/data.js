@@ -539,7 +539,7 @@ window.GALLERY = [
   {
     "src": "assets/img/gallery/whatsapp-image-2026-12-23-at-15-23-05-mxzv8vph.jpg",
     "caption": "Savana Buthak",
-    "year": 2013
+    "year": 2015
   }
 ];
 
