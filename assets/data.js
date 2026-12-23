@@ -530,6 +530,11 @@ window.GALLERY = [
     "src": "assets/img/gallery/56e6d9bf-b92b-4f4e-b27b-2d8fefae8355-mxzffypx.jpg",
     "caption": "Kalimati - Semeru",
     "year": 2013
+  },
+  {
+    "src": "assets/img/gallery/whatsapp-image-2026-12-23-at-15-17-01-mxzv1e00.jpg",
+    "caption": "Welirang Summit",
+    "year": 2015
   }
 ];
 
