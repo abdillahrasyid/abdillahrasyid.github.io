@@ -642,7 +642,19 @@ window.COVER = {
   "pages": {
     "publications": {
       "mode": "spiral",
-      "text": "user experience interface interaction"
+      "text": "publication user experience interface interaction"
+    },
+    "research": {
+      "mode": "spiral",
+      "text": "research image generation generative AI usability build interaction"
+    },
+    "lecturers": {
+      "mode": "spiral",
+      "text": "teaching user experience human computer interaction statistics"
+    },
+    "freelance": {
+      "mode": "spiral",
+      "text": "industrial project research funding social project startup"
     }
   }
 };
