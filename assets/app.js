@@ -56,7 +56,10 @@
     } else if (page === "freelance") {
       html += sec("(Projects)", byYear(window.FREELANCE, function (f) {
         var t = f.url ? "<a class='t' href='" + esc(f.url) + "' target='_blank' rel='noopener'>" + esc(f.title) + "</a>" : "<span class='t' style='cursor:default'>" + esc(f.title) + "</span>";
-        return "<li><span class='a'>" + esc(f.kind || "") + (f.client ? " — " + esc(f.client) : "") + "</span>" + t + "</li>";
+        var meta = "<span class='a'>" + esc(f.kind || "") + (f.client ? " — " + esc(f.client) : "") + "</span>" + t;
+        if (!f.thumb) return "<li>" + meta + "</li>";
+        var img = "<img class='pt' src='" + esc(f.thumb) + "' alt='" + esc(f.title) + "' loading='lazy' draggable='false'>";
+        return "<li class='prj'>" + (f.url ? "<a class='ptw' href='" + esc(f.url) + "' target='_blank' rel='noopener' tabindex='-1' aria-hidden='true'>" + img + "</a>" : "<span class='ptw'>" + img + "</span>") + "<div class='pb'>" + meta + "</div></li>";
       }));
     } else if (page === "ip") {
       html += sec("(Intellectual property)", byYear(window.IP, function (r) { return "<li><span class='a'>" + esc(r.kind) + "</span><span class='t' style='cursor:default'>" + esc(r.title) + "</span></li>"; }));

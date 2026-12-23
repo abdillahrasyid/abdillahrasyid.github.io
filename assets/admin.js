@@ -120,9 +120,10 @@
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year + " · " + i.type; }, fields: [
         f("type", "Jenis", { t: "sel", opts: [["journal", "Journal article"], ["conference", "Conference paper"], ["service", "Community service"]] }), f("year", "Tahun", { t: "num" }),
         f("title", "Judul", { t: "area", wide: 1 }), f("authors", "Penulis (satu per baris)", { t: "lines", wide: 1 }), f("venue", "Jurnal / konferensi, volume, halaman", { wide: 1 }), f("cites", "Jumlah sitasi (opsional)", { t: "num", opt: 1 })] },
-    { id: "freelance", label: "Project", type: "list", key: "FREELANCE", sort: "year", title: "Project", blank: { year: new Date().getFullYear(), title: "", client: "", kind: "Website", url: "" },
+    { id: "freelance", label: "Project", type: "list", key: "FREELANCE", sort: "year", title: "Project", hint: "Tiap project bisa diberi gambar thumbnail (rasio 4:3 paling pas). Tanpa gambar, project tampil sebagai teks saja.", blank: { year: new Date().getFullYear(), title: "", client: "", kind: "Website", url: "", thumb: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [
-        f("year", "Tahun", { t: "num" }), f("kind", "Jenis"), f("title", "Judul", { wide: 1 }), f("client", "Klien / mitra"), f("url", "Tautan (opsional)", { opt: 1 })] },
+        f("year", "Tahun", { t: "num" }), f("kind", "Jenis"), f("title", "Judul", { wide: 1 }), f("client", "Klien / mitra"), f("url", "Tautan (opsional)", { opt: 1 }),
+        f("thumb", "Gambar thumbnail (4:3, opsional)", { t: "img", dir: "assets/img/projects", max: 900, wide: 1, opt: 1 })] },
     { id: "ip", label: "IP Rights", type: "list", key: "IP", sort: "year", title: "Hak kekayaan intelektual", blank: { year: new Date().getFullYear(), title: "", kind: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [
         f("year", "Tahun", { t: "num" }), f("kind", "Jenis (mis. Hak Cipta Nasional)"), f("title", "Judul", { wide: 1 })] },

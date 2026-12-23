@@ -196,6 +196,12 @@ ol.pubs .a b { color: var(--fg); font-weight: 600; }
 ol.pubs .t { display: block; font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: -0.32px; margin: 2px 0; }
 ol.pubs .t:hover { text-decoration: underline; text-underline-offset: 2px; }
 ol.pubs .v { display: block; }
+/* Project rows with a thumbnail: image left, text right (stacks on small screens) */
+ol.pubs li.prj { display: flex; align-items: flex-start; gap: 18px; }
+ol.pubs .ptw { flex: none; width: 160px; display: block; }
+ol.pubs .pt { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--tile); }
+ol.pubs .pb { min-width: 0; }
+@media (max-width: 809.98px) { ol.pubs li.prj { flex-direction: column; gap: 10px; } ol.pubs .ptw { width: 100%; } }
 .cite { font: 400 10px/10px var(--mono); text-transform: uppercase; letter-spacing: -0.2px; color: var(--gray); }
 .empty { color: var(--gray); padding-top: 40px; }
 .note { max-width: 520px; color: var(--gray); margin-top: 20px; }
