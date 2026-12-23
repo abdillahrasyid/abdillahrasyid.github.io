@@ -637,3 +637,13 @@ window.THEME = {
   "layout": "alt"
 };
 
+/* Cover mode: image | spiral (animated ring text), with per-page overrides */
+window.COVER = {
+  "pages": {
+    "publications": {
+      "mode": "spiral",
+      "text": "user experience interface interaction"
+    }
+  }
+};
+
