@@ -357,6 +357,14 @@ window.FREELANCE = [
     "kind": "National Event",
     "url": "https://nest.kompetia.id/",
     "thumb": "assets/img/projects/mockup-macbook-neo-silver-mxzjewx8.jpg"
+  },
+  {
+    "year": 2026,
+    "title": "TimeLab Photobooth AI",
+    "client": "",
+    "kind": "Research",
+    "url": "https://timelabphotoai.id/",
+    "thumb": "assets/img/projects/timelab-my0ovmtd.jpg"
   }
 ];
 
