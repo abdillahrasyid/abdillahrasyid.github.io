@@ -347,14 +347,16 @@ window.FREELANCE = [
     "title": "MOTIS DJKA Pelayanan Mudik Motor Gratis ",
     "client": "Direktorat Jenderal Perkeretaapian via IMP",
     "kind": "Web App",
-    "url": "https://peronhub.kemenhub.go.id/motis"
+    "url": "https://peronhub.kemenhub.go.id/motis",
+    "thumb": "assets/img/projects/slide-4-3-1-2-mxzjh94k.jpg"
   },
   {
     "year": 2026,
     "title": "NEST (National Exploration & Science Tournament) kompetisi nasional bidang Math dan Science untuk siswa SD/SMP sederajat",
     "client": "Kompetia Institute",
     "kind": "National Event",
-    "url": "https://nest.kompetia.id/"
+    "url": "https://nest.kompetia.id/",
+    "thumb": "assets/img/projects/mockup-macbook-neo-silver-mxzjewx8.jpg"
   }
 ];
 
