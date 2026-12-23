@@ -34,6 +34,8 @@
   }
   var ph = document.querySelector(".photo img"); if (ph && S.photo) ph.src = S.photo;
 
+  setTimeout(function () { document.body.classList.add("settled"); }, 2500);
+
   // ---------- section pages ----------
   var page = document.body.dataset.page, box = $("#content");
   if (box && page && page !== "publications") {
@@ -117,7 +119,15 @@
   // ---------- side image on section pages: 35% panel, same liquid effect ----------
   var side = $("#side"), sFluid = null, setSideImage = function () {};
   var sideUrl = page === "students" ? null : (window.PAGE_IMG || {})[page];
-  if (side && sideUrl) {
+  // cover mode: "image" (photo, default) or "spiral" (animated ring text); global setting with a per-page override
+  var cover = window.COVER || {}, coverPg = (cover.pages || {})[page] || {};
+  var spiralOn = !!(side && page !== "students" && window.mountSpiral && (coverPg.mode || cover.mode) === "spiral");
+  if (side && (sideUrl || spiralOn)) {
+    if (spiralOn) {
+      side.innerHTML = "";
+      side.classList.add("spiral");
+      window.mountSpiral(side, { text: coverPg.text || cover.text, bg: cover.bg, fg: cover.fg });
+    } else {
     var dataSrc = function (u) { return (window.IMG_DATA && window.IMG_DATA[u]) || u; };
     side.innerHTML = "<div class='stage'><div class='slide on'><img src='" + esc(sideUrl) + "' alt='' draggable='false'></div></div>";
     var sStage = side.firstChild, sImg = sStage.querySelector("img"), pendingUrl = null;
@@ -139,6 +149,7 @@
         }, 4, 0.5, 1, 0.8);
         if (!sFluid) sCv.remove();
       } catch (err) { sFluid = null; }
+    }
     }
     var sCur = $("#cursor");
     if (sCur && matchMedia("(hover: hover) and (min-width: 810px)").matches) {

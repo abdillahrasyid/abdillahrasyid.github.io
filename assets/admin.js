@@ -46,7 +46,7 @@
     SITE: "Profile, links and Scholar metrics", RESEARCH: "Research projects", IP: "Intellectual property",
     PUBLICATIONS: "Publications. type: journal | conference | service. authors: * marks corresponding author",
     SELECTED: "Home page: right-hand thumbnails", NAV: "Menu items", FREELANCE: "Projects (page: Project)", COURSES: "Courses (page: Lecturers)",
-    STUDENTS: "Students. status: active | alumni", GALLERY: "Beyond Work gallery", PAGE_IMG: "Cover image of each section page",
+    STUDENTS: "Students. status: active | alumni", GALLERY: "Beyond Work gallery", PAGE_IMG: "Cover image of each section page", COVER: "Cover mode: image | spiral (animated ring text), with per-page overrides",
     UPDATES: "Updates. date: YYYY-MM-DD", TEXT: "Editable texts", THEME: "Page layout: default | alt"
   };
   function parseData(src) { var w = {}; new Function("window", src)(w); return w; }
@@ -91,7 +91,22 @@
       itemTitle: function (i) { return i.name || "(tanpa nama)"; }, itemSub: function (i) { return i.year; }, fields: [
         f("name", "Judul pendek"), f("year", "Tahun", { t: "num" }), f("venue", "Jurnal / acara"), f("url", "Tautan saat diklik"),
         f("image", "Foto", { t: "img", dir: "assets/img", max: 1600, wide: 1 }), f("a", "Warna cadangan 1"), f("b", "Warna cadangan 2")] },
-    { id: "pageimg", label: "Sampul Halaman", type: "obj", title: "Foto sampul tiap halaman", hint: "Foto di panel kanan halaman Research, Publication, dan seterusnya.", fields: PAGES.filter(function (p) { return p[0] !== "beyond" && p[0] !== "students"; }).map(function (p) { return f("PAGE_IMG." + p[0], p[1], { t: "img", dir: "assets/img", max: 1600, wide: 1 }); }) },
+    { id: "cover", label: "Cover Halaman", type: "obj", title: "Cover halaman", hint: "Panel di sisi kanan halaman Research, Publication, Project, IP Rights, Lecturers, dan Updates. Pilih satu mode untuk semua halaman, lalu timpa per halaman bila perlu. Mode Foto butuh gambar; mode Animasi memakai teks melingkar yang bisa Anda ubah.", fields: (function () {
+      var MODES = [["image", "Foto"], ["spiral", "Animasi teks melingkar"]], OV = [["", "Ikuti pengaturan umum"]].concat(MODES);
+      var eff = function (pg) { return getPath("COVER.pages." + pg + ".mode") || getPath("COVER.mode") || "image"; };
+      var CP = PAGES.filter(function (p) { return p[0] !== "students" && p[0] !== "beyond"; });
+      var anySpiral = function () { return CP.some(function (p) { return eff(p[0]) === "spiral"; }); };
+      var a = [{ h: "Umum" }, f("COVER.mode", "Mode untuk semua halaman", { t: "sel", opts: MODES, re: 1 }),
+        f("COVER.text", "Teks animasi umum (huruf kapital otomatis, titik di akhir jadi bulatan)", { wide: 1, show: anySpiral }),
+        f("COVER.bg", "Warna latar animasi (mis. #232323)", { show: anySpiral }), f("COVER.fg", "Warna huruf animasi (mis. #ffffff)", { show: anySpiral })];
+      CP.forEach(function (p) {
+        var pg = p[0];
+        a.push({ h: p[1] });
+        a.push(f("COVER.pages." + pg + ".mode", "Mode", { t: "sel", opts: OV, re: 1, wide: 1 }));
+        a.push(f("PAGE_IMG." + pg, "Foto cover", { t: "img", dir: "assets/img", max: 1600, wide: 1, show: function () { return eff(pg) === "image"; } }));
+        a.push(f("COVER.pages." + pg + ".text", "Teks khusus halaman ini (kosongkan untuk memakai teks umum)", { opt: 1, wide: 1, show: function () { return eff(pg) === "spiral"; } }));
+      });
+      return a; })() },
     { sep: "Konten" },
     { id: "updates", label: "Updates", type: "list", key: "UPDATES", sort: "date", title: "Updates", hint: "Kegiatan yang sedang atau baru dikerjakan. Daftar tampil dari yang terbaru.", blank: { date: new Date().toISOString().slice(0, 10), category: "Research", status: "Ongoing", photo: "", title: "", text: "", link: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.date; }, fields: [
@@ -135,7 +150,8 @@
   /* ---------------- field rendering ---------------- */
   function fieldHTML(fd, path) {
     if (fd.h) return "<h3 class='gh'>" + esc(fd.h) + "</h3>";
-    var v = getPath(path), w = fd.wide ? " wide" : "", ph = "data-path='" + esc(path) + "' data-ft='" + fd.t + "'" + (fd.opt ? " data-opt='1'" : "");
+    if (fd.show && !fd.show()) return "";
+    var v = getPath(path), w = fd.wide ? " wide" : "", ph = "data-path='" + esc(path) + "' data-ft='" + fd.t + "'" + (fd.opt ? " data-opt='1'" : "") + (fd.re ? " data-re='1'" : "");
     var lab = "<label>" + esc(fd.l) + "</label>", c;
     if (fd.t === "area") c = "<textarea " + ph + ">" + esc(v) + "</textarea>";
     else if (fd.t === "lines") c = "<textarea " + ph + ">" + esc((v || []).join("\n")) + "</textarea>";
@@ -239,6 +255,7 @@
     if (!el.dataset.path) return;
     if (e.type === "input" && el.tagName === "SELECT") return;
     setFromEl(el);
+    if (el.dataset.re) { renderSection(); return; }
     var cs = byId(section);
     if (cs.where && el.tagName === "SELECT" && /\.status$/.test(el.dataset.path)) { renderSection(); return; }
     var card = el.closest(".card");

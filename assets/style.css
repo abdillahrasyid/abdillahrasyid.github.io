@@ -366,3 +366,15 @@ html { overflow-y: scroll; }
 [data-page="students"] #colAlumni .person { animation-delay: calc(.6s + var(--n, 0) * 90ms); }
 .pgr { animation: rise 1.2s cubic-bezier(.16,1,.3,1) both; animation-delay: .9s; }
 @media (prefers-reduced-motion: reduce) { [data-page="students"] .group > h2, [data-page="students"] .person, .pgr { animation: none; } }
+
+/* Inner pages: note, tools and sections rise in after the title (Students keeps its own per-card timing) */
+.plain .heading .note, .plain .pubtools, .plain .gallery, .plain .empty { animation: rise 1.2s cubic-bezier(.16,1,.3,1) both; animation-delay: .3s; }
+.plain .pubtools { animation-delay: .4s; }
+body:not([data-page="students"]) .group { animation: rise 1.2s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(.45s + var(--g, 0) * 120ms); }
+.group:nth-of-type(2) { --g: 1; } .group:nth-of-type(3) { --g: 2; } .group:nth-of-type(4) { --g: 3; } .group:nth-of-type(n+5) { --g: 4; }
+/* publications re-render while typing: only animate the first load */
+body.settled #pubs .group { animation: none; }
+@media (prefers-reduced-motion: reduce) { .plain .heading .note, .plain .pubtools, .plain .gallery, .plain .empty, .group { animation: none !important; } }
+
+/* spiral cover: canvas fills the side panel; animation wipe-in comes from .side */
+.side.spiral { background: #232323; touch-action: pan-y; }
