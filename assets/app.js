@@ -132,7 +132,8 @@
       window.mountSpiral(side, { text: coverPg.text || cover.text, bg: cover.bg, fg: cover.fg });
     } else {
     var dataSrc = function (u) { return (window.IMG_DATA && window.IMG_DATA[u]) || u; };
-    side.innerHTML = "<div class='stage'><div class='slide on'><img src='" + esc(sideUrl) + "' alt='' draggable='false'></div></div>";
+    side.innerHTML = "<div class='stage'><div class='slide on'><img src='" + esc(sideUrl) + "' alt='' draggable='false'></div></div>" +
+      (coverPg.caption ? "<div class='pshade'></div><p class='pcap mono10'>" + esc(coverPg.caption) + "</p>" : "");
     var sStage = side.firstChild, sImg = sStage.querySelector("img"), pendingUrl = null;
     // The static image behind the canvas only changes when the canvas swaps too, so both always show the same picture.
     var commit = function () { if (pendingUrl) { sImg.src = pendingUrl; pendingUrl = null; } };

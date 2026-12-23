@@ -106,6 +106,7 @@
         a.push({ h: p[1] });
         a.push(f("COVER.pages." + pg + ".mode", "Mode", { t: "sel", opts: OV, re: 1, wide: 1 }));
         a.push(f("PAGE_IMG." + pg, "Foto cover", { t: "img", dir: "assets/img", max: 1600, wide: 1, show: function () { return eff(pg) === "image"; } }));
+        a.push(f("COVER.pages." + pg + ".caption", "Caption foto (teks kecil di bawah gambar, opsional)", { opt: 1, wide: 1, show: function () { return eff(pg) === "image"; } }));
         a.push(f("COVER.pages." + pg + ".text", "Teks khusus halaman ini (kosongkan untuk memakai teks umum)", { opt: 1, wide: 1, show: function () { return eff(pg) === "spiral"; } }));
       });
       return a; })() },
