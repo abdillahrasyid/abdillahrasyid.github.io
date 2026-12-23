@@ -98,7 +98,7 @@
       var anySpiral = function () { return CP.some(function (p) { return eff(p[0]) === "spiral"; }); };
       var a = [{ h: "Umum" }, f("COVER.mode", "Mode untuk semua halaman", { t: "sel", opts: MODES, re: 1 }),
         f("COVER.text", "Teks animasi umum (huruf kapital otomatis, titik di akhir jadi bulatan)", { wide: 1, show: anySpiral }),
-        f("COVER.bg", "Warna latar animasi (mis. #232323)", { show: anySpiral }), f("COVER.fg", "Warna huruf animasi (mis. #ffffff)", { show: anySpiral })];
+        f("COVER.bg", "Warna latar animasi (mis. #232323)", { show: anySpiral }), f("COVER.fg", "Warna huruf animasi (bawaan #8a8a8a)", { show: anySpiral })];
       CP.forEach(function (p) {
         var pg = p[0];
         a.push({ h: p[1] });

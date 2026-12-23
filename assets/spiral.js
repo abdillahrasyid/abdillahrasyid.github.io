@@ -79,7 +79,7 @@
     label.textContent = "Click & hold";
     host.appendChild(label);
 
-    var text = opts.text || "THE CONTENT ARCHITECTURE.", bg = opts.bg || "#232323", fg = opts.fg || "#ffffff";
+    var text = opts.text || "THE CONTENT ARCHITECTURE.", bg = opts.bg || "#232323", fg = opts.fg || "#8a8a8a";
     var rings = layout(text), atlas = null, CELL = 64, W = 0, H = 0, dpr = 1;
     var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     var last = performance.now(), time = reduce ? 20 : 0, raf = 0, visible = true, alive = true;
@@ -96,7 +96,7 @@
       var keys = Object.keys(set), cols = Math.max(1, Math.min(keys.length, 16)), rows = Math.ceil(keys.length / cols);
       var a = document.createElement("canvas"); a.width = cols * CELL; a.height = rows * CELL;
       var c = a.getContext("2d");
-      c.fillStyle = "#fff"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = fontStr();
+      c.fillStyle = fg; c.textAlign = "center"; c.textBaseline = "middle"; c.font = fontStr();
       var map = {};
       keys.forEach(function (k, i) {
         var x = (i % cols) * CELL + CELL / 2, y = Math.floor(i / cols) * CELL + CELL * 0.55;
