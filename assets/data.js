@@ -285,6 +285,13 @@ window.SELECTED = [
 ];
 
 /* Menu items */
+/* Home page: Social list (shown in this order; empty links are skipped) */
+window.SOCIAL = [
+  { "label": "LinkedIn", "url": "https://www.linkedin.com/in/abdillahrasyid/" },
+  { "label": "Google Scholar", "url": "https://scholar.google.com/citations?user=-s8BtB0AAAAJ&hl=en" },
+  { "label": "Staff page", "url": "https://bis-sby.telkomuniversity.ac.id/staf-pengajar/rosyid-abdillah/" }
+];
+
 window.NAV = [
   {
     "label": "Home",

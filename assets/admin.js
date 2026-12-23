@@ -45,7 +45,7 @@
   var COMMENTS = {
     SITE: "Profile, links and Scholar metrics", RESEARCH: "Research projects", IP: "Intellectual property",
     PUBLICATIONS: "Publications. type: journal | conference | service. authors: * marks corresponding author",
-    SELECTED: "Home page: right-hand thumbnails", NAV: "Menu items", FREELANCE: "Projects (page: Project)", COURSES: "Courses (page: Lecturers)",
+    SELECTED: "Home page: right-hand thumbnails", SOCIAL: "Home page: Social list", NAV: "Menu items", FREELANCE: "Projects (page: Project)", COURSES: "Courses (page: Lecturers)",
     STUDENTS: "Students. status: active | alumni", GALLERY: "Beyond Work gallery", PAGE_IMG: "Cover image of each section page", COVER: "Cover mode: image | spiral (animated ring text), with per-page overrides",
     UPDATES: "Updates. date: YYYY-MM-DD", TEXT: "Editable texts", THEME: "Page layout: default | alt"
   };
@@ -72,12 +72,14 @@
       f("SITE.name", "Nama"), f("SITE.degrees", "Gelar"), f("SITE.role", "Jabatan"), f("SITE.affiliation", "Afiliasi"), f("SITE.location", "Lokasi"), f("SITE.email", "Email"),
       f("SITE.photo", "Foto profil (persegi)", { t: "img", dir: "assets/img", max: 900, crop: "square", wide: 1 }),
       f("SITE.interests", "Minat riset (satu per baris)", { t: "lines", wide: 1 }),
-      { h: "Tautan" },
+      { h: "Tautan (dipakai untuk tautan otomatis di paragraf Home; daftar Social diatur di menu Social)" },
       f("SITE.links.scholar", "Google Scholar"), f("SITE.links.linkedin", "LinkedIn"), f("SITE.links.staff", "Halaman staf"), f("SITE.links.orcid", "ORCID"), f("SITE.links.scopus", "Scopus"), f("SITE.links.sinta", "SINTA"),
       { h: "Metrik Scholar" },
       f("SITE.metrics.citations", "Sitasi", { t: "num" }), f("SITE.metrics.hindex", "h-index", { t: "num" }), f("SITE.metrics.i10", "i10-index", { t: "num" }),
       f("SITE.citationsByYear", "Sitasi per tahun (format: 2025: 6, satu per baris)", { t: "kv", wide: 1 })
     ] },
+    { id: "social", label: "Social", type: "list", key: "SOCIAL", title: "Daftar Social di Home", hint: "Tautan yang tampil di bagian Social pojok bawah halaman Home. Urutan di sini adalah urutan di situs (maksimal 8). Tautan yang kosong tidak ditampilkan.", blank: { label: "", url: "" },
+      itemTitle: function (i) { return i.label || "(tanpa nama)"; }, itemSub: function (i) { return i.url; }, fields: [f("label", "Nama tampilan (mis. LinkedIn)"), f("url", "Tautan lengkap (https://…)", { wide: 1 })] },
     { id: "home", label: "Teks Home", type: "obj", title: "Teks halaman Home", hint: "Judul besar, perkenalan, dan paragraf About. Kata “publications”, “Google Scholar”, dan “LinkedIn” di paragraf terakhir otomatis menjadi tautan.", fields: [
       f("TEXT.home.heading", "Judul besar", { t: "area", wide: 1 }), f("TEXT.home.intro", "Perkenalan singkat", { t: "area", wide: 1 }),
       f("TEXT.home.lead", "About: paragraf tebal (nama)", { t: "area", wide: 1 }), f("TEXT.home.body", "About: paragraf isi", { t: "area", wide: 1 }), f("TEXT.home.tail", "About: paragraf penutup", { t: "area", wide: 1 })

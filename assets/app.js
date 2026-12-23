@@ -202,8 +202,10 @@
     var P = window.PUBLICATIONS;
 
 
-    var L = S.links, soc = [["LinkedIn", L.linkedin], ["Google Scholar", L.scholar], ["Staff page", L.staff], ["ORCID", L.orcid], ["Scopus", L.scopus], ["SINTA", L.sinta]]
-      .filter(function (s) { return s[1]; }).slice(0, 4);
+    var L = S.links || {}, soc = Array.isArray(window.SOCIAL)
+      ? window.SOCIAL.map(function (x) { return [x.label, x.url]; })
+      : [["LinkedIn", L.linkedin], ["Google Scholar", L.scholar], ["Staff page", L.staff], ["ORCID", L.orcid], ["Scopus", L.scopus], ["SINTA", L.sinta]];
+    soc = soc.filter(function (s) { return s[0] && s[1]; }).slice(0, 8);
     $("#social").innerHTML = soc.map(function (s) {
       return "<li><a href='" + s[1] + "' target='_blank' rel='noopener'><span class='roll'><span data-t='" + esc(s[0]) + "'>" + esc(s[0]) + "</span></span></a></li>";
     }).join("");

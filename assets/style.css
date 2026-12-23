@@ -73,6 +73,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .social ul:has(li:nth-child(4):hover)::before { transform: translateY(42px); }
 .social ul:has(li:nth-child(5):hover)::before { transform: translateY(56px); }
 .social ul:has(li:nth-child(6):hover)::before { transform: translateY(70px); }
+.social ul:has(li:nth-child(7):hover)::before { transform: translateY(84px); }
+.social ul:has(li:nth-child(8):hover)::before { transform: translateY(98px); }
 .social a { display: block; font: 400 10px/10px var(--mono); letter-spacing: -0.2px; text-transform: uppercase; }
 /* text roll: a clipped line with an identical copy below it; hover slides the copy up */
 .roll { display: block; overflow: hidden; height: var(--h, 10px); line-height: var(--h, 10px); }
