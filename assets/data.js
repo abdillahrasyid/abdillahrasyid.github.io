@@ -520,8 +520,8 @@ window.GALLERY = [
     "year": 2013
   },
   {
-    "src": "",
-    "caption": "",
+    "src": "assets/img/gallery/5cc2bbe1-3da5-4a84-9760-efe60dc898f4-mxzfibke.jpg",
+    "caption": "First Trail Event",
     "year": 2026
   }
 ];
