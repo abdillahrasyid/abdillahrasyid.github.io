@@ -124,7 +124,7 @@
     { id: "ip", label: "IP Rights", type: "list", key: "IP", sort: "year", title: "Hak kekayaan intelektual", blank: { year: new Date().getFullYear(), title: "", kind: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [
         f("year", "Tahun", { t: "num" }), f("kind", "Jenis (mis. Hak Cipta Nasional)"), f("title", "Judul", { wide: 1 })] },
-    { id: "courses", label: "Lecturers", type: "list", key: "COURSES", sort: "new", title: "Mata kuliah", blank: { code: "", title: "", level: "", term: "" },
+    { id: "courses", label: "Lecturers", type: "list", key: "COURSES", title: "Mata kuliah", hint: "Urutan di sini adalah urutan di halaman Lecturers. Gunakan ↑ Naik / ↓ Turun pada tiap mata kuliah untuk mengubah urutan; mata kuliah baru masuk di paling bawah.", blank: { code: "", title: "", level: "", term: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.code; }, fields: [
         f("code", "Kode"), f("level", "Jenjang"), f("term", "Semester / tahun"), f("title", "Nama mata kuliah", { wide: 1 })] },
     { id: "students", label: "Students", type: "list", key: "STUDENTS", where: { status: "active" }, tabs: [["students", "Mahasiswa"], ["alumni", "Alumni"]], title: "Students", hint: "Untuk memindahkan ke Alumni, ubah Status menjadi Alumni.", blank: { status: "active", name: "", photo: "", batch: new Date().getFullYear(), topic: "", email: "" },
