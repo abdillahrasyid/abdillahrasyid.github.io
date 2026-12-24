@@ -685,6 +685,9 @@ window.COVER = {
     "freelance": {
       "mode": "spiral",
       "text": "industrial project research funding social project startup"
+    },
+    "updates": {
+      "caption": "Subuh di Ranu Kumbolo 2014"
     }
   }
 };
