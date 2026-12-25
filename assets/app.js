@@ -23,7 +23,9 @@
     var u = String(b.url || "").trim(); if (!u) return "";
     var cap = b.caption ? "<figcaption>" + esc(b.caption) + "</figcaption>" : "";
     if (/\.(mp4|webm)(\?.*)?$/i.test(u))
-      return "<figure class='pvid'><video controls preload='none' playsinline" + (b.poster ? " poster='" + esc(b.poster) + "'" : "") + " src='" + esc(u) + "'></video>" + cap + "</figure>";
+      return b.mode === "loop"
+        ? "<figure class='pvid'><video autoplay muted loop playsinline preload='metadata' disablepictureinpicture src='" + esc(u) + "'></video>" + cap + "</figure>"
+        : "<figure class='pvid'><video controls preload='none' playsinline" + (b.poster ? " poster='" + esc(b.poster) + "'" : "") + " src='" + esc(u) + "'></video>" + cap + "</figure>";
     var yt = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/), vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)/), embed, thumb = b.poster || "";
     if (yt) { embed = "https://www.youtube-nocookie.com/embed/" + yt[1] + "?autoplay=1&rel=0"; if (!thumb) thumb = "https://i.ytimg.com/vi/" + yt[1] + "/hqdefault.jpg"; }
     else if (vm) embed = "https://player.vimeo.com/video/" + vm[1] + "?autoplay=1";
@@ -169,6 +171,8 @@
       };
     }
     box.innerHTML = html;
+    box.querySelectorAll(".rt-video").forEach(function (el) { var h = videoHTML({ url: el.getAttribute("data-url") }); if (h) el.outerHTML = h; else el.remove(); });
+    box.querySelectorAll(".pt img").forEach(function (im) { im.loading = "lazy"; im.decoding = "async"; });
     if (page === "students") pageStudents();
     if (page === "updates") initUpdates();
   }

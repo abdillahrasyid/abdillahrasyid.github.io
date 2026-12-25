@@ -443,3 +443,7 @@ body.settled #pubs .group { animation: none; }
   .pnav .next { text-align: right; justify-items: end; margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .phero, .pgrid { animation: none; } .vid img { transition: none; } }
+
+/* images, GIFs and videos placed inside a text block */
+.pt figure { margin: 28px 0; }
+.pt img { display: block; width: 100%; height: auto; background: var(--tile); }

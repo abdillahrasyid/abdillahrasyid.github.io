@@ -101,3 +101,9 @@ html { overflow-y: scroll; }
 .rte-ed ul, .rte-ed ol { margin: 0 0 1em; padding-left: 1.3em; } .rte-ed blockquote { margin: 1em 0; padding-left: 16px; border-left: 2px solid #000; font-size: 19px; line-height: 28px; }
 .rte-ed a { text-decoration: underline; } .rte-ed hr { border: 0; border-top: 1px solid #bbb; margin: 1.4em 0; }
 .rte-ed .ta-center, .rte-ed [style*="center"] { text-align: center; } .rte-ed .ta-right, .rte-ed [style*="right"] { text-align: right; }
+
+.rte-ed figure { margin: 14px 0; border: 1px dashed #bbb; padding: 8px; user-select: none; }
+.rte-ed figure img { display: block; max-width: 100%; max-height: 360px; margin: 0 auto; }
+.rte-ed figcaption { margin-top: 6px; font: 400 11px/14px var(--mono); color: #444; outline: none; min-height: 14px; user-select: text; }
+.rte-ed figcaption:empty::before { content: "Caption (opsional)"; color: #aaa; }
+.rte-ed .rt-video { margin: 14px 0; padding: 22px; background: #111; color: #fff; font: 400 12px/16px var(--mono); text-align: center; word-break: break-all; user-select: none; }

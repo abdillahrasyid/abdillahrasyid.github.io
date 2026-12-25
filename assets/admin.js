@@ -179,6 +179,7 @@
     var RTE_BTNS = [["p", "P", "Paragraf biasa"], ["h2", "H2", "Judul besar"], ["h3", "H3", "Judul kecil"], "|",
       ["bold", "<b>B</b>", "Tebal (Cmd/Ctrl+B)"], ["italic", "<i>I</i>", "Miring (Cmd/Ctrl+I)"], ["underline", "<u>U</u>", "Garis bawah (Cmd/Ctrl+U)"], ["strike", "<s>S</s>", "Coret"], "|",
       ["ul", "• Daftar", "Daftar berpoin"], ["ol", "1. Daftar", "Daftar bernomor"], ["quote", "❝ Kutipan", "Kutipan"], ["hr", "―", "Garis pemisah"], "|",
+      ["image", "🖼 Gambar / GIF", "Sisipkan gambar atau GIF di posisi kursor"], ["video", "▶ Video", "Sisipkan video (YouTube, Vimeo, atau file .mp4) di posisi kursor"], "|",
       ["left", "⇤", "Rata kiri"], ["center", "↔", "Rata tengah"], ["right", "⇥", "Rata kanan"], "|",
       ["link", "Tautan", "Beri tautan pada teks yang dipilih"], ["unlink", "Lepas", "Hapus tautan"], ["clear", "Bersihkan", "Hapus semua format pada teks yang dipilih"]];
     var rteBar = RTE_BTNS.map(function (b) { return b === "|" ? "<span class='sp'></span>" : "<button type='button' class='rtb' data-cmd='" + b[0] + "' title='" + esc(b[2]) + "'>" + b[1] + "</button>"; }).join("");
@@ -194,13 +195,14 @@
       if (b.type === "heading") body = fieldHTML(f("text", "Judul bagian", { wide: 1 }), p + ".text");
       else if (b.type === "text") {
         var raw = b.html != null ? b.html : (b.text ? RT.fromPlain(b.text) : "");
-        body = "<div class='fld wide'><label>Teks (pilih teks lalu pakai tombol di atas editor)</label><div class='rte' data-rte='" + esc(p) + "'><div class='rtbar'>" + rteBar + "</div><div class='rte-ed' contenteditable='true' spellcheck='true'>" + RT.clean(raw) + "</div></div></div>";
+        body = "<div class='fld wide'><label>Teks. Gambar, GIF, dan video bisa disisipkan di sela teks lewat tombol di atas editor (hapus dengan Backspace).</label><div class='rte' data-rte='" + esc(p) + "'><div class='rtbar'>" + rteBar + "</div><div class='rte-ed' contenteditable='true' spellcheck='true'>" + RT.clean(raw) + "</div></div></div>";
       }
-      else if (b.type === "image") body = fieldHTML(f("src", "Gambar (dikecilkan otomatis, maks 1600 px)", { t: "img", dir: "assets/img/projects", max: 1600, wide: 1 }), p + ".src") + fieldHTML(f("caption", "Caption (opsional)", { opt: 1, wide: 1 }), p + ".caption") + fieldHTML(f("size", "Ukuran", { t: "sel", opts: SIZES, opt: 1 }), p + ".size");
+      else if (b.type === "image") body = fieldHTML(f("src", "Gambar (foto dikecilkan otomatis; GIF animasi dipertahankan, maks 8 MB)", { t: "img", dir: "assets/img/projects", max: 1600, wide: 1 }), p + ".src") + fieldHTML(f("caption", "Caption (opsional)", { opt: 1, wide: 1 }), p + ".caption") + fieldHTML(f("size", "Ukuran", { t: "sel", opts: SIZES, opt: 1 }), p + ".size");
       else if (b.type === "video") body = fieldHTML(f("url", "Tautan video: YouTube / Vimeo, atau file .mp4", { wide: 1 }), p + ".url") +
         "<div class='fld wide'><label>Atau unggah file video (.mp4, maks 15 MB)</label><div><label class='btn small' style='cursor:pointer'>Pilih video<input type='file' accept='video/mp4,video/webm' data-upv='" + esc(p + ".url") + "' style='display:none'></label> <span class='note' data-note></span></div></div>" +
         fieldHTML(f("poster", "Gambar sampul video (opsional; YouTube otomatis memakai sampul bawaannya)", { t: "img", dir: "assets/img/projects", max: 1600, wide: 1, opt: 1 }), p + ".poster") +
         fieldHTML(f("caption", "Caption (opsional)", { opt: 1, wide: 1 }), p + ".caption") + fieldHTML(f("size", "Ukuran", { t: "sel", opts: SIZES, opt: 1 }), p + ".size") +
+        fieldHTML(f("mode", "Cara putar", { t: "sel", opts: [["", "Dengan tombol play"], ["loop", "Seperti GIF: otomatis, tanpa suara, berulang (file .mp4 saja)"]], opt: 1 }), p + ".mode") +
         "<p class='note fld wide'>Saran agar situs tetap ringan: unggah video ke YouTube (pilih Unlisted) lalu tempel tautannya di sini. Video baru dimuat saat pengunjung menekan tombol play. Pakai file .mp4 hanya untuk klip pendek.</p>";
       return "<div class='blk' data-bj='" + j + "'><div class='bh'><span class='mono'>" + (j + 1) + ". " + esc(BLOCK_NAMES[b.type] || b.type) + "</span><span class='bact'>" +
         "<button class='btn small' data-bact='up'" + (j === 0 ? " disabled" : "") + ">↑</button><button class='btn small' data-bact='down'" + (j === n - 1 ? " disabled" : "") + ">↓</button><button class='btn small danger' data-bact='del'>Hapus</button></span></div><div class='grid2'>" + body + "</div></div>";
@@ -219,8 +221,48 @@
     else return;
     var y = window.scrollY; markDirty(); renderSection(); window.scrollTo(0, y);
   }
+  var rteTarget = null;
+  function rteFileInput() {
+    var i = document.getElementById("rteFile");
+    if (!i) { i = document.createElement("input"); i.type = "file"; i.id = "rteFile"; i.accept = "image/*"; i.style.display = "none"; i.addEventListener("change", onRteFile); document.body.appendChild(i); }
+    return i;
+  }
+  function rememberRange(ed) {
+    var sel = window.getSelection(), r = sel.rangeCount ? sel.getRangeAt(0) : null;
+    if (!r || !ed.contains(r.commonAncestorContainer)) { r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); }
+    return r.cloneRange();
+  }
+  function insertAtRange(ed, range, html) {
+    ed.focus(); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    document.execCommand("insertHTML", false, html);
+    decorateRTE(ed.closest(".rte")); syncRTE(ed);
+  }
+  function onRteFile(e) {
+    var input = e.target, file = input.files[0], t = rteTarget; input.value = "";
+    if (!file || !t) return;
+    prepImage(file, 1600).then(function (r) {
+      var np = stageImage(file, "assets/img/projects", r);
+      insertAtRange(t.ed, t.range, "<figure contenteditable='false'><img src='" + pending[np].preview + "' data-src='" + esc(np) + "' alt=''><figcaption contenteditable='true'></figcaption></figure><p><br></p>");
+      toast(sizeNote(r));
+    }).catch(function (err) { toast("Gagal: " + err.message, true); });
+  }
+  // make figures / video placeholders atomic in the editor, show not-yet-uploaded images from memory
+  function decorateRTE(root) {
+    (root.classList && root.classList.contains("rte-ed") ? [root] : Array.prototype.slice.call(root.querySelectorAll(".rte-ed"))).forEach(function (ed) {
+      Array.prototype.forEach.call(ed.querySelectorAll("figure"), function (f) {
+        f.setAttribute("contenteditable", "false");
+        var im = f.querySelector("img");
+        if (im) { var src = im.getAttribute("src"); if (pending[src]) { im.setAttribute("data-src", src); im.setAttribute("src", pending[src].preview); } }
+        var fc = f.querySelector("figcaption"); if (!fc) { fc = document.createElement("figcaption"); f.appendChild(fc); }
+        fc.setAttribute("contenteditable", "true");
+      });
+      Array.prototype.forEach.call(ed.querySelectorAll(".rt-video"), function (d) { d.setAttribute("contenteditable", "false"); d.textContent = "▶ Video: " + d.getAttribute("data-url"); });
+    });
+  }
   function syncRTE(ed) {
-    var box = ed.closest(".rte"), p = box.dataset.rte, html = RT.clean(ed.innerHTML);
+    var c = ed.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll("img[data-src]"), function (i) { i.setAttribute("src", i.getAttribute("data-src")); });
+    var box = ed.closest(".rte"), p = box.dataset.rte, html = RT.clean(c.innerHTML);
     setPath(p + ".html", html || ""); setPath(p + ".text", undefined);
     markDirty();
   }
@@ -244,6 +286,14 @@
     else if (c === "right") ex("justifyRight");
     else if (c === "unlink") ex("unlink");
     else if (c === "clear") { ex("removeFormat"); ex("unlink"); ex("formatBlock", "P"); }
+    else if (c === "image") { rteTarget = { ed: ed, range: rememberRange(ed) }; rteFileInput().click(); return; }
+    else if (c === "video") {
+      var range = rememberRange(ed), vurl = prompt("Tempel tautan video (YouTube / Vimeo / file .mp4)", "https://");
+      if (!vurl || vurl === "https://") return;
+      vurl = vurl.trim(); if (!/^(https:\/\/|assets\/)/i.test(vurl)) { toast("Tautan video harus diawali https://", true); return; }
+      insertAtRange(ed, range, "<div class='rt-video' data-url='" + esc(vurl) + "' contenteditable='false'>▶ Video: " + esc(vurl) + "</div><p><br></p>");
+      return;
+    }
     else if (c === "link") {
       var url = prompt("Alamat tautan (https://…)", "https://");
       if (!url || url === "https://") return;
@@ -357,6 +407,7 @@
       }).join("") + pager + "<p><button class='btn' data-act='add'>+ Tambah</button> <span class='muted mono'>" + ord.length + " item</span></p>";
     }
     v.innerHTML = h;
+    decorateRTE(v);
   }
   function onEdit(e) {
     var el = e.target;
@@ -407,26 +458,41 @@
 
   /* ---------------- image upload ---------------- */
   var slug = function (s) { return (s || "foto").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "foto"; };
-  function doUpload(input) {
-    var file = input.files[0], dir = input.dataset.dir, max = +input.dataset.max, crop = input.dataset.crop, path = input.dataset.up;
-    var note = input.closest(".col").querySelector("[data-note]"); note.textContent = "Memproses…";
-    var work = file.type === "image/svg+xml" ? Promise.resolve({ blob: file, ext: "svg" }) : createImageBitmap(file).then(function (bmp) {
+  // GIF / WebP / SVG are kept exactly as they are (re-encoding would kill the animation); other photos are resized to JPEG
+  var PASS = /^image\/(gif|webp|svg\+xml)$/;
+  function prepImage(file, max, crop) {
+    if (PASS.test(file.type)) {
+      if (file.size > 8 * 1048576) return Promise.reject(new Error("Berkasnya " + (file.size / 1048576).toFixed(1) + " MB, maksimal 8 MB. Untuk GIF besar: ubah ke MP4 lalu pakai blok Video (mode “Seperti GIF”)."));
+      return file.arrayBuffer().then(function (buf) { return { buf: buf, blob: file, ext: file.type === "image/svg+xml" ? "svg" : file.type.slice(6) }; });
+    }
+    return createImageBitmap(file).then(function (bmp) {
       var sw = bmp.width, sh = bmp.height, sx = 0, sy = 0;
       if (crop === "square") { var q = Math.min(sw, sh); sx = (sw - q) / 2; sy = (sh - q) / 3; sw = sh = q; }
       var sc = Math.min(1, max / Math.max(sw, sh)), w = Math.round(sw * sc), h = Math.round(sh * sc);
       var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
       var cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, w, h); cx.drawImage(bmp, sx, sy, sw, sh, 0, 0, w, h);
-      return new Promise(function (res) { cv.toBlob(function (bl) { res({ blob: bl, ext: "jpg" }); }, "image/jpeg", 0.86); });
-    });
-    work.then(function (r) {
-      return r.blob.arrayBuffer().then(function (buf) {
-        var np = dir + "/" + slug(file.name.replace(/\.[^.]+$/, "")) + "-" + Date.now().toString(36) + "." + r.ext;
-        pending[np] = { b64: b64encodeBytes(buf), preview: URL.createObjectURL(r.blob) };
-        setPath(path, np); markDirty();
-        var box = input.closest(".imgf"); box.querySelector("input[type=text]").value = np;
-        var pv = box.querySelector(".pv"); if (pv.tagName === "IMG") pv.src = pending[np].preview; else { var im = document.createElement("img"); im.className = "pv"; im.alt = ""; im.src = pending[np].preview; pv.replaceWith(im); }
-        note.textContent = "Siap diunggah (" + Math.round(buf.byteLength / 1024) + " KB). Tekan “Simpan & publikasikan”.";
-      });
+      return new Promise(function (res) { cv.toBlob(res, "image/jpeg", 0.86); });
+    }).then(function (bl) { return bl.arrayBuffer().then(function (buf) { return { buf: buf, blob: bl, ext: "jpg" }; }); });
+  }
+  function stageImage(file, dir, r) {
+    var np = dir + "/" + slug(file.name.replace(/\.[^.]+$/, "")) + "-" + Date.now().toString(36) + "." + r.ext;
+    pending[np] = { b64: b64encodeBytes(r.buf), preview: URL.createObjectURL(r.blob) };
+    return np;
+  }
+  var sizeNote = function (r) {
+    var kb = Math.round(r.buf.byteLength / 1024), t = "Siap diunggah (" + (kb > 1024 ? (kb / 1024).toFixed(1) + " MB" : kb + " KB") + "). Tekan “Simpan & publikasikan”.";
+    if (r.ext === "gif" && r.buf.byteLength > 2 * 1048576) t += " GIF ini cukup besar; halaman lebih ringan jika diubah ke MP4 dan dipakai di blok Video (mode “Seperti GIF”).";
+    return t;
+  };
+  function doUpload(input) {
+    var file = input.files[0], dir = input.dataset.dir, max = +input.dataset.max, crop = input.dataset.crop, path = input.dataset.up;
+    var note = input.closest(".col").querySelector("[data-note]"); note.textContent = "Memproses…";
+    prepImage(file, max, crop).then(function (r) {
+      var np = stageImage(file, dir, r);
+      setPath(path, np); markDirty();
+      var box = input.closest(".imgf"); box.querySelector("input[type=text]").value = np;
+      var pv = box.querySelector(".pv"); if (pv.tagName === "IMG") pv.src = pending[np].preview; else { var im = document.createElement("img"); im.className = "pv"; im.alt = ""; im.src = pending[np].preview; pv.replaceWith(im); }
+      note.textContent = sizeNote(r);
     }).catch(function (err) { note.textContent = "Gagal: " + err.message; });
   }
 
