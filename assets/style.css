@@ -494,3 +494,4 @@ html.lb-open { overflow: hidden; }
 @keyframes lbin { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 809.98px) { .lb { grid-template-columns: 40px 1fr 40px; } .lb button { padding: 8px; } }
 @media (prefers-reduced-motion: reduce) { .lb { animation: none; } .gal .gl img { transition: none; } }
+.psub{display:block;color:var(--gray);margin-top:4px}

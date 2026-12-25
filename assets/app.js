@@ -136,7 +136,7 @@
         var hasPage = f.blocks && f.blocks.length, pu = hasPage ? "project.html?p=" + encodeURIComponent(pslugs[window.FREELANCE.indexOf(f)]) : f.url;
         var ext = hasPage ? "" : " target='_blank' rel='noopener'";
         var t = pu ? "<a class='t' href='" + esc(pu) + "'" + ext + ">" + esc(f.title) + "</a>" : "<span class='t' style='cursor:default'>" + esc(f.title) + "</span>";
-        var meta = "<span class='a'>" + esc(f.kind || "") + (f.client ? " — " + esc(f.client) : "") + "</span>" + t;
+        var meta = "<span class='a'>" + esc(f.kind || "") + (f.client ? " — " + esc(f.client) : "") + "</span>" + t + (f.sub ? "<span class='a psub'>" + esc(f.sub) + "</span>" : "");
         if (!f.thumb) return "<li>" + meta + "</li>";
         var img = "<img class='pt' src='" + esc(f.thumb) + "' alt='" + esc(f.title) + "' loading='lazy' draggable='false'>";
         return "<li class='prj'>" + (pu ? "<a class='ptw' href='" + esc(pu) + "'" + ext + " tabindex='-1' aria-hidden='true'>" + img + "</a>" : "<span class='ptw'>" + img + "</span>") + "<div class='pb'>" + meta + "</div></li>";
@@ -151,7 +151,7 @@
         html += "<p class='empty'>This project page does not exist. <a href='freelance.html'>← All projects</a></p>";
       } else {
         $("#pTitle").textContent = pj.title;
-        $("#pMeta").textContent = "";
+        $("#pMeta").textContent = pj.sub || "";
         document.title = pj.title + " — Rosyid Abdillah";
         var clean = (window.RT && window.RT.clean) || function (h) { return h; };
         var textOf = function (b) { return b.html != null ? clean(b.html) : paras(b.text); };
