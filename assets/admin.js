@@ -121,7 +121,7 @@
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year + " · " + i.type; }, fields: [
         f("type", "Jenis", { t: "sel", opts: [["journal", "Journal article"], ["conference", "Conference paper"], ["service", "Community service"]] }), f("year", "Tahun", { t: "num" }),
         f("title", "Judul", { t: "area", wide: 1 }), f("authors", "Penulis (satu per baris)", { t: "lines", wide: 1 }), f("venue", "Jurnal / konferensi, volume, halaman", { wide: 1 }), f("cites", "Jumlah sitasi (opsional)", { t: "num", opt: 1 })] },
-    { id: "freelance", label: "Project", type: "list", key: "FREELANCE", sort: "year", title: "Project", hint: "Tiap project bisa diberi gambar thumbnail (rasio 4:3 paling pas) dan halaman detail. Halaman detail dibuat dari blok judul, teks, gambar, dan video; urutannya bisa digeser. Project yang punya halaman detail akan membukanya saat judul diklik.", blank: { year: new Date().getFullYear(), title: "", client: "", kind: "Website", url: "", thumb: "", blocks: [] },
+    { id: "freelance", label: "Project", type: "list", key: "FREELANCE", addTop: 1, title: "Project", hint: "Urutan di sini adalah urutan di halaman Project: gunakan ⤒ Paling atas, ↑ Naik, dan ↓ Turun pada tiap project. Project baru masuk di paling atas. Tiap project bisa diberi gambar thumbnail (rasio 4:3 paling pas) dan halaman detail. Halaman detail dibuat dari blok judul, teks, gambar, dan video; urutannya bisa digeser. Project yang punya halaman detail akan membukanya saat judul diklik.", blank: { year: new Date().getFullYear(), title: "", client: "", kind: "Website", url: "", thumb: "", blocks: [] },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [
         f("year", "Tahun", { t: "num" }), f("kind", "Jenis"), f("title", "Judul", { wide: 1 }), f("client", "Klien / mitra"), f("url", "Tautan (opsional)", { opt: 1 }),
         f("thumb", "Gambar thumbnail (4:3, opsional)", { t: "img", dir: "assets/img/projects", max: 900, wide: 1, opt: 1 }),
@@ -441,7 +441,7 @@
         var it = arr[i];
         return "<details class='card' data-i='" + i + "'" + (openCards[s.id + i] ? " open" : "") + "><summary><span class='t'>" + esc(s.itemTitle(it)) + "</span><span class='sub'>" + esc(s.itemSub ? s.itemSub(it) : "") + "</span></summary><div class='body'><div class='grid2'>" +
           s.fields.map(function (fd) { return fieldHTML(fd, s.key + "." + i + "." + fd.k); }).join("") +
-          "</div><div class='acts'>" + (s.sort ? "" : "<button class='btn small' data-act='up'>↑ Naik</button><button class='btn small' data-act='down'>↓ Turun</button>") + "<button class='btn small' data-act='dup'>Gandakan</button><button class='btn small danger' data-act='del'>Hapus</button></div></div></details>";
+          "</div><div class='acts'>" + (s.sort ? "" : "<button class='btn small' data-act='top'>⤒ Paling atas</button><button class='btn small' data-act='up'>↑ Naik</button><button class='btn small' data-act='down'>↓ Turun</button>") + "<button class='btn small' data-act='dup'>Gandakan</button><button class='btn small danger' data-act='del'>Hapus</button></div></div></details>";
       }).join("") + pager + "<p><button class='btn' data-act='add'>+ Tambah</button> <span class='muted mono'>" + ord.length + " item</span></p>";
     }
     v.innerHTML = h;
@@ -489,16 +489,22 @@
     var s = byId(section), arr = getPath(s.key), act = b.dataset.act, card = b.closest(".card"), i = card ? +card.dataset.i : -1;
     // remember open cards
     document.querySelectorAll(".card").forEach(function (c) { openCards[s.id + c.dataset.i] = c.open; });
-    if (act === "add") { arr.push(JSON.parse(JSON.stringify(s.blank))); openCards = {}; openCards[s.id + (arr.length - 1)] = true; }
+    var focus = -1;
+    if (act === "add") {
+      var nb = JSON.parse(JSON.stringify(s.blank));
+      if (s.addTop) { arr.unshift(nb); focus = 0; } else { arr.push(nb); focus = arr.length - 1; }
+      openCards = {}; openCards[s.id + focus] = true;
+    }
     else if (act === "del") { if (!confirmOnce(b)) return; arr.splice(i, 1); openCards = {}; }
-    else if (act === "dup") { arr.splice(i + 1, 0, JSON.parse(JSON.stringify(arr[i]))); openCards = {}; openCards[s.id + (i + 1)] = true; }
+    else if (act === "dup") { arr.splice(i + 1, 0, JSON.parse(JSON.stringify(arr[i]))); openCards = {}; openCards[s.id + (i + 1)] = true; focus = i + 1; }
+    else if (act === "top") { if (i === 0) return; arr.unshift(arr.splice(i, 1)[0]); openCards = {}; openCards[s.id + 0] = true; focus = 0; }
     else if (act === "up" || act === "down") {
       var o = order(s, arr), pos = o.indexOf(i), j = o[pos + (act === "up" ? -1 : 1)];
       if (j === undefined) return;
-      var t = arr[i]; arr[i] = arr[j]; arr[j] = t; openCards = {}; openCards[s.id + j] = true;
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t; openCards = {}; openCards[s.id + j] = true; focus = j;
     }
     else return;
-    if (s.sort && (act === "add" || act === "dup")) { var ni = act === "add" ? arr.length - 1 : i + 1; pageNo[s.id] = Math.floor(order(s, arr).indexOf(ni) / PER); }
+    if (focus > -1) pageNo[s.id] = Math.max(0, Math.floor(order(s, arr).indexOf(focus) / PER));   // follow the item to its new page
     markDirty(); renderSection();
   }
 

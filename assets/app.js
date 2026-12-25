@@ -93,7 +93,17 @@
         Object.keys(c).map(function (y) { return "<div><span>" + y + "</span><i style='width:" + Math.round(c[y] / mx * 100) + "%'></i><b>" + c[y] + "</b></div>"; }).join("") + "</div>");
     } else if (page === "freelance") {
       var pslugs = projectSlugs();
-      html += sec("(Projects)", byYear(window.FREELANCE, function (f) {
+      // manual order (set in the admin): consecutive projects of the same year share one year heading
+      var byRun = function (items, fn) {
+        var out = "", k = 0;
+        while (k < items.length) {
+          var y = items[k].year, run = [];
+          while (k < items.length && items[k].year === y) run.push(items[k++]);
+          out += "<div class='yr'><h3>" + y + "</h3>" + rows(run, fn) + "</div>";
+        }
+        return out || soon;
+      };
+      html += sec("(Projects)", byRun(window.FREELANCE, function (f) {
         var hasPage = f.blocks && f.blocks.length, pu = hasPage ? "project.html?p=" + encodeURIComponent(pslugs[window.FREELANCE.indexOf(f)]) : f.url;
         var ext = hasPage ? "" : " target='_blank' rel='noopener'";
         var t = pu ? "<a class='t' href='" + esc(pu) + "'" + ext + ">" + esc(f.title) + "</a>" : "<span class='t' style='cursor:default'>" + esc(f.title) + "</span>";
@@ -130,14 +140,14 @@
         var row = function (k, v) { return v ? "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>" : ""; };
         var meta = "<dl>" + row("Type", esc(pj.kind || "")) + row("Client", esc(pj.client || "")) + row("Year", esc(pj.year || "")) +
           (pj.url ? "<div><dt>Link</dt><dd><a href='" + esc(pj.url) + "' target='_blank' rel='noopener'>Visit project ↗</a></dd></div>" : "") + "</dl>";
-        // previous / next in the order shown on the Project page (newest year first)
-        var order = window.FREELANCE.map(function (f, i) { return i; }).sort(function (a, b) { return (window.FREELANCE[b].year - window.FREELANCE[a].year) || (a - b); });
+        // previous / next in the order shown on the Project page
+        var order = window.FREELANCE.map(function (f, i) { return i; });
         var pos = order.indexOf(pidx), nav = function (i, lab, cls) {
           if (i === undefined) return "<span></span>";
           return "<a class='" + cls + "' href='project.html?p=" + encodeURIComponent(ps2[i]) + "'><span class='mono10'>" + lab + "</span><b>" + esc(window.FREELANCE[i].title) + "</b></a>";
         };
         html += "<article class='pgrid'><aside class='pmeta'>" + meta + "</aside>" + blocks + "</article>" +
-          "<div class='pnav' role='navigation' aria-label='Projects'>" + nav(order[pos - 1], "← Newer", "prev") + nav(order[pos + 1], "Older →", "next") + "</div>" +
+          "<div class='pnav' role='navigation' aria-label='Projects'>" + nav(order[pos - 1], "← Previous", "prev") + nav(order[pos + 1], "Next →", "next") + "</div>" +
           "<p class='pall'><a href='freelance.html'>All projects</a></p>";
       }
     } else if (page === "ip") {
