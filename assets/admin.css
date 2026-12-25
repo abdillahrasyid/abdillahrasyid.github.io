@@ -115,3 +115,7 @@ html { overflow-y: scroll; }
 .rte-ed figure.rt-s { width: 35%; } .rte-ed figure.rt-m { width: 55%; } .rte-ed figure.rt-l { width: 78%; }
 .rte-ed figure.rt-center { margin-left: auto; margin-right: auto; } .rte-ed figure.rt-right { margin-left: auto; margin-right: 0; }
 .rte-ed figure.rt-s .figbar, .rte-ed figure.rt-m .figbar { flex-wrap: wrap; }
+
+.rte-ed .figbar button.del { border-color: #b00020; color: #b00020; } .rte-ed .figbar button.del:hover { background: #b00020; color: #fff; }
+.rte-ed .rt-video .vt { display: block; margin-bottom: 10px; }
+.rte-ed .rt-video .figbar { justify-content: center; color: #bbb; } .rte-ed .rt-video .figbar button { border-color: #fff; background: #111; color: #fff; } .rte-ed .rt-video .figbar button.del { border-color: #ff6b6b; color: #ff6b6b; }

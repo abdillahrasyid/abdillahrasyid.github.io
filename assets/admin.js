@@ -195,7 +195,7 @@
       if (b.type === "heading") body = fieldHTML(f("text", "Judul bagian", { wide: 1 }), p + ".text");
       else if (b.type === "text") {
         var raw = b.html != null ? b.html : (b.text ? RT.fromPlain(b.text) : "");
-        body = "<div class='fld wide'><label>Teks. Gambar, GIF, dan video bisa disisipkan di sela teks lewat tombol di atas editor (hapus dengan Backspace).</label><div class='rte' data-rte='" + esc(p) + "'><div class='rtbar'>" + rteBar + "</div><div class='rte-ed' contenteditable='true' spellcheck='true'>" + RT.clean(raw) + "</div></div></div>";
+        body = "<div class='fld wide'><label>Teks. Gambar, GIF, dan video bisa disisipkan di sela teks lewat tombol di atas editor (hapus atau pindahkan lewat tombol di atas gambar/video).</label><div class='rte' data-rte='" + esc(p) + "'><div class='rtbar'>" + rteBar + "</div><div class='rte-ed' contenteditable='true' spellcheck='true'>" + RT.clean(raw) + "</div></div></div>";
       }
       else if (b.type === "image") body = fieldHTML(f("src", "Gambar (foto dikecilkan otomatis; GIF animasi dipertahankan, maks 8 MB)", { t: "img", dir: "assets/img/projects", max: 1600, wide: 1 }), p + ".src") + fieldHTML(f("caption", "Caption (opsional)", { opt: 1, wide: 1 }), p + ".caption") + fieldHTML(f("size", "Ukuran", { t: "sel", opts: SIZES, opt: 1 }), p + ".size") + fieldHTML(f("align", "Perataan (untuk ukuran kecil/sedang/besar)", { t: "sel", opts: ALIGNS, opt: 1 }), p + ".align");
       else if (b.type === "video") body = fieldHTML(f("url", "Tautan video: YouTube / Vimeo, atau file .mp4", { wide: 1 }), p + ".url") +
@@ -255,20 +255,31 @@
         if (im) { var src = im.getAttribute("src"); if (pending[src]) { im.setAttribute("data-src", src); im.setAttribute("src", pending[src].preview); } }
         if (!f.querySelector(".figbar")) {
           var bar = document.createElement("div"); bar.className = "figbar"; bar.setAttribute("contenteditable", "false");
-          bar.innerHTML = "<span>Ukuran</span><button type='button' data-fsz='s'>Kecil</button><button type='button' data-fsz='m'>Sedang</button><button type='button' data-fsz='l'>Besar</button><button type='button' data-fsz='f'>100%</button><span class='sp'></span><span>Posisi</span><button type='button' data-fal='left'>Kiri</button><button type='button' data-fal='center'>Tengah</button><button type='button' data-fal='right'>Kanan</button>";
+          bar.innerHTML = "<span>Ukuran</span><button type='button' data-fsz='s'>Kecil</button><button type='button' data-fsz='m'>Sedang</button><button type='button' data-fsz='l'>Besar</button><button type='button' data-fsz='f'>100%</button><span class='sp'></span><span>Posisi</span><button type='button' data-fal='left'>Kiri</button><button type='button' data-fal='center'>Tengah</button><button type='button' data-fal='right'>Kanan</button><span class='sp'></span><button type='button' data-fmv='up' title='Pindah ke atas'>↑</button><button type='button' data-fmv='down' title='Pindah ke bawah'>↓</button><button type='button' data-fdel='1' class='del' title='Hapus'>Hapus</button>";
           f.insertBefore(bar, f.firstChild);
         }
         markFig(f);
         var fc = f.querySelector("figcaption"); if (!fc) { fc = document.createElement("figcaption"); f.appendChild(fc); }
         fc.setAttribute("contenteditable", "true");
       });
-      Array.prototype.forEach.call(ed.querySelectorAll(".rt-video"), function (d) { d.setAttribute("contenteditable", "false"); d.textContent = "▶ Video: " + d.getAttribute("data-url"); });
+      Array.prototype.forEach.call(ed.querySelectorAll(".rt-video"), function (d) {
+        d.setAttribute("contenteditable", "false");
+        d.innerHTML = "<span class='vt'></span><span class='figbar vbar'><span class='sp'></span><button type='button' data-fmv='up' title='Pindah ke atas'>↑</button><button type='button' data-fmv='down' title='Pindah ke bawah'>↓</button><button type='button' data-fdel='1' class='del' title='Hapus'>Hapus</button></span>";
+        d.querySelector(".vt").textContent = "▶ Video: " + d.getAttribute("data-url");
+      });
     });
   }
   function markFig(f) {
     var cl = f.classList, sz = cl.contains("rt-s") ? "s" : cl.contains("rt-m") ? "m" : cl.contains("rt-l") ? "l" : "f", al = cl.contains("rt-center") ? "center" : cl.contains("rt-right") ? "right" : "left";
     Array.prototype.forEach.call(f.querySelectorAll("button[data-fsz]"), function (b) { b.setAttribute("aria-pressed", b.dataset.fsz === sz); });
     Array.prototype.forEach.call(f.querySelectorAll("button[data-fal]"), function (b) { b.setAttribute("aria-pressed", b.dataset.fal === al); });
+  }
+  function mediaAction(b) {
+    var box = b.closest("figure, .rt-video"), ed = box && box.closest(".rte-ed"); if (!ed) return;
+    if (b.dataset.fdel) { box.remove(); if (!ed.firstChild) ed.innerHTML = "<p><br></p>"; }
+    else if (b.dataset.fmv === "up") { var pv = box.previousElementSibling; if (pv) ed.insertBefore(box, pv); }
+    else if (b.dataset.fmv === "down") { var nx = box.nextElementSibling; if (nx) nx.after(box); }
+    syncRTE(ed);
   }
   function figAction(b) {
     var f = b.closest("figure"), ed = f.closest(".rte-ed");
@@ -390,7 +401,7 @@
     var v = $("#view");
     v.addEventListener("input", onEdit); v.addEventListener("change", onEdit);
     v.addEventListener("click", onClick);
-    v.addEventListener("mousedown", function (e) { if (e.target.closest("button[data-cmd],button[data-fsz],button[data-fal]")) e.preventDefault(); });   // keep the text selection while using the toolbar
+    v.addEventListener("mousedown", function (e) { if (e.target.closest("button[data-cmd],button[data-fsz],button[data-fal],button[data-fdel],button[data-fmv]")) e.preventDefault(); });   // keep the text selection while using the toolbar
     v.addEventListener("paste", function (e) {
       var ed = e.target.closest && e.target.closest(".rte-ed"); if (!ed) return;
       e.preventDefault();
@@ -455,6 +466,8 @@
     if (pb && !pb.disabled) { pageNo[section] = +pb.dataset.pg; renderSection(); window.scrollTo(0, 0); return; }
     var rb = e.target.closest("button[data-cmd]");
     if (rb) { rteCmd(rb); return; }
+    var mb = e.target.closest("button[data-fdel],button[data-fmv]");
+    if (mb) { mediaAction(mb); return; }
     var fb = e.target.closest("button[data-fsz],button[data-fal]");
     if (fb) { figAction(fb); return; }
     var bb = e.target.closest("button[data-bact]");
