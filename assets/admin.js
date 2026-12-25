@@ -569,9 +569,12 @@
       if (crop === "square") { var q = Math.min(sw, sh); sx = (sw - q) / 2; sy = (sh - q) / 3; sw = sh = q; }
       var sc = Math.min(1, max / Math.max(sw, sh)), w = Math.round(sw * sc), h = Math.round(sh * sc);
       var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
-      var cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, w, h); cx.drawImage(bmp, sx, sy, sw, sh, 0, 0, w, h);
-      return new Promise(function (res) { cv.toBlob(res, "image/jpeg", 0.86); });
-    }).then(function (bl) { return bl.arrayBuffer().then(function (buf) { return { buf: buf, blob: bl, ext: "jpg" }; }); });
+      var cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(bmp, sx, sy, sw, sh, 0, 0, w, h);
+      // keep transparency (logos, cut-outs): any see-through pixel means PNG; photos stay small JPEG
+      var alpha = false;
+      try { var px = cx.getImageData(0, 0, w, h).data; for (var i = 3; i < px.length; i += 4) if (px[i] < 255) { alpha = true; break; } } catch (e) {}
+      return new Promise(function (res) { cv.toBlob(function (bl) { res({ bl: bl, ext: alpha ? "png" : "jpg" }); }, alpha ? "image/png" : "image/jpeg", 0.86); });
+    }).then(function (o) { return o.bl.arrayBuffer().then(function (buf) { return { buf: buf, blob: o.bl, ext: o.ext }; }); });
   }
   function stageImage(file, dir, r) {
     var np = dir + "/" + slug(file.name.replace(/\.[^.]+$/, "")) + "-" + Date.now().toString(36) + "." + r.ext;
