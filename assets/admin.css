@@ -119,3 +119,8 @@ html { overflow-y: scroll; }
 .rte-ed .figbar button.del { border-color: #b00020; color: #b00020; } .rte-ed .figbar button.del:hover { background: #b00020; color: #fff; }
 .rte-ed .rt-video .vt { display: block; margin-bottom: 10px; }
 .rte-ed .rt-video .figbar { justify-content: center; color: #bbb; } .rte-ed .rt-video .figbar button { border-color: #fff; background: #111; color: #fff; } .rte-ed .rt-video .figbar button.del { border-color: #ff6b6b; color: #ff6b6b; }
+
+.rte-ed figure, .rte-ed .rt-video { cursor: pointer; }
+.rte-ed figure figcaption { cursor: text; }
+.rte-ed figure:hover, .rte-ed .rt-video:hover { border-color: #888; }
+.rte-ed .sel { outline: 3px solid #1a73e8; outline-offset: 2px; }

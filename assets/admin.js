@@ -195,7 +195,7 @@
       if (b.type === "heading") body = fieldHTML(f("text", "Judul bagian", { wide: 1 }), p + ".text");
       else if (b.type === "text") {
         var raw = b.html != null ? b.html : (b.text ? RT.fromPlain(b.text) : "");
-        body = "<div class='fld wide'><label>Teks. Gambar, GIF, dan video bisa disisipkan di sela teks lewat tombol di atas editor (hapus atau pindahkan lewat tombol di atas gambar/video).</label><div class='rte' data-rte='" + esc(p) + "'><div class='rtbar'>" + rteBar + "</div><div class='rte-ed' contenteditable='true' spellcheck='true'>" + RT.clean(raw) + "</div></div></div>";
+        body = "<div class='fld wide'><label>Teks. Gambar, GIF, dan video bisa disisipkan di sela teks lewat tombol di atas editor (klik gambar/video untuk memilihnya, lalu tekan Backspace/Delete; atau pakai tombol di atasnya).</label><div class='rte' data-rte='" + esc(p) + "'><div class='rtbar'>" + rteBar + "</div><div class='rte-ed' contenteditable='true' spellcheck='true'>" + RT.clean(raw) + "</div></div></div>";
       }
       else if (b.type === "image") body = fieldHTML(f("src", "Gambar (foto dikecilkan otomatis; GIF animasi dipertahankan, maks 8 MB)", { t: "img", dir: "assets/img/projects", max: 1600, wide: 1 }), p + ".src") + fieldHTML(f("caption", "Caption (opsional)", { opt: 1, wide: 1 }), p + ".caption") + fieldHTML(f("size", "Ukuran", { t: "sel", opts: SIZES, opt: 1 }), p + ".size") + fieldHTML(f("align", "Perataan (untuk ukuran kecil/sedang/besar)", { t: "sel", opts: ALIGNS, opt: 1 }), p + ".align");
       else if (b.type === "video") body = fieldHTML(f("url", "Tautan video: YouTube / Vimeo, atau file .mp4", { wide: 1 }), p + ".url") +
@@ -401,6 +401,15 @@
     var v = $("#view");
     v.addEventListener("input", onEdit); v.addEventListener("change", onEdit);
     v.addEventListener("click", onClick);
+    v.addEventListener("keydown", function (e) {
+      var sel = v.querySelector(".rte-ed .sel"); if (!sel) return;
+      var ed = sel.closest(".rte-ed");
+      if (e.target.closest && e.target.closest("figcaption")) return;                 // typing a caption
+      if (e.key === "Backspace" || e.key === "Delete") {
+        e.preventDefault(); sel.remove(); if (!ed.firstChild) ed.innerHTML = "<p><br></p>"; syncRTE(ed);
+      } else if (e.key === "Escape") sel.classList.remove("sel");
+      else if (!e.metaKey && !e.ctrlKey && !e.altKey && e.key.length === 1) sel.classList.remove("sel");   // started typing: just deselect
+    });
     v.addEventListener("mousedown", function (e) { if (e.target.closest("button[data-cmd],button[data-fsz],button[data-fal],button[data-fdel],button[data-fmv]")) e.preventDefault(); });   // keep the text selection while using the toolbar
     v.addEventListener("paste", function (e) {
       var ed = e.target.closest && e.target.closest(".rte-ed"); if (!ed) return;
@@ -460,6 +469,10 @@
     return false;
   }
   function onClick(e) {
+    // click an image / GIF / video inside the editor to select it (then Backspace/Delete removes it)
+    var media = e.target.closest && e.target.closest(".rte-ed figure, .rte-ed .rt-video");
+    document.querySelectorAll(".rte-ed .sel").forEach(function (x) { if (x !== media) x.classList.remove("sel"); });
+    if (media && !e.target.closest("button, figcaption")) { media.classList.add("sel"); media.closest(".rte-ed").focus({ preventScroll: true }); return; }
     var tb = e.target.closest("button[data-tab]");
     if (tb) { section = tb.dataset.tab; renderShell(); return; }
     var pb = e.target.closest("button[data-pg]");
