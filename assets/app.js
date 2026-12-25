@@ -32,7 +32,36 @@
     else return "<p><a href='" + esc(u) + "' target='_blank' rel='noopener'>" + esc(u) + "</a></p>";
     return "<figure class='pvid'><button type='button' class='vid' data-embed='" + esc(embed) + "' aria-label='Play video'>" + (thumb ? "<img src='" + esc(thumb) + "' alt='' loading='lazy' decoding='async' draggable='false'>" : "") + "<span class='play' aria-hidden='true'></span></button>" + cap + "</figure>";
   };
+  // photo gallery lightbox: click a photo to enlarge, arrows / swipe / Esc to navigate
+  var lb = null, lbItems = [], lbIdx = 0;
+  var lbShow = function (k) {
+    lbIdx = (k + lbItems.length) % lbItems.length;
+    var it = lbItems[lbIdx];
+    lb.querySelector("img").src = it.src; lb.querySelector("img").alt = it.alt;
+    lb.querySelector(".lbc").textContent = it.cap;
+    lb.querySelector(".lbn2").textContent = (lbIdx + 1) + " / " + lbItems.length;
+    lb.classList.toggle("single", lbItems.length < 2);
+  };
+  var lbClose = function () { if (!lb) return; lb.remove(); lb = null; document.documentElement.classList.remove("lb-open"); document.removeEventListener("keydown", lbKey); };
+  var lbKey = function (e) { if (e.key === "Escape") lbClose(); else if (e.key === "ArrowRight") lbShow(lbIdx + 1); else if (e.key === "ArrowLeft") lbShow(lbIdx - 1); };
   document.addEventListener("click", function (e) {
+    var g = e.target.closest && e.target.closest(".gal .gl");
+    if (g) {
+      var gal = g.closest(".gal"), figs = Array.prototype.slice.call(gal.querySelectorAll("figure"));
+      lbItems = figs.map(function (f) { var im = f.querySelector("img"), c = f.querySelector("figcaption"); return { src: im.currentSrc || im.src, alt: im.alt, cap: c ? c.textContent : "" }; });
+      lb = document.createElement("div"); lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo viewer");
+      lb.innerHTML = "<button type='button' class='lbx' aria-label='Close'>×</button><button type='button' class='lbp' aria-label='Previous photo'>‹</button><figure><img alt=''><figcaption><span class='lbc'></span><span class='lbn2 mono10'></span></figcaption></figure><button type='button' class='lbn' aria-label='Next photo'>›</button>";
+      document.body.appendChild(lb); document.documentElement.classList.add("lb-open");
+      document.addEventListener("keydown", lbKey);
+      lbShow(figs.indexOf(g.closest("figure")));
+      return;
+    }
+    if (lb && e.target.closest) {
+      if (e.target.closest(".lbx") || e.target === lb) lbClose();
+      else if (e.target.closest(".lbp")) lbShow(lbIdx - 1);
+      else if (e.target.closest(".lbn")) lbShow(lbIdx + 1);
+      return;
+    }
     var b = e.target.closest && e.target.closest(".vid"); if (!b) return;
     var f = document.createElement("iframe");
     f.src = b.dataset.embed; f.title = "Video"; f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true; f.className = "vframe";
@@ -134,6 +163,14 @@
           if (b.type === "heading") return b.text ? "<div class='pb'><h2>" + esc(b.text) + "</h2></div>" : "";
           if (b.type === "text") { var th = textOf(b); return th ? "<div class='pb pt'>" + th + "</div>" : ""; }
           if (b.type === "image") return b.src ? "<div class='pb" + full + "'><figure class='pimg'><img src='" + esc(b.src) + "' alt='" + esc(b.caption || pj.title) + "' loading='lazy' decoding='async'>" + (b.caption ? "<figcaption>" + esc(b.caption) + "</figcaption>" : "") + "</figure></div>" : "";
+          if (b.type === "gallery") {
+            var gi = (b.items || []).filter(function (it) { return it && it.src; });
+            if (!gi.length) return "";
+            var gc = /^[234]$/.test(b.cols || "") ? b.cols : "3", gl = /^(square|natural)$/.test(b.layout || "") ? b.layout : "tile";
+            return "<div class='pb pg" + (b.width === "col" ? "" : " full") + "'><div class='gal gal-c" + gc + " gal-" + gl + "'>" + gi.map(function (it, k) {
+              return "<figure><button type='button' class='gl' aria-label='View photo " + (k + 1) + "'><img src='" + esc(it.src) + "' alt='" + esc(it.caption || pj.title + " photo " + (k + 1)) + "' loading='lazy' decoding='async'></button>" + (it.caption ? "<figcaption>" + esc(it.caption) + "</figcaption>" : "") + "</figure>";
+            }).join("") + "</div></div>";
+          }
           if (b.type === "video") { var vh = videoHTML(b); return vh ? "<div class='pb" + full + "'>" + vh + "</div>" : ""; }
           return "";
         }).join("");

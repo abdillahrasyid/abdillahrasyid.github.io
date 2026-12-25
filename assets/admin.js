@@ -174,7 +174,7 @@
     return "<div class='fld" + w + "'>" + lab + c + "</div>";
   }
   /* ---- page builder: a list of blocks (heading / text / image / video) ---- */
-  var BLOCK_NAMES = { heading: "Judul bagian", text: "Teks", image: "Gambar", video: "Video" };
+  var BLOCK_NAMES = { heading: "Judul bagian", text: "Teks", image: "Gambar", video: "Video", gallery: "Galeri foto" };
     var RTE_BTNS = [["p", "P", "Paragraf biasa"], ["h2", "H2", "Judul besar"], ["h3", "H3", "Judul kecil"], "|",
       ["bold", "<b>B</b>", "Tebal (Cmd/Ctrl+B)"], ["italic", "<i>I</i>", "Miring (Cmd/Ctrl+I)"], ["underline", "<u>U</u>", "Garis bawah (Cmd/Ctrl+U)"], ["strike", "<s>S</s>", "Coret"], "|",
       ["ul", "• Daftar", "Daftar berpoin"], ["ol", "1. Daftar", "Daftar bernomor"], ["quote", "❝ Kutipan", "Kutipan"], ["hr", "―", "Garis pemisah"], "|",
@@ -185,7 +185,7 @@
   var SIZES = [["", "Selebar kolom teks (100%)"], ["l", "Besar (± tiga perempat)"], ["m", "Sedang (± setengah)"], ["s", "Kecil (± sepertiga)"], ["full", "Selebar halaman"]];
   var ALIGNS = [["", "Rata kiri"], ["center", "Tengah"], ["right", "Rata kanan"]];
   var newBlock = function (t) {
-    return t === "text" ? { type: "text", html: "" } : t === "image" ? { type: "image", src: "", caption: "" } : t === "video" ? { type: "video", url: "", poster: "", caption: "" } : { type: t, text: "" };
+    return t === "gallery" ? { type: "gallery", cols: "3", layout: "", width: "", items: [] } : t === "text" ? { type: "text", html: "" } : t === "image" ? { type: "image", src: "", caption: "" } : t === "video" ? { type: "video", url: "", poster: "", caption: "" } : { type: t, text: "" };
   };
   function blocksHTML(fd, path) {
     var arr = getPath(path) || [], n = arr.length;
@@ -204,11 +204,56 @@
         fieldHTML(f("caption", "Caption (opsional)", { opt: 1, wide: 1 }), p + ".caption") + fieldHTML(f("size", "Ukuran", { t: "sel", opts: SIZES, opt: 1 }), p + ".size") + fieldHTML(f("align", "Perataan (untuk ukuran kecil/sedang/besar)", { t: "sel", opts: ALIGNS, opt: 1 }), p + ".align") +
         fieldHTML(f("mode", "Cara putar", { t: "sel", opts: [["", "Dengan tombol play"], ["loop", "Seperti GIF: otomatis, tanpa suara, berulang (file .mp4 saja)"]], opt: 1 }), p + ".mode") +
         "<p class='note fld wide'>Saran agar situs tetap ringan: unggah video ke YouTube (pilih Unlisted) lalu tempel tautannya di sini. Video baru dimuat saat pengunjung menekan tombol play. Pakai file .mp4 hanya untuk klip pendek.</p>";
+      if (b.type === "gallery") body = galleryHTML(b, p);
       return "<div class='blk' data-bj='" + j + "'><div class='bh'><span class='mono'>" + (j + 1) + ". " + esc(BLOCK_NAMES[b.type] || b.type) + "</span><span class='bact'>" +
         "<button class='btn small' data-bact='up'" + (j === 0 ? " disabled" : "") + ">↑</button><button class='btn small' data-bact='down'" + (j === n - 1 ? " disabled" : "") + ">↓</button><button class='btn small danger' data-bact='del'>Hapus</button></span></div><div class='grid2'>" + body + "</div></div>";
     }).join("");
-    h += "<div class='badd'><span class='muted mono'>Tambah:</span> <button class='btn small' data-bact='add-heading'>+ Judul</button><button class='btn small' data-bact='add-text'>+ Teks</button><button class='btn small' data-bact='add-image'>+ Gambar</button><button class='btn small' data-bact='add-video'>+ Video</button></div></div>";
+    h += "<div class='badd'><span class='muted mono'>Tambah:</span> <button class='btn small' data-bact='add-heading'>+ Judul</button><button class='btn small' data-bact='add-text'>+ Teks</button><button class='btn small' data-bact='add-image'>+ Gambar</button><button class='btn small' data-bact='add-video'>+ Video</button><button class='btn small' data-bact='add-gallery'>+ Galeri foto</button></div></div>";
     return h;
+  }
+  /* gallery block: a grid of photos (upload several at once) */
+  function galleryHTML(b, p) {
+    var items = b.items || [];
+    var sel = function (k, label, opts) { return fieldHTML(f(k, label, { t: "sel", opts: opts, opt: 1 }), p + "." + k); };
+    var h = sel("cols", "Jumlah kolom", [["3", "3 kolom"], ["2", "2 kolom"], ["4", "4 kolom"]]) +
+      sel("layout", "Bentuk foto", [["", "Kotak seragam 4:3 (dipotong rapi)"], ["square", "Persegi 1:1 (dipotong)"], ["natural", "Rasio asli (susunan bata)"]]) +
+      sel("width", "Lebar galeri", [["", "Selebar halaman"], ["col", "Selebar kolom teks"]]);
+    h += "<div class='fld wide gedit' data-gpath='" + esc(p + ".items") + "'><label>Foto (" + items.length + ")</label><div class='gitems'>" + items.map(function (it, k) {
+      var src = it.src ? (pending[it.src] ? pending[it.src].preview : it.src) : "";
+      return "<div class='gitem' data-gi='" + k + "'>" + (src ? "<img src='" + esc(src) + "' alt=''>" : "<span class='noimg'></span>") +
+        "<input type='text' data-path='" + esc(p + ".items." + k + ".caption") + "' data-ft='text' data-opt='1' value='" + esc(it.caption || "") + "' placeholder='Caption (opsional)'>" +
+        "<span class='gact'><button type='button' class='btn small' data-gact='up'" + (k === 0 ? " disabled" : "") + " title='Geser ke depan'>←</button><button type='button' class='btn small' data-gact='down'" + (k === items.length - 1 ? " disabled" : "") + " title='Geser ke belakang'>→</button><button type='button' class='btn small danger' data-gact='del'>Hapus</button></span></div>";
+    }).join("") + "</div><div class='gadd'><label class='btn small' style='cursor:pointer'>+ Tambah foto (bisa pilih banyak sekaligus)<input type='file' accept='image/*' multiple data-gup='" + esc(p + ".items") + "' style='display:none'></label> <span class='note'>Foto dikecilkan otomatis (maks 1600 px). Klik foto di situs untuk memperbesar.</span></div></div>";
+    return h;
+  }
+  function rerenderKeep() {
+    var s = byId(section);
+    document.querySelectorAll(".card").forEach(function (c) { openCards[s.id + c.dataset.i] = c.open; });
+    var y = window.scrollY; markDirty(); renderSection(); window.scrollTo(0, y);
+  }
+  function galleryAction(b) {
+    var box = b.closest(".gedit"), arr = getPath(box.dataset.gpath), j = +b.closest(".gitem").dataset.gi, act = b.dataset.gact;
+    if (!Array.isArray(arr)) return;
+    if (act === "del") { if (!confirmOnce(b)) return; arr.splice(j, 1); }
+    else if ((act === "up" && j > 0) || (act === "down" && j < arr.length - 1)) { var k = act === "up" ? j - 1 : j + 1, t = arr[j]; arr[j] = arr[k]; arr[k] = t; }
+    else return;
+    rerenderKeep();
+  }
+  function doGalleryUpload(input) {
+    var files = Array.prototype.slice.call(input.files), path = input.dataset.gup;
+    input.value = ""; if (!files.length) return;
+    var arr = getPath(path); if (!Array.isArray(arr)) { setPath(path, []); arr = getPath(path); }
+    var ok = 0, fail = [];
+    toast("Memproses " + files.length + " foto…");
+    files.reduce(function (p, file) {
+      return p.then(function () {
+        return prepImage(file, 1600).then(function (r) { arr.push({ src: stageImage(file, "assets/img/projects", r), caption: "" }); ok++; })
+          .catch(function (err) { fail.push(file.name + " (" + err.message + ")"); });
+      });
+    }, Promise.resolve()).then(function () {
+      rerenderKeep();
+      toast(ok + " foto ditambahkan. Tekan “Simpan & publikasikan”." + (fail.length ? " Gagal: " + fail.join("; ") : ""), !ok && fail.length > 0);
+    });
   }
   function blockAction(b) {
     var path = b.closest(".blocks").dataset.bpath, act = b.dataset.bact, blk = b.closest(".blk"), j = blk ? +blk.dataset.bj : -1;
@@ -450,7 +495,7 @@
   function onEdit(e) {
     var el = e.target;
     if (el.classList && el.classList.contains("rte-ed")) { syncRTE(el); return; }
-    if (el.type === "file") { if (el.files && el.files[0]) { if (el.dataset.upv) doUploadVideo(el); else doUpload(el); } return; }
+    if (el.type === "file") { if (el.files && el.files[0]) { if (el.dataset.gup) doGalleryUpload(el); else if (el.dataset.upv) doUploadVideo(el); else doUpload(el); } return; }
     if (!el.dataset.path) return;
     if (e.type === "input" && el.tagName === "SELECT") return;
     setFromEl(el);
@@ -479,6 +524,8 @@
     if (pb && !pb.disabled) { pageNo[section] = +pb.dataset.pg; renderSection(); window.scrollTo(0, 0); return; }
     var rb = e.target.closest("button[data-cmd]");
     if (rb) { rteCmd(rb); return; }
+    var gb = e.target.closest("button[data-gact]");
+    if (gb && !gb.disabled) { galleryAction(gb); return; }
     var mb = e.target.closest("button[data-fdel],button[data-fmv]");
     if (mb) { mediaAction(mb); return; }
     var fb = e.target.closest("button[data-fsz],button[data-fal]");
