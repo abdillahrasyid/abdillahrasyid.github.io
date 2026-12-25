@@ -107,3 +107,11 @@ html { overflow-y: scroll; }
 .rte-ed figcaption { margin-top: 6px; font: 400 11px/14px var(--mono); color: #444; outline: none; min-height: 14px; user-select: text; }
 .rte-ed figcaption:empty::before { content: "Caption (opsional)"; color: #aaa; }
 .rte-ed .rt-video { margin: 14px 0; padding: 22px; background: #111; color: #fff; font: 400 12px/16px var(--mono); text-align: center; word-break: break-all; user-select: none; }
+
+.rte-ed figure .figbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 8px; font: 400 10px/12px var(--mono); text-transform: uppercase; color: #666; }
+.rte-ed figure .figbar .sp { width: 1px; height: 14px; background: #ccc; margin: 0 6px; }
+.rte-ed figure .figbar button { border: 1px solid #000; background: #fff; padding: 4px 8px; cursor: pointer; font: 400 10px/12px var(--mono); text-transform: uppercase; }
+.rte-ed figure .figbar button[aria-pressed="true"] { background: #000; color: #fff; }
+.rte-ed figure.rt-s { width: 35%; } .rte-ed figure.rt-m { width: 55%; } .rte-ed figure.rt-l { width: 78%; }
+.rte-ed figure.rt-center { margin-left: auto; margin-right: auto; } .rte-ed figure.rt-right { margin-left: auto; margin-right: 0; }
+.rte-ed figure.rt-s .figbar, .rte-ed figure.rt-m .figbar { flex-wrap: wrap; }

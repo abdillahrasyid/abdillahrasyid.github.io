@@ -42,6 +42,10 @@
           if (m) al = m[1];
           if (/^(center|right|justify)$/.test(al)) el.className = "ta-" + al;
         }
+        if (t === "FIGURE") {
+          var fc = String(n.getAttribute("class") || "").split(/\s+/).filter(function (c) { return /^rt-(s|m|l|left|center|right)$/.test(c); });
+          if (fc.length) el.className = fc.join(" ");
+        }
         walk(n, el);
         if (t === "FIGURE" && !el.querySelector("img")) return;
         if (t === "FIGCAPTION" && !el.textContent.trim()) return;

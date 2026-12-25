@@ -120,7 +120,7 @@
         var md = document.querySelector("meta[name=description]");
         if (md && firstText) md.setAttribute("content", String(firstText.html != null ? firstText.html.replace(/<[^>]+>/g, " ") : firstText.text).replace(/\s+/g, " ").trim().slice(0, 160));
         var blocks = (pj.blocks || []).map(function (b) {
-          var full = b.size === "full" ? " full" : "";
+          var full = b.size === "full" ? " full" : (/^[sml]$/.test(b.size || "") ? " sz-" + b.size : "") + (/^(center|right)$/.test(b.align || "") ? " al-" + b.align : "");
           if (b.type === "heading") return b.text ? "<div class='pb'><h2>" + esc(b.text) + "</h2></div>" : "";
           if (b.type === "text") { var th = textOf(b); return th ? "<div class='pb pt'>" + th + "</div>" : ""; }
           if (b.type === "image") return b.src ? "<div class='pb" + full + "'><figure class='pimg'><img src='" + esc(b.src) + "' alt='" + esc(b.caption || pj.title) + "' loading='lazy' decoding='async'>" + (b.caption ? "<figcaption>" + esc(b.caption) + "</figcaption>" : "") + "</figure></div>" : "";
@@ -136,8 +136,7 @@
           if (i === undefined) return "<span></span>";
           return "<a class='" + cls + "' href='project.html?p=" + encodeURIComponent(ps2[i]) + "'><span class='mono10'>" + lab + "</span><b>" + esc(window.FREELANCE[i].title) + "</b></a>";
         };
-        html += (pj.cover ? "<figure class='phero'><img src='" + esc(pj.cover) + "' alt='" + esc(pj.title) + "' decoding='async'></figure>" : "") +
-          "<article class='pgrid'><aside class='pmeta'>" + meta + "</aside>" + blocks + "</article>" +
+        html += "<article class='pgrid'><aside class='pmeta'>" + meta + "</aside>" + blocks + "</article>" +
           "<div class='pnav' role='navigation' aria-label='Projects'>" + nav(order[pos - 1], "← Newer", "prev") + nav(order[pos + 1], "Older →", "next") + "</div>" +
           "<p class='pall'><a href='freelance.html'>All projects</a></p>";
       }
