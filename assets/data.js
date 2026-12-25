@@ -357,7 +357,7 @@ window.FREELANCE = [
         "type": "gallery",
         "cols": "3",
         "layout": "",
-        "width": "",
+        "width": "col",
         "items": [
           {
             "src": "assets/img/projects/whatsapp-image-2026-10-27-at-09-50-01-my2levg9.jpg",
