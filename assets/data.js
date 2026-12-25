@@ -370,10 +370,6 @@ window.FREELANCE = [
           {
             "src": "assets/img/projects/whatsapp-image-2026-11-10-at-15-10-00-my2levhg.jpg",
             "caption": ""
-          },
-          {
-            "src": "assets/img/projects/whatsapp-image-2026-11-10-at-15-10-01-my2levi5.jpg",
-            "caption": ""
           }
         ]
       }
