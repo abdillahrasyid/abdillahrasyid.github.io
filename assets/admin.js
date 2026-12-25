@@ -125,6 +125,7 @@
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [
         f("year", "Tahun", { t: "num" }), f("kind", "Jenis"), f("title", "Judul", { wide: 1 }), f("client", "Klien / mitra"), f("url", "Tautan (opsional)", { opt: 1 }),
         f("thumb", "Gambar thumbnail (4:3, opsional)", { t: "img", dir: "assets/img/projects", max: 900, wide: 1, opt: 1 }),
+        f("cover", "Gambar sampul halaman detail (lebar, rasio 2:1 paling pas, opsional)", { t: "img", dir: "assets/img/projects", max: 2000, wide: 1, opt: 1 }),
         f("slug", "Alamat halaman detail (opsional, mis. timelab-photobooth-ai; kosong = dari judul)", { opt: 1, wide: 1 }),
         f("blocks", "Halaman detail project (seperti blog). Kosongkan jika tidak perlu: judul akan langsung membuka tautan di atas.", { t: "blocks", wide: 1 })] },
     { id: "ip", label: "IP Rights", type: "list", key: "IP", sort: "year", title: "Hak kekayaan intelektual", blank: { year: new Date().getFullYear(), title: "", kind: "" },
@@ -175,8 +176,15 @@
   }
   /* ---- page builder: a list of blocks (heading / text / image / video) ---- */
   var BLOCK_NAMES = { heading: "Judul bagian", text: "Teks", image: "Gambar", video: "Video" };
+    var RTE_BTNS = [["p", "P", "Paragraf biasa"], ["h2", "H2", "Judul besar"], ["h3", "H3", "Judul kecil"], "|",
+      ["bold", "<b>B</b>", "Tebal (Cmd/Ctrl+B)"], ["italic", "<i>I</i>", "Miring (Cmd/Ctrl+I)"], ["underline", "<u>U</u>", "Garis bawah (Cmd/Ctrl+U)"], ["strike", "<s>S</s>", "Coret"], "|",
+      ["ul", "• Daftar", "Daftar berpoin"], ["ol", "1. Daftar", "Daftar bernomor"], ["quote", "❝ Kutipan", "Kutipan"], ["hr", "―", "Garis pemisah"], "|",
+      ["left", "⇤", "Rata kiri"], ["center", "↔", "Rata tengah"], ["right", "⇥", "Rata kanan"], "|",
+      ["link", "Tautan", "Beri tautan pada teks yang dipilih"], ["unlink", "Lepas", "Hapus tautan"], ["clear", "Bersihkan", "Hapus semua format pada teks yang dipilih"]];
+    var rteBar = RTE_BTNS.map(function (b) { return b === "|" ? "<span class='sp'></span>" : "<button type='button' class='rtb' data-cmd='" + b[0] + "' title='" + esc(b[2]) + "'>" + b[1] + "</button>"; }).join("");
+  var SIZES = [["", "Selebar kolom teks"], ["full", "Penuh (selebar halaman)"]];
   var newBlock = function (t) {
-    return t === "image" ? { type: "image", src: "", caption: "" } : t === "video" ? { type: "video", url: "", poster: "", caption: "" } : { type: t, text: "" };
+    return t === "text" ? { type: "text", html: "" } : t === "image" ? { type: "image", src: "", caption: "" } : t === "video" ? { type: "video", url: "", poster: "", caption: "" } : { type: t, text: "" };
   };
   function blocksHTML(fd, path) {
     var arr = getPath(path) || [], n = arr.length;
@@ -184,12 +192,15 @@
     h += arr.map(function (b, j) {
       var p = path + "." + j, body = "";
       if (b.type === "heading") body = fieldHTML(f("text", "Judul bagian", { wide: 1 }), p + ".text");
-      else if (b.type === "text") body = fieldHTML(f("text", "Teks. Baris kosong = paragraf baru. **tebal** dan [tulisan tautan](https://alamat) didukung.", { t: "area", wide: 1 }), p + ".text");
-      else if (b.type === "image") body = fieldHTML(f("src", "Gambar (dikecilkan otomatis, maks 1600 px)", { t: "img", dir: "assets/img/projects", max: 1600, wide: 1 }), p + ".src") + fieldHTML(f("caption", "Caption (opsional)", { opt: 1, wide: 1 }), p + ".caption");
+      else if (b.type === "text") {
+        var raw = b.html != null ? b.html : (b.text ? RT.fromPlain(b.text) : "");
+        body = "<div class='fld wide'><label>Teks (pilih teks lalu pakai tombol di atas editor)</label><div class='rte' data-rte='" + esc(p) + "'><div class='rtbar'>" + rteBar + "</div><div class='rte-ed' contenteditable='true' spellcheck='true'>" + RT.clean(raw) + "</div></div></div>";
+      }
+      else if (b.type === "image") body = fieldHTML(f("src", "Gambar (dikecilkan otomatis, maks 1600 px)", { t: "img", dir: "assets/img/projects", max: 1600, wide: 1 }), p + ".src") + fieldHTML(f("caption", "Caption (opsional)", { opt: 1, wide: 1 }), p + ".caption") + fieldHTML(f("size", "Ukuran", { t: "sel", opts: SIZES, opt: 1 }), p + ".size");
       else if (b.type === "video") body = fieldHTML(f("url", "Tautan video: YouTube / Vimeo, atau file .mp4", { wide: 1 }), p + ".url") +
         "<div class='fld wide'><label>Atau unggah file video (.mp4, maks 15 MB)</label><div><label class='btn small' style='cursor:pointer'>Pilih video<input type='file' accept='video/mp4,video/webm' data-upv='" + esc(p + ".url") + "' style='display:none'></label> <span class='note' data-note></span></div></div>" +
         fieldHTML(f("poster", "Gambar sampul video (opsional; YouTube otomatis memakai sampul bawaannya)", { t: "img", dir: "assets/img/projects", max: 1600, wide: 1, opt: 1 }), p + ".poster") +
-        fieldHTML(f("caption", "Caption (opsional)", { opt: 1, wide: 1 }), p + ".caption") +
+        fieldHTML(f("caption", "Caption (opsional)", { opt: 1, wide: 1 }), p + ".caption") + fieldHTML(f("size", "Ukuran", { t: "sel", opts: SIZES, opt: 1 }), p + ".size") +
         "<p class='note fld wide'>Saran agar situs tetap ringan: unggah video ke YouTube (pilih Unlisted) lalu tempel tautannya di sini. Video baru dimuat saat pengunjung menekan tombol play. Pakai file .mp4 hanya untuk klip pendek.</p>";
       return "<div class='blk' data-bj='" + j + "'><div class='bh'><span class='mono'>" + (j + 1) + ". " + esc(BLOCK_NAMES[b.type] || b.type) + "</span><span class='bact'>" +
         "<button class='btn small' data-bact='up'" + (j === 0 ? " disabled" : "") + ">↑</button><button class='btn small' data-bact='down'" + (j === n - 1 ? " disabled" : "") + ">↓</button><button class='btn small danger' data-bact='del'>Hapus</button></span></div><div class='grid2'>" + body + "</div></div>";
@@ -207,6 +218,39 @@
     else if ((act === "up" && j > 0) || (act === "down" && j < arr.length - 1)) { var k = act === "up" ? j - 1 : j + 1, t = arr[j]; arr[j] = arr[k]; arr[k] = t; }
     else return;
     var y = window.scrollY; markDirty(); renderSection(); window.scrollTo(0, y);
+  }
+  function syncRTE(ed) {
+    var box = ed.closest(".rte"), p = box.dataset.rte, html = RT.clean(ed.innerHTML);
+    setPath(p + ".html", html || ""); setPath(p + ".text", undefined);
+    markDirty();
+  }
+  function rteCmd(btn) {
+    var ed = btn.closest(".rte").querySelector(".rte-ed"), c = btn.dataset.cmd, ex = function (n, v) { document.execCommand(n, false, v == null ? null : v); };
+    ed.focus();
+    try { ex("defaultParagraphSeparator", "p"); } catch (e) {}
+    var block = function (tag) {
+      var sel = window.getSelection(), node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement), cur = node && node.closest ? node.closest("h2,h3,blockquote,p,li") : null;
+      ex("formatBlock", cur && cur.tagName === tag.toUpperCase() ? "P" : tag);
+    };
+    if (c === "bold" || c === "italic" || c === "underline") ex(c);
+    else if (c === "strike") ex("strikeThrough");
+    else if (c === "p") ex("formatBlock", "P");
+    else if (c === "h2" || c === "h3" || c === "quote") block(c === "quote" ? "blockquote" : c);
+    else if (c === "ul") ex("insertUnorderedList");
+    else if (c === "ol") ex("insertOrderedList");
+    else if (c === "hr") ex("insertHorizontalRule");
+    else if (c === "left") ex("justifyLeft");
+    else if (c === "center") ex("justifyCenter");
+    else if (c === "right") ex("justifyRight");
+    else if (c === "unlink") ex("unlink");
+    else if (c === "clear") { ex("removeFormat"); ex("unlink"); ex("formatBlock", "P"); }
+    else if (c === "link") {
+      var url = prompt("Alamat tautan (https://…)", "https://");
+      if (!url || url === "https://") return;
+      if (!/^(https?:|mailto:|tel:)/i.test(url)) url = "https://" + url;
+      ex("createLink", url);
+    }
+    syncRTE(ed);
   }
   function doUploadVideo(input) {
     var file = input.files[0], path = input.dataset.upv, note = input.closest(".fld").querySelector("[data-note]");
@@ -278,6 +322,15 @@
     var v = $("#view");
     v.addEventListener("input", onEdit); v.addEventListener("change", onEdit);
     v.addEventListener("click", onClick);
+    v.addEventListener("mousedown", function (e) { if (e.target.closest("button[data-cmd]")) e.preventDefault(); });   // keep the text selection while using the toolbar
+    v.addEventListener("paste", function (e) {
+      var ed = e.target.closest && e.target.closest(".rte-ed"); if (!ed) return;
+      e.preventDefault();
+      var cd = e.clipboardData, html = cd.getData("text/html"), txt = cd.getData("text/plain");
+      if (html) document.execCommand("insertHTML", false, RT.clean(html));
+      else document.execCommand("insertText", false, txt);
+      syncRTE(ed);
+    });
   }
   // display order for sorted sections: newest first (by date / year, ties: added later = higher); real array index is kept in data-i
   function order(s, arr) {
@@ -307,6 +360,7 @@
   }
   function onEdit(e) {
     var el = e.target;
+    if (el.classList && el.classList.contains("rte-ed")) { syncRTE(el); return; }
     if (el.type === "file") { if (el.files && el.files[0]) { if (el.dataset.upv) doUploadVideo(el); else doUpload(el); } return; }
     if (!el.dataset.path) return;
     if (e.type === "input" && el.tagName === "SELECT") return;
@@ -330,6 +384,8 @@
     if (tb) { section = tb.dataset.tab; renderShell(); return; }
     var pb = e.target.closest("button[data-pg]");
     if (pb && !pb.disabled) { pageNo[section] = +pb.dataset.pg; renderSection(); window.scrollTo(0, 0); return; }
+    var rb = e.target.closest("button[data-cmd]");
+    if (rb) { rteCmd(rb); return; }
     var bb = e.target.closest("button[data-bact]");
     if (bb && !bb.disabled) { blockAction(bb); return; }
     var b = e.target.closest("button[data-act]"); if (!b) return;

@@ -88,3 +88,16 @@ html { overflow-y: scroll; }
 .blk .grid2 { display: grid; gap: 14px; }
 .blk textarea { min-height: 120px; }
 .badd { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* rich text editor */
+.rte { border: 1px solid #000; background: #fff; }
+.rtbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px; border-bottom: 1px solid #e4e4e4; background: #f6f6f6; position: sticky; top: 0; z-index: 2; }
+.rtbar .sp { width: 1px; height: 18px; background: #d0d0d0; margin: 0 4px; }
+.rtb { border: 1px solid transparent; background: transparent; padding: 5px 8px; cursor: pointer; font: 400 12px/14px var(--sans); border-radius: 2px; min-width: 28px; }
+.rtb:hover { background: #000; color: #fff; }
+.rte-ed { min-height: 160px; padding: 14px 16px; outline: none; font-size: 16px; line-height: 26px; letter-spacing: -0.3px; }
+.rte-ed:focus { background: #fcfcfc; }
+.rte-ed p { margin: 0 0 1em; } .rte-ed h2 { margin: 1.2em 0 .4em; font: 500 24px/28px var(--sans); } .rte-ed h3 { margin: 1.1em 0 .4em; font: 500 19px/24px var(--sans); }
+.rte-ed ul, .rte-ed ol { margin: 0 0 1em; padding-left: 1.3em; } .rte-ed blockquote { margin: 1em 0; padding-left: 16px; border-left: 2px solid #000; font-size: 19px; line-height: 28px; }
+.rte-ed a { text-decoration: underline; } .rte-ed hr { border: 0; border-top: 1px solid #bbb; margin: 1.4em 0; }
+.rte-ed .ta-center, .rte-ed [style*="center"] { text-align: center; } .rte-ed .ta-right, .rte-ed [style*="right"] { text-align: right; }

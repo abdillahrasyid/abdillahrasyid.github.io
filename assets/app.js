@@ -110,19 +110,34 @@
         html += "<p class='empty'>This project page does not exist. <a href='freelance.html'>← All projects</a></p>";
       } else {
         $("#pTitle").textContent = pj.title;
-        $("#pMeta").textContent = [pj.kind, pj.client, pj.year].filter(Boolean).join(" — ");
+        $("#pMeta").textContent = "";
         document.title = pj.title + " — Rosyid Abdillah";
-        var firstText = (pj.blocks || []).filter(function (b) { return b.type === "text" && b.text; })[0];
-        var md = document.querySelector("meta[name=description]"); if (md && firstText) md.setAttribute("content", firstText.text.replace(/\s+/g, " ").slice(0, 160));
-        var body = (pj.blocks || []).map(function (b) {
-          if (b.type === "heading") return b.text ? "<h2>" + esc(b.text) + "</h2>" : "";
-          if (b.type === "text") return paras(b.text);
-          if (b.type === "image") return b.src ? "<figure class='pimg'><img src='" + esc(b.src) + "' alt='" + esc(b.caption || pj.title) + "' loading='lazy' decoding='async'>" + (b.caption ? "<figcaption>" + esc(b.caption) + "</figcaption>" : "") + "</figure>" : "";
-          if (b.type === "video") return videoHTML(b);
+        var clean = (window.RT && window.RT.clean) || function (h) { return h; };
+        var textOf = function (b) { return b.html != null ? clean(b.html) : paras(b.text); };
+        var firstText = (pj.blocks || []).filter(function (b) { return b.type === "text" && (b.html || b.text); })[0];
+        var md = document.querySelector("meta[name=description]");
+        if (md && firstText) md.setAttribute("content", String(firstText.html != null ? firstText.html.replace(/<[^>]+>/g, " ") : firstText.text).replace(/\s+/g, " ").trim().slice(0, 160));
+        var blocks = (pj.blocks || []).map(function (b) {
+          var full = b.size === "full" ? " full" : "";
+          if (b.type === "heading") return b.text ? "<div class='pb'><h2>" + esc(b.text) + "</h2></div>" : "";
+          if (b.type === "text") { var th = textOf(b); return th ? "<div class='pb pt'>" + th + "</div>" : ""; }
+          if (b.type === "image") return b.src ? "<div class='pb" + full + "'><figure class='pimg'><img src='" + esc(b.src) + "' alt='" + esc(b.caption || pj.title) + "' loading='lazy' decoding='async'>" + (b.caption ? "<figcaption>" + esc(b.caption) + "</figcaption>" : "") + "</figure></div>" : "";
+          if (b.type === "video") { var vh = videoHTML(b); return vh ? "<div class='pb" + full + "'>" + vh + "</div>" : ""; }
           return "";
         }).join("");
-        html += "<article class='post'>" + body +
-          "<p class='plinks'>" + (pj.url ? "<a href='" + esc(pj.url) + "' target='_blank' rel='noopener'>Visit project ↗</a>" : "") + "<a href='freelance.html'>← All projects</a></p></article>";
+        var row = function (k, v) { return v ? "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>" : ""; };
+        var meta = "<dl>" + row("Type", esc(pj.kind || "")) + row("Client", esc(pj.client || "")) + row("Year", esc(pj.year || "")) +
+          (pj.url ? "<div><dt>Link</dt><dd><a href='" + esc(pj.url) + "' target='_blank' rel='noopener'>Visit project ↗</a></dd></div>" : "") + "</dl>";
+        // previous / next in the order shown on the Project page (newest year first)
+        var order = window.FREELANCE.map(function (f, i) { return i; }).sort(function (a, b) { return (window.FREELANCE[b].year - window.FREELANCE[a].year) || (a - b); });
+        var pos = order.indexOf(pidx), nav = function (i, lab, cls) {
+          if (i === undefined) return "<span></span>";
+          return "<a class='" + cls + "' href='project.html?p=" + encodeURIComponent(ps2[i]) + "'><span class='mono10'>" + lab + "</span><b>" + esc(window.FREELANCE[i].title) + "</b></a>";
+        };
+        html += (pj.cover ? "<figure class='phero'><img src='" + esc(pj.cover) + "' alt='" + esc(pj.title) + "' decoding='async'></figure>" : "") +
+          "<article class='pgrid'><aside class='pmeta'>" + meta + "</aside>" + blocks + "</article>" +
+          "<div class='pnav' role='navigation' aria-label='Projects'>" + nav(order[pos - 1], "← Newer", "prev") + nav(order[pos + 1], "Older →", "next") + "</div>" +
+          "<p class='pall'><a href='freelance.html'>All projects</a></p>";
       }
     } else if (page === "ip") {
       html += sec("(Intellectual property)", byYear(window.IP, function (r) { return "<li><span class='a'>" + esc(r.kind) + "</span><span class='t' style='cursor:default'>" + esc(r.title) + "</span></li>"; }));
