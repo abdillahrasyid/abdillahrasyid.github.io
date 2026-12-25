@@ -690,7 +690,7 @@ window.TEXT = {
 
 /* Page layout: default | alt */
 window.THEME = {
-  "layout": "alt"
+  "layout": "default"
 };
 
 /* Cover mode: image | spiral (animated ring text), with per-page overrides */
