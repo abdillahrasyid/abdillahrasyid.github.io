@@ -121,10 +121,12 @@
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year + " · " + i.type; }, fields: [
         f("type", "Jenis", { t: "sel", opts: [["journal", "Journal article"], ["conference", "Conference paper"], ["service", "Community service"]] }), f("year", "Tahun", { t: "num" }),
         f("title", "Judul", { t: "area", wide: 1 }), f("authors", "Penulis (satu per baris)", { t: "lines", wide: 1 }), f("venue", "Jurnal / konferensi, volume, halaman", { wide: 1 }), f("cites", "Jumlah sitasi (opsional)", { t: "num", opt: 1 })] },
-    { id: "freelance", label: "Project", type: "list", key: "FREELANCE", sort: "year", title: "Project", hint: "Tiap project bisa diberi gambar thumbnail (rasio 4:3 paling pas). Tanpa gambar, project tampil sebagai teks saja.", blank: { year: new Date().getFullYear(), title: "", client: "", kind: "Website", url: "", thumb: "" },
+    { id: "freelance", label: "Project", type: "list", key: "FREELANCE", sort: "year", title: "Project", hint: "Tiap project bisa diberi gambar thumbnail (rasio 4:3 paling pas) dan halaman detail. Halaman detail dibuat dari blok judul, teks, gambar, dan video; urutannya bisa digeser. Project yang punya halaman detail akan membukanya saat judul diklik.", blank: { year: new Date().getFullYear(), title: "", client: "", kind: "Website", url: "", thumb: "", blocks: [] },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [
         f("year", "Tahun", { t: "num" }), f("kind", "Jenis"), f("title", "Judul", { wide: 1 }), f("client", "Klien / mitra"), f("url", "Tautan (opsional)", { opt: 1 }),
-        f("thumb", "Gambar thumbnail (4:3, opsional)", { t: "img", dir: "assets/img/projects", max: 900, wide: 1, opt: 1 })] },
+        f("thumb", "Gambar thumbnail (4:3, opsional)", { t: "img", dir: "assets/img/projects", max: 900, wide: 1, opt: 1 }),
+        f("slug", "Alamat halaman detail (opsional, mis. timelab-photobooth-ai; kosong = dari judul)", { opt: 1, wide: 1 }),
+        f("blocks", "Halaman detail project (seperti blog). Kosongkan jika tidak perlu: judul akan langsung membuka tautan di atas.", { t: "blocks", wide: 1 })] },
     { id: "ip", label: "IP Rights", type: "list", key: "IP", sort: "year", title: "Hak kekayaan intelektual", blank: { year: new Date().getFullYear(), title: "", kind: "" },
       itemTitle: function (i) { return i.title || "(tanpa judul)"; }, itemSub: function (i) { return i.year; }, fields: [
         f("year", "Tahun", { t: "num" }), f("kind", "Jenis (mis. Hak Cipta Nasional)"), f("title", "Judul", { wide: 1 })] },
@@ -155,6 +157,7 @@
   function fieldHTML(fd, path) {
     if (fd.h) return "<h3 class='gh'>" + esc(fd.h) + "</h3>";
     if (fd.show && !fd.show()) return "";
+    if (fd.t === "blocks") return blocksHTML(fd, path);
     var v = getPath(path), w = fd.wide ? " wide" : "", ph = "data-path='" + esc(path) + "' data-ft='" + fd.t + "'" + (fd.opt ? " data-opt='1'" : "") + (fd.re ? " data-re='1'" : "");
     var lab = "<label>" + esc(fd.l) + "</label>", c;
     if (fd.t === "area") c = "<textarea " + ph + ">" + esc(v) + "</textarea>";
@@ -169,6 +172,55 @@
         "<span><label class='btn small' style='cursor:pointer'>Unggah foto<input type='file' accept='image/*' data-up='" + esc(path) + "' data-dir='" + esc(fd.dir) + "' data-max='" + (fd.max || 1600) + "' data-crop='" + (fd.crop || "") + "'></label></span><span class='note' data-note></span></div></div>";
     } else c = "<input type='text' " + ph + " value='" + esc(v) + "'>";
     return "<div class='fld" + w + "'>" + lab + c + "</div>";
+  }
+  /* ---- page builder: a list of blocks (heading / text / image / video) ---- */
+  var BLOCK_NAMES = { heading: "Judul bagian", text: "Teks", image: "Gambar", video: "Video" };
+  var newBlock = function (t) {
+    return t === "image" ? { type: "image", src: "", caption: "" } : t === "video" ? { type: "video", url: "", poster: "", caption: "" } : { type: t, text: "" };
+  };
+  function blocksHTML(fd, path) {
+    var arr = getPath(path) || [], n = arr.length;
+    var h = "<div class='fld wide blocks' data-bpath='" + esc(path) + "'><label>" + esc(fd.l) + "</label>";
+    h += arr.map(function (b, j) {
+      var p = path + "." + j, body = "";
+      if (b.type === "heading") body = fieldHTML(f("text", "Judul bagian", { wide: 1 }), p + ".text");
+      else if (b.type === "text") body = fieldHTML(f("text", "Teks. Baris kosong = paragraf baru. **tebal** dan [tulisan tautan](https://alamat) didukung.", { t: "area", wide: 1 }), p + ".text");
+      else if (b.type === "image") body = fieldHTML(f("src", "Gambar (dikecilkan otomatis, maks 1600 px)", { t: "img", dir: "assets/img/projects", max: 1600, wide: 1 }), p + ".src") + fieldHTML(f("caption", "Caption (opsional)", { opt: 1, wide: 1 }), p + ".caption");
+      else if (b.type === "video") body = fieldHTML(f("url", "Tautan video: YouTube / Vimeo, atau file .mp4", { wide: 1 }), p + ".url") +
+        "<div class='fld wide'><label>Atau unggah file video (.mp4, maks 15 MB)</label><div><label class='btn small' style='cursor:pointer'>Pilih video<input type='file' accept='video/mp4,video/webm' data-upv='" + esc(p + ".url") + "' style='display:none'></label> <span class='note' data-note></span></div></div>" +
+        fieldHTML(f("poster", "Gambar sampul video (opsional; YouTube otomatis memakai sampul bawaannya)", { t: "img", dir: "assets/img/projects", max: 1600, wide: 1, opt: 1 }), p + ".poster") +
+        fieldHTML(f("caption", "Caption (opsional)", { opt: 1, wide: 1 }), p + ".caption") +
+        "<p class='note fld wide'>Saran agar situs tetap ringan: unggah video ke YouTube (pilih Unlisted) lalu tempel tautannya di sini. Video baru dimuat saat pengunjung menekan tombol play. Pakai file .mp4 hanya untuk klip pendek.</p>";
+      return "<div class='blk' data-bj='" + j + "'><div class='bh'><span class='mono'>" + (j + 1) + ". " + esc(BLOCK_NAMES[b.type] || b.type) + "</span><span class='bact'>" +
+        "<button class='btn small' data-bact='up'" + (j === 0 ? " disabled" : "") + ">↑</button><button class='btn small' data-bact='down'" + (j === n - 1 ? " disabled" : "") + ">↓</button><button class='btn small danger' data-bact='del'>Hapus</button></span></div><div class='grid2'>" + body + "</div></div>";
+    }).join("");
+    h += "<div class='badd'><span class='muted mono'>Tambah:</span> <button class='btn small' data-bact='add-heading'>+ Judul</button><button class='btn small' data-bact='add-text'>+ Teks</button><button class='btn small' data-bact='add-image'>+ Gambar</button><button class='btn small' data-bact='add-video'>+ Video</button></div></div>";
+    return h;
+  }
+  function blockAction(b) {
+    var path = b.closest(".blocks").dataset.bpath, act = b.dataset.bact, blk = b.closest(".blk"), j = blk ? +blk.dataset.bj : -1;
+    var arr = getPath(path); if (!Array.isArray(arr)) { setPath(path, []); arr = getPath(path); }
+    var s = byId(section);
+    document.querySelectorAll(".card").forEach(function (c) { openCards[s.id + c.dataset.i] = c.open; });
+    if (act.indexOf("add-") === 0) arr.push(newBlock(act.slice(4)));
+    else if (act === "del") { if (!confirmOnce(b)) return; arr.splice(j, 1); }
+    else if ((act === "up" && j > 0) || (act === "down" && j < arr.length - 1)) { var k = act === "up" ? j - 1 : j + 1, t = arr[j]; arr[j] = arr[k]; arr[k] = t; }
+    else return;
+    var y = window.scrollY; markDirty(); renderSection(); window.scrollTo(0, y);
+  }
+  function doUploadVideo(input) {
+    var file = input.files[0], path = input.dataset.upv, note = input.closest(".fld").querySelector("[data-note]");
+    if (!file) return;
+    if (file.size > 15 * 1024 * 1024) { note.textContent = "Terlalu besar (" + (file.size / 1048576).toFixed(1) + " MB). Maksimal 15 MB; untuk video panjang pakai YouTube."; input.value = ""; return; }
+    note.textContent = "Memproses…";
+    file.arrayBuffer().then(function (buf) {
+      var ext = /webm$/i.test(file.name) ? "webm" : "mp4";
+      var np = "assets/video/" + slug(file.name.replace(/\.[^.]+$/, "")) + "-" + Date.now().toString(36) + "." + ext;
+      pending[np] = { b64: b64encodeBytes(buf), preview: "" };
+      setPath(path, np); markDirty();
+      var ti = document.querySelector("input[data-path=\"" + path + "\"]"); if (ti) ti.value = np;
+      note.textContent = "Siap diunggah (" + (buf.byteLength / 1048576).toFixed(1) + " MB). Tekan “Simpan & publikasikan”.";
+    }).catch(function (err) { note.textContent = "Gagal: " + err.message; });
   }
   function setFromEl(el) {
     var t = el.dataset.ft, raw = el.value, v;
@@ -255,7 +307,7 @@
   }
   function onEdit(e) {
     var el = e.target;
-    if (el.type === "file") { if (el.files && el.files[0]) doUpload(el); return; }
+    if (el.type === "file") { if (el.files && el.files[0]) { if (el.dataset.upv) doUploadVideo(el); else doUpload(el); } return; }
     if (!el.dataset.path) return;
     if (e.type === "input" && el.tagName === "SELECT") return;
     setFromEl(el);
@@ -278,6 +330,8 @@
     if (tb) { section = tb.dataset.tab; renderShell(); return; }
     var pb = e.target.closest("button[data-pg]");
     if (pb && !pb.disabled) { pageNo[section] = +pb.dataset.pg; renderSection(); window.scrollTo(0, 0); return; }
+    var bb = e.target.closest("button[data-bact]");
+    if (bb && !bb.disabled) { blockAction(bb); return; }
     var b = e.target.closest("button[data-act]"); if (!b) return;
     var s = byId(section), arr = getPath(s.key), act = b.dataset.act, card = b.closest(".card"), i = card ? +card.dataset.i : -1;
     // remember open cards

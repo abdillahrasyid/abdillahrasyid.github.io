@@ -1,6 +1,41 @@
 (function () {
   var S = window.SITE, $ = function (s) { return document.querySelector(s); };
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  // project detail pages: one static page, project picked with ?p=<slug>
+  var slugify = function (t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "project"; };
+  var projectSlugs = function () {
+    var seen = {};
+    return (window.FREELANCE || []).map(function (f) {
+      var s = slugify(f.slug || f.title), b = s, n = 2;
+      while (seen[s]) s = b + "-" + n++;
+      seen[s] = 1; return s;
+    });
+  };
+  // small safe formatter: **bold**, [label](https://link), blank line = new paragraph
+  var rich = function (t) {
+    return esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  };
+  var paras = function (t) {
+    return String(t || "").split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean).map(function (p) { return "<p>" + rich(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
+  };
+  // video: YouTube/Vimeo load only after a click (poster + play button first); .mp4 files do not preload
+  var videoHTML = function (b) {
+    var u = String(b.url || "").trim(); if (!u) return "";
+    var cap = b.caption ? "<figcaption>" + esc(b.caption) + "</figcaption>" : "";
+    if (/\.(mp4|webm)(\?.*)?$/i.test(u))
+      return "<figure class='pvid'><video controls preload='none' playsinline" + (b.poster ? " poster='" + esc(b.poster) + "'" : "") + " src='" + esc(u) + "'></video>" + cap + "</figure>";
+    var yt = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/), vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)/), embed, thumb = b.poster || "";
+    if (yt) { embed = "https://www.youtube-nocookie.com/embed/" + yt[1] + "?autoplay=1&rel=0"; if (!thumb) thumb = "https://i.ytimg.com/vi/" + yt[1] + "/hqdefault.jpg"; }
+    else if (vm) embed = "https://player.vimeo.com/video/" + vm[1] + "?autoplay=1";
+    else return "<p><a href='" + esc(u) + "' target='_blank' rel='noopener'>" + esc(u) + "</a></p>";
+    return "<figure class='pvid'><button type='button' class='vid' data-embed='" + esc(embed) + "' aria-label='Play video'>" + (thumb ? "<img src='" + esc(thumb) + "' alt='' loading='lazy' decoding='async' draggable='false'>" : "") + "<span class='play' aria-hidden='true'></span></button>" + cap + "</figure>";
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".vid"); if (!b) return;
+    var f = document.createElement("iframe");
+    f.src = b.dataset.embed; f.title = "Video"; f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true; f.className = "vframe";
+    b.replaceWith(f);
+  });
   var scholarQ = function (t) { return "https://scholar.google.com/scholar?q=" + encodeURIComponent(t); };
   var yr = $("#year"); if (yr) yr.textContent = new Date().getFullYear();
 
@@ -9,6 +44,7 @@
   var menu = $("#menu");
   if (menu) {
     var here = (location.pathname.split("/").pop() || "index.html");
+    if (here === "project.html") here = "freelance.html";
     menu.innerHTML = window.NAV.map(function (n) {
       var cur = n.href === here ? " aria-current='page'" : "";
       return "<li><a href='" + esc(n.href) + "'" + cur + "><span class='roll' style='--h:12px;--o:22px'><span data-t='" + esc(n.label) + "'>" + esc(n.label) + "</span></span></a></li>";
@@ -54,13 +90,40 @@
       html += sec("(Scholar metrics)", "<p class='mono10' style='margin-bottom:14px'>" + S.metrics.citations + " citations / h-index " + S.metrics.hindex + " / i10-index " + S.metrics.i10 + "</p><div class='bars'>" +
         Object.keys(c).map(function (y) { return "<div><span>" + y + "</span><i style='width:" + Math.round(c[y] / mx * 100) + "%'></i><b>" + c[y] + "</b></div>"; }).join("") + "</div>");
     } else if (page === "freelance") {
+      var pslugs = projectSlugs();
       html += sec("(Projects)", byYear(window.FREELANCE, function (f) {
-        var t = f.url ? "<a class='t' href='" + esc(f.url) + "' target='_blank' rel='noopener'>" + esc(f.title) + "</a>" : "<span class='t' style='cursor:default'>" + esc(f.title) + "</span>";
+        var hasPage = f.blocks && f.blocks.length, pu = hasPage ? "project.html?p=" + encodeURIComponent(pslugs[window.FREELANCE.indexOf(f)]) : f.url;
+        var ext = hasPage ? "" : " target='_blank' rel='noopener'";
+        var t = pu ? "<a class='t' href='" + esc(pu) + "'" + ext + ">" + esc(f.title) + "</a>" : "<span class='t' style='cursor:default'>" + esc(f.title) + "</span>";
         var meta = "<span class='a'>" + esc(f.kind || "") + (f.client ? " — " + esc(f.client) : "") + "</span>" + t;
         if (!f.thumb) return "<li>" + meta + "</li>";
         var img = "<img class='pt' src='" + esc(f.thumb) + "' alt='" + esc(f.title) + "' loading='lazy' draggable='false'>";
-        return "<li class='prj'>" + (f.url ? "<a class='ptw' href='" + esc(f.url) + "' target='_blank' rel='noopener' tabindex='-1' aria-hidden='true'>" + img + "</a>" : "<span class='ptw'>" + img + "</span>") + "<div class='pb'>" + meta + "</div></li>";
+        return "<li class='prj'>" + (pu ? "<a class='ptw' href='" + esc(pu) + "'" + ext + " tabindex='-1' aria-hidden='true'>" + img + "</a>" : "<span class='ptw'>" + img + "</span>") + "<div class='pb'>" + meta + "</div></li>";
       }));
+    } else if (page === "project") {
+      var want = (location.search.match(/[?&]p=([^&]+)/) || [])[1], ps2 = projectSlugs(), pidx;
+      try { want = want ? decodeURIComponent(want) : ""; } catch (err) { want = ""; }
+      pidx = ps2.indexOf(want);
+      var pj = pidx > -1 ? window.FREELANCE[pidx] : null;
+      if (!pj) {
+        $("#pTitle").textContent = "Not found.";
+        html += "<p class='empty'>This project page does not exist. <a href='freelance.html'>← All projects</a></p>";
+      } else {
+        $("#pTitle").textContent = pj.title;
+        $("#pMeta").textContent = [pj.kind, pj.client, pj.year].filter(Boolean).join(" — ");
+        document.title = pj.title + " — Rosyid Abdillah";
+        var firstText = (pj.blocks || []).filter(function (b) { return b.type === "text" && b.text; })[0];
+        var md = document.querySelector("meta[name=description]"); if (md && firstText) md.setAttribute("content", firstText.text.replace(/\s+/g, " ").slice(0, 160));
+        var body = (pj.blocks || []).map(function (b) {
+          if (b.type === "heading") return b.text ? "<h2>" + esc(b.text) + "</h2>" : "";
+          if (b.type === "text") return paras(b.text);
+          if (b.type === "image") return b.src ? "<figure class='pimg'><img src='" + esc(b.src) + "' alt='" + esc(b.caption || pj.title) + "' loading='lazy' decoding='async'>" + (b.caption ? "<figcaption>" + esc(b.caption) + "</figcaption>" : "") + "</figure>" : "";
+          if (b.type === "video") return videoHTML(b);
+          return "";
+        }).join("");
+        html += "<article class='post'>" + body +
+          "<p class='plinks'>" + (pj.url ? "<a href='" + esc(pj.url) + "' target='_blank' rel='noopener'>Visit project ↗</a>" : "") + "<a href='freelance.html'>← All projects</a></p></article>";
+      }
     } else if (page === "ip") {
       html += sec("(Intellectual property)", byYear(window.IP, function (r) { return "<li><span class='a'>" + esc(r.kind) + "</span><span class='t' style='cursor:default'>" + esc(r.title) + "</span></li>"; }));
     } else if (page === "lecturers") {
